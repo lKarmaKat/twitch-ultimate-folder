@@ -127,6 +127,9 @@
         flex-shrink: 0;
         overflow: hidden;
     }
+    .icon-select .icon-slot :global(svg) {
+        fill: var(--icon-select-fill, rgb(145, 71, 255));
+    }
     .label {
         white-space: nowrap;
         overflow: hidden;

@@ -115,6 +115,18 @@
     stroke: var(--bar-icon);
 }
 
+#display-container.dark .tab:not(.active) .icon-container svg {
+    fill: currentColor;
+}
+
+#display-container.dark .tab:not(.active) .icon-container .dot {
+    background: currentColor;
+}
+
+#display-container.dark .tab:not(.active) .icon-container .cross {
+    stroke: currentColor;
+}
+
 #display-container.dark .separator-label {
     color: rgb(173, 173, 184);
 }
@@ -203,6 +215,18 @@
 
 #display-container.light .icon-container .cross {
     stroke: var(--bar-icon);
+}
+
+#display-container.light .tab:not(.active) .icon-container svg {
+    fill: currentColor;
+}
+
+#display-container.light .tab:not(.active) .icon-container .dot {
+    background: currentColor;
+}
+
+#display-container.light .tab:not(.active) .icon-container .cross {
+    stroke: currentColor;
 }
 
 #display-container.light .separator-label {
