@@ -1046,12 +1046,9 @@
 		padding: 0;
 	}
 	.all-other-sort-icon {
-		display: flex;
 		flex: none;
-		align-items: center;
-		justify-content: center;
-		width: 1.2em;
-		height: 1.2em;
+		width: 1.5em;
+		height: 1.5em;
 		margin-left: auto;
 		margin-right: 0.4em;
 	}
