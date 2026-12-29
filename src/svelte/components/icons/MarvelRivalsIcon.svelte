@@ -11,6 +11,9 @@
 
     }
 
+    svg {
+        fill: currentColor;
+    }
 </style>
 
 

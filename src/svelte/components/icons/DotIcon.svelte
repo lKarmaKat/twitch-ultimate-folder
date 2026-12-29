@@ -17,6 +17,9 @@
         height: 100%;
         border-radius: 50%;
     }
+    svg {
+        fill: currentColor;
+    }
 </style>
 
 <div class="icon-container">

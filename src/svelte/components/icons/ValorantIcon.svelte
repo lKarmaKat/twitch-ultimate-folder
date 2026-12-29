@@ -11,6 +11,9 @@
         
     }
 
+    svg {
+        fill: currentColor;
+    }
 </style>
 
 
@@ -18,10 +21,10 @@
     <svg
         xmlns="http://www.w3.org/2000/svg"
         xmlns:xlink="http://www.w3.org/1999/xlink"
-        fill="#000000"
-        width="64px"
-        height="64px"
-        viewBox="0 0 32 32"
+       
+        width="20"
+        height="20"
+        viewBox="1.59 1.79 28.92 28.92"
         id="Camada_1"
         version="1.1"
         xml:space="preserve"
