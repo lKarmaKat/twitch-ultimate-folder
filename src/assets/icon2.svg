@@ -68,10 +68,8 @@
 
   <!-- === TWITCH LOGO on the front flap === -->
   <g transform="translate(33, 56)">
-    <!-- White speech bubble -->
-    <rect x="0" y="0" width="62" height="48" rx="6" fill="white"/>
-    <!-- Chat tail bottom-left -->
-    <polygon points="0,48 0,62 15,48" fill="white"/>
+    <!-- White speech bubble with its tail -->
+    <path d="M6 0H56Q62 0 62 6V42Q62 48 56 48H15L0 62V6Q0 0 6 0Z" fill="white"/>
     <!-- Left bar -->
     <rect x="12" y="10" width="12" height="23" rx="2.5" fill="#9147FF"/>
     <!-- Right bar -->
