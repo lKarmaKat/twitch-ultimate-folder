@@ -7,6 +7,7 @@ import { api } from '../../browserApi.js';
   import { applyLocale } from '../../i18n/index.js';
   import { LANGUAGES } from '../../i18n/languages.js';
   import LanguageSelect from './LanguageSelect.svelte';
+  import HelpTldr from './HelpTldr.svelte';
   import PortConnector from '../portConnector.svelte';
 
   // Snapshot taken by whoever opened the tab, so the page matches the surface
@@ -58,6 +59,19 @@ import { api } from '../../browserApi.js';
 
   function onKeydown(e) {
     if (lightbox && e.key === 'Escape') closeLightbox();
+  }
+
+  const wideQuery = matchMedia('(min-width: 1400px)');
+  let wide = $state(wideQuery.matches);
+  wideQuery.addEventListener('change', (e) => wide = e.matches);
+
+  let tldrLayout = $state('stack');
+  let tldrOpen = $state(false);
+
+  function showTldr(layout) {
+    tldrLayout = layout;
+    tldrOpen = true;
+    requestAnimationFrame(() => document.getElementById('tldr').scrollIntoView({ block: 'nearest' }));
   }
 
   // Hand-written table of contents: these ids must match the anchors on the
@@ -195,7 +209,15 @@ import { api } from '../../browserApi.js';
   </figure>
 {/snippet}
 
-<div class="help-layout" class:dark={darkTheme}>
+{#snippet tldr()}
+  <HelpTldr bind:active={tldrLayout} onopen={openLightbox}/>
+{/snippet}
+
+{#snippet watch(layout)}
+  <button class="watch" type="button" onclick={() => showTldr(layout)}>▶ {$_('help.tldr.watch')}</button>
+{/snippet}
+
+<div class="help-layout" class:wide class:dark={darkTheme}>
   <aside class="sidebar">
     <div class="lang-wrap">
       <LanguageSelect bind:value={lang} options={LANGUAGES} onchange={onLocaleChange} dark={darkTheme}/>
@@ -274,6 +296,15 @@ import { api } from '../../browserApi.js';
 
   <main class="content">
     <h1>{$_('help.pageTitle')}</h1>
+
+    {#if !wide}
+      <details id="tldr" bind:open={tldrOpen}>
+        <summary>{$_('help.tldr.title')}</summary>
+        <div class="details-body">
+          {#if tldrOpen}{@render tldr()}{/if}
+        </div>
+      </details>
+    {/if}
 
     <h2 id="purpose">{$_('help.purpose.title')}</h2>
     <p>{$_('help.purpose.intro')}</p>
@@ -407,16 +438,19 @@ import { api } from '../../browserApi.js';
           <li>
             <b>{$_('listLayout.stack')}</b> — {$_('help.createConfig.layoutStack')}
             {@render layoutShot($_('listLayout.stack'), $_('help.createConfig.layoutStackCaption'), '/assets/screenshots/layout-stack.png')}
+            {@render watch('stack')}
           </li>
           <li>
             <b>{$_('listLayout.split')}</b> — {$_('help.createConfig.layoutSplit')}
             {@render layoutShot($_('listLayout.split'), $_('help.createConfig.layoutSplitCaption'), '/assets/screenshots/layout-split.png')}
+            {@render watch('split')}
           </li>
           <li>
             <b>{$_('listLayout.flyout')}</b> — {$_('help.createConfig.layoutFlyout', { values: {
               startup: $_('behaviour.extendedOnStartup.label'), flyoutSide: $_('actionPopup.flyoutSide')
             } })}
             {@render layoutShot($_('listLayout.flyout'), $_('help.createConfig.layoutFlyoutCaption'), '/assets/screenshots/layout-flyout.png')}
+            {@render watch('flyout')}
           </li>
           <li>
             <b>{$_('listLayout.tabs')}</b> — {$_('help.createConfig.layoutTabs', { values: {
@@ -426,14 +460,17 @@ import { api } from '../../browserApi.js';
               hover: $_('behaviour.extendsOnHover.label')
             } })}
             {@render layoutShot($_('listLayout.tabs'), $_('help.createConfig.layoutTabsCaption'), '/assets/screenshots/layout-tabs.png')}
+            {@render watch('tabs')}
           </li>
           <li>
             <b>{$_('listLayout.grid')}</b> — {$_('help.createConfig.layoutGrid', { values: { columns: $_('configPannel.listColumns') } })}
             {@render layoutShot($_('listLayout.grid'), $_('help.createConfig.layoutGridCaption'), '/assets/screenshots/layout-grid.png')}
+            {@render watch('grid')}
           </li>
           <li>
             <b>{$_('listLayout.dock')}</b> — {$_('help.createConfig.layoutDock')}
             {@render layoutShot($_('listLayout.dock'), $_('help.createConfig.layoutDockCaption'), '/assets/screenshots/layout-dock.png')}
+            {@render watch('dock')}
           </li>
         </ul>
 
@@ -577,6 +614,13 @@ import { api } from '../../browserApi.js';
       </a>
     </p>
   </main>
+
+  {#if wide}
+    <aside class="tldr" id="tldr">
+      <h2>{$_('help.tldr.title')}</h2>
+      {@render tldr()}
+    </aside>
+  {/if}
 </div>
 
 {#if lightbox}
@@ -638,6 +682,32 @@ import { api } from '../../browserApi.js';
     --help-sidebar-bg: #0e0e10;
     --help-border: #35353b;
     --help-hover: rgba(145, 71, 255, 0.22);
+  }
+
+  .help-layout.wide {
+    grid-template-columns: minmax(200px, 280px) minmax(0, 780px) minmax(420px, 1fr);
+  }
+  .tldr {
+    overflow-y: auto;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 2em 2em 3em;
+    border-left: 1px solid var(--help-border);
+  }
+  .tldr h2 {
+    margin: 0 0 1em;
+    font-size: 1.45em;
+    color: var(--help-accent);
+  }
+  .watch {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--help-accent);
+    font: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
   }
 
   /* ---- Left column ---- */

@@ -196,6 +196,61 @@
       "hint": "Click to enlarge",
       "replay": "Replay",
       "close": "Close"
+    },
+    "tldr": {
+      "title": "TL;DR: list types",
+      "watch": "See it in video",
+      "tabs": {
+        "stack": "Rows",
+        "split": "Columns",
+        "flyout": "Flyout",
+        "tabs": "Tabs",
+        "grid": "Grid",
+        "dock": "Dock"
+      },
+      "steps": {
+        "stack": [
+          "Click « + » next to « Configuration » and name the list.",
+          "Drag channels into it.",
+          "Keep the « Rows » layout: one channel per line.",
+          "Click « Save »."
+        ],
+        "split": [
+          "Create a list.",
+          "Choose Layout → « Split columns ».",
+          "Add two sub-lists with the « + » on its header.",
+          "Drag channels into each sub-list.",
+          "Click « Save »."
+        ],
+        "flyout": [
+          "Create a list.",
+          "Choose Layout → « Flyout panel ».",
+          "Drag channels into it.",
+          "Hover its header in the sidebar: the channels open beside it.",
+          "Click « Save »."
+        ],
+        "tabs": [
+          "Create a list.",
+          "Choose Layout → « Tabs ».",
+          "Add two sub-lists with the « + » on its header.",
+          "Drag channels into each sub-list.",
+          "Click « Save »."
+        ],
+        "grid": [
+          "Create a list.",
+          "Choose Layout → « Grid ».",
+          "Set the number of « Columns ».",
+          "Drag channels into it.",
+          "Click « Save »."
+        ],
+        "dock": [
+          "Create a list.",
+          "Choose Layout → « Dock (avatars only) ».",
+          "Drag channels into it.",
+          "Channels shrink to a row of avatars.",
+          "Click « Save »."
+        ]
+      }
     }
   },
   "actionPopup": {

@@ -196,6 +196,61 @@
       "hint": "Cliquer pour agrandir",
       "replay": "Relancer",
       "close": "Fermer"
+    },
+    "tldr": {
+      "title": "En bref : les types de listes",
+      "watch": "Voir en vidéo",
+      "tabs": {
+        "stack": "Lignes",
+        "split": "Colonnes",
+        "flyout": "Flottant",
+        "tabs": "Onglets",
+        "grid": "Grille",
+        "dock": "Bande"
+      },
+      "steps": {
+        "stack": [
+          "Cliquez sur « + » à côté de « Configuration » et nommez la liste.",
+          "Glissez-y des chaînes.",
+          "Gardez la disposition « Lignes » : une chaîne par ligne.",
+          "Cliquez sur « Enregistrer »."
+        ],
+        "split": [
+          "Créez une liste.",
+          "Choisissez Disposition → « Colonnes ».",
+          "Ajoutez deux sous-listes avec le « + » de son en-tête.",
+          "Glissez des chaînes dans chaque sous-liste.",
+          "Cliquez sur « Enregistrer »."
+        ],
+        "flyout": [
+          "Créez une liste.",
+          "Choisissez Disposition → « Panneau flottant ».",
+          "Glissez-y des chaînes.",
+          "Survolez son en-tête dans la barre latérale : les chaînes s’ouvrent à côté.",
+          "Cliquez sur « Enregistrer »."
+        ],
+        "tabs": [
+          "Créez une liste.",
+          "Choisissez Disposition → « Onglets ».",
+          "Ajoutez deux sous-listes avec le « + » de son en-tête.",
+          "Glissez des chaînes dans chaque sous-liste.",
+          "Cliquez sur « Enregistrer »."
+        ],
+        "grid": [
+          "Créez une liste.",
+          "Choisissez Disposition → « Grille ».",
+          "Réglez le nombre de « Colonnes ».",
+          "Glissez-y des chaînes.",
+          "Cliquez sur « Enregistrer »."
+        ],
+        "dock": [
+          "Créez une liste.",
+          "Choisissez Disposition → « Bande (avatars seuls) ».",
+          "Glissez-y des chaînes.",
+          "Les chaînes se réduisent à une rangée d’avatars.",
+          "Cliquez sur « Enregistrer »."
+        ]
+      }
     }
   },
   "actionPopup": {
