@@ -212,7 +212,7 @@ test('flyout: expanded on startup and on hover leave the chevron closed', async 
 	first.type.layout = CST.LIST_LAYOUT_FLYOUT;
 	first.behavior = { 0: true, 1: true, 2: false };
 	await setup(page, conf);
-	const header = list(page, 'list 10').locator('.list-header');
+	const { header } = nested(page, 0);
 
 	await header.hover();
 	await expect(header.locator('.header-chevron')).not.toHaveClass(/extended/);
