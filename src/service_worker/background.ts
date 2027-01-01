@@ -508,16 +508,17 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
 
     if (msg.type === CST.CHANGE_ALIGNMENT) {
-      currentAlignmentLeft = !currentAlignmentLeft;
-      sendResponse({
-        type: CST.ALIGNMENT,
-        data: currentAlignmentLeft
-      })
-      api.storage.local.set({
-        "alignmentLeft": currentAlignmentLeft ? 1 : 0
+      alignmentReady.then(() => {
+        currentAlignmentLeft = !currentAlignmentLeft;
+        sendResponse({
+          type: CST.ALIGNMENT,
+          data: currentAlignmentLeft
+        });
+        api.storage.local.set({
+          "alignmentLeft": currentAlignmentLeft ? 1 : 0
+        });
+        portManager.sendMessageToAllTabs(CST.ALIGNMENT, currentAlignmentLeft, "alignment");
       });
-      portManager.sendMessageToAllTabs(CST.ALIGNMENT, currentAlignmentLeft, "alignment");
-
       return true;
     }
 
