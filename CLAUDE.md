@@ -87,7 +87,7 @@ Config is stored in Chrome local storage keyed by `userId`. The root type is `Us
 
 `effectiveVariant` (`forceVariant ?? derived from layout`) picks which cell layout `DraggableChannel` renders: `'row'` (default), `'grid'`, `'split'` (avatar + name, viewer count below, used for `SPLIT` columns), or `'dock'` (avatar only, no name). `forceVariant` is how a `SPLIT` parent overrides its children's own layout for the body only — the child list keeps its own `type.layout` for everything else. The `headless` prop skips a child's own header entirely (used by both `SPLIT` columns and the active `TABS` panel), since the parent already renders the counter/name/tabs.
 
-**Counter gotcha:** a `SPLIT`/`TABS` parent's own `items` hold only child-list refs, never `channel_id`s directly, so `countsFor(listId)` — the manual-set path — always returns `{live: 0, total: 0}` for that parent. The parent header's own badge (`channelsCounters` in `Display.svelte`) must instead sum `countsFor(childId)` over `childListIds` when `layout` is `SPLIT` or `TABS`; only leaf/non-split lists can read `countsFor(listId)` directly.
+**Counters:** `countChannels` (`listVisibility.ts`) is recursive for every layout: a list’s count already includes its sub-lists, never add them on top.
 
 ### Message types (defined in `src/constantes.ts`)
 
