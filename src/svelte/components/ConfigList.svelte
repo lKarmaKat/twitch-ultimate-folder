@@ -145,7 +145,7 @@
 
 	function requestListDeletion() {
 		const list = configManager.selectedConfig[listId];
-		if (!list?.items?.length) {
+		if (!list?.items?.length && !isSmartList) {
 			requestDeleteToParent(listId);
 			return;
 		}
