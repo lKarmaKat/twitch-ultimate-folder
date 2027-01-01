@@ -138,6 +138,7 @@ export default defineConfig(({ command, mode }) => {
       cssCodeSplit: true,
       sourcemap: isDev ? 'inline' : false,
       minify: isDev ? false : 'terser',
+      terserOptions: { compress: { drop_console: ['log', 'info', 'debug'] } },
       rollupOptions
     },
     server: {
