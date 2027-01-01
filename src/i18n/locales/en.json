@@ -24,7 +24,7 @@
       "title": "How to connect the first time",
       "intro": "This extension never reads your Twitch account on its own. To build your sidebar it needs the list of channels you follow, and Twitch only hands that list over if you allow it: you have to authorise the application on your account, once. As long as this is not done, the extension has access to nothing and your sidebar stays empty.",
       "stepsTitle": "Authorising the application",
-      "step1": "In the Twitch sidebar, where the extension would normally show your folders, click « Authorise the extension ». An activation code appears.",
+      "step1": "In the Twitch sidebar, where the extension would normally show your lists, click « Authorise the extension ». An activation code appears.",
       "step2": "Click the code. Twitch opens on twitch.tv/activate with the code already filled in.",
       "step3": "Authorise the application to access your account.",
       "outro": "That is all. The sidebar fills itself in after a few seconds, and you will not be asked again — the extension keeps the authorisation alive on its own.",
@@ -279,17 +279,17 @@
     "off": "Off"
   },
   "configPopup": {
-    "title": "Organize your favorites",
+    "title": "Organize your lists",
     "channelsList": "Channels list",
     "save": "Save",
-    "resetPrompt": "Are you sure you want to reset the config?",
+    "resetPrompt": "Reset the configuration?",
     "configList": "Configuration",
     "display": "Preview",
     "reset": "Reset config",
     "cancel": "Cancel",
     "cleanConfig": "Clean up configuration",
     "cleanConfigTooltip": "{count, plural, one {# channel in this configuration is no longer followed. Remove it from the list} other {# channels in this configuration are no longer followed. Remove them from the list}} (remember to save afterwards).",
-    "addNewListToRoot": "Add new list to root element",
+    "addNewListToRoot": "Add a list",
     "close": "Close",
     "export": "Export",
     "exportTooltip": "Export the configuration",
@@ -301,11 +301,11 @@
     "import": "Import",
     "importTooltip": "Import a configuration",
     "importPrompt": "Paste the configuration here.",
-    "importWarning": "The current configuration will be replaced until you save it.",
+    "importWarning": "Nothing is kept until you save.",
     "importPlaceholder": "Paste the exported configuration here…",
     "importError": "Invalid or unreadable configuration.",
     "importErrorEmpty": "Paste a configuration first.",
-    "addSeparatorToRoot": "Add a separator to root element",
+    "addSeparatorToRoot": "Add a separator",
     "deleteListPrompt": "Delete the list “{name}” and everything in it?",
     "delete": "Delete",
     "clearListPrompt": "An automatic rule fills the list by itself: every channel, sub-list and separator in “{name}” will be removed. Continue?",
@@ -321,7 +321,7 @@
     "listName": "List name",
     "listNamePlaceholder": "Enter list name",
     "behavior": "Behavior",
-    "sortStrategy": "custom sort let's you define the sort order, alpha/viewer is explicit enough, CAVEAT you should use ALPHA/VIEWER sort on a list that only contains channels",
+    "sortStrategy": "Custom: your own order. Alphabetical and viewers: channels are sorted automatically. Sub-lists then move below them and separators are hidden.",
     "sortMode": "Sort Mode",
     "style": "Style",
     "headerSize": "Header size",
@@ -331,14 +331,14 @@
     "help": "Help",
     "headerSizeHelp": "Height of the list header. A small header is compact and shows no icon.",
     "listIconHelp": "Icon displayed next to the list name",
-    "listHeaderBarColorHelp": "Colors the list's header bar, badge, icon and indent rail",
+    "listHeaderBarColorHelp": "Colors the list's header bar, badge, icon and indent line",
     "listCounterBadgeHelp": "Style of the badge showing the number of channels online",
     "selectListPrompt": "Please click on a list header to customize it",
     "emptyConfigPrompt": "Add a list or an \"All other channels\" element to start customizing",
     "headerMode": "Header",
     "headerModeHelp": "Show a clickable header above 'All other channels'. Clicking it toggles the sort (alphabetical / viewer count) for the current session, without changing the saved config.",
     "listLayout": "Layout",
-    "listLayoutHelp": "How this list's content is arranged: rows, side-by-side columns, tabs, a grid of avatars, or a scrolling dock.",
+    "listLayoutHelp": "Columns and Tabs arrange sub-lists; the others arrange channels.",
     "listColumns": "Columns",
     "maxItems": "Max items shown",
     "maxItemsHelp": "Only the first N entries show, with a fold-out row for the rest. 0 = unlimited.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "The item is already in the list",
-    "addList": "Add new list in {listId}",
+    "addList": "Add a sub-list",
     "addSeparator": "Add a separator",
     "separatorPlaceholder": "Separator label (optional)",
     "smartListLocked": "Smartlist: its content comes from its rule, nothing can be added by hand",
@@ -383,7 +383,7 @@
     "noResults": "No channel matches your search"
   },
   "display": {
-    "allOtherChannels": "All others channels",
+    "allOtherChannels": "All other channels",
     "overflowMore": "+{count} more",
     "overflowLess": "Show less",
     "noLiveInCategory": "No one live in {category}",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "and enter this code, or click the code below:",
     "authWaiting": "Waiting for authorization…",
     "noLiveChannels": "No channels live",
-    "noLiveChannelsHint": "None of the channels in your folders are online right now.",
-    "emptyConfig": "No folders set up yet",
-    "emptyConfigHint": "Sort the channels you follow into folders to find them here.",
+    "noLiveChannelsHint": "None of the channels in your lists are online right now.",
+    "emptyConfig": "No lists set up yet",
+    "emptyConfigHint": "Sort the channels you follow into lists to find them here.",
     "openConfig": "Open config popup",
     "howToCreateConfig": "How to create my configuration",
     "portDisconnected": "Connection lost",
     "reconnectIn": "Retrying in {seconds} s",
     "reconnecting": "Reconnecting…",
     "contextLost": "Extension updated",
-    "contextLostHint": "Refresh the page to bring your folders back.",
-    "waitingConfig": "Loading your folders",
+    "contextLostHint": "Refresh the page to bring your lists back.",
+    "waitingConfig": "Loading your lists",
     "waitingConfigHint": "Fetching your configuration and the channels you follow."
   },
   "sortSelect": {
@@ -444,34 +444,34 @@
   },
   "behaviour": {
     "extendedOnStartup": {
-      "label": "Extended on startup",
+      "label": "Expanded on startup",
       "tooltip": "List already expanded when the page loads."
     },
     "extendsOnHover": {
-      "label": "Extends on hover",
+      "label": "Expand on hover",
       "tooltip": "The list expands on mouse hover."
     },
     "extendsOnClick": {
-      "label": "Extends on click",
+      "label": "Expand on click",
       "tooltip": "The list expands/collapses when clicking the header."
     },
     "showEvenIfOffline": {
-      "label": "Always show",
-      "tooltip": "The list is displayed even when none of its channels are live."
+      "label": "Keep header when nobody is live",
+      "tooltip": "The list header stays in the sidebar even when nobody in the list is live. Offline channels stay hidden."
     },
     "keepOneOpener": "A list needs at least one way to open"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Rounded header",
-      "tooltip": "Rounded list header, highlighted on mouse hover. The side bar follows the corners when the \"Bar\" option is enabled."
+      "tooltip": "Rounded list header, highlighted on mouse hover. The color bar follows the corners when the \"Color bar\" option is enabled."
     },
     "indentRail": {
-      "label": "Indent rail",
+      "label": "Indent line",
       "tooltip": "Indents the list content and draws a vertical line in the gutter. The line takes the selected theme color, and stays invisible without one."
     },
     "hasBar": {
-      "label": "Bar",
+      "label": "Color bar",
       "tooltip": "Draws a colored bar on the side of the list header, using the selected theme color."
     },
     "dockLiveHalo": {
@@ -482,14 +482,14 @@
   "typeOptions": {
     "chevron": {
       "label": "Chevron",
-      "tooltip": "Shows a chevron before the list icon, pointing at the content and turning down once the list is open. Ignored by the angle and cross icons, which already do it."
+      "tooltip": "Shows a chevron before the list icon, pointing at the content and turning down once the list is open. Not offered with the angle and cross icons, which already show it."
     },
     "exclusive": {
       "label": "One sub-list at a time",
-      "tooltip": "Opening one of its sub-lists closes the others. Keeps a sidebar with many folders down to a single open list."
+      "tooltip": "Opening one of its sub-lists closes the others. Keeps a sidebar with many lists down to a single open one."
     },
     "headless": {
-      "label": "Headless",
+      "label": "No header",
       "tooltip": "Hides the list header — only the channels are shown."
     }
   },
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "Bare counter",
-    "badge": "Badge",
-    "nakedBadge": "Naked badge",
+    "badge": "Badge “5 live”",
+    "nakedBadge": "Badge “5”",
     "withTotalCount": "With total channel count",
     "withLiveIcon": "With total channel count and live/offline icon"
   },
@@ -597,6 +597,6 @@
     "notInParent": "Not allowed inside a “{layout}” list",
     "subListLayout": "Not allowed with a “{layout}” sub-list",
     "noAutomaticContent": "A “{layout}” list cannot fill itself automatically",
-    "holdsAllOthers": "Remove the “All others channels” element from this list first"
+    "holdsAllOthers": "Remove the “All other channels” element from this list first"
   }
 }

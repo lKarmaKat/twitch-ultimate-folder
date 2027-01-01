@@ -24,7 +24,7 @@
       "title": "So verbinden Sie sich beim ersten Mal",
       "intro": "Diese Erweiterung liest Ihr Twitch-Konto niemals von sich aus aus. Um Ihre Seitenleiste aufzubauen, braucht sie die Liste der Kanäle, denen Sie folgen, und Twitch gibt diese Liste nur heraus, wenn Sie es erlauben: Sie müssen die Anwendung einmalig in Ihrem Konto autorisieren. Solange das nicht geschehen ist, hat die Erweiterung auf nichts Zugriff und Ihre Seitenleiste bleibt leer.",
       "stepsTitle": "Die Anwendung autorisieren",
-      "step1": "Klicken Sie in der Twitch-Seitenleiste dort, wo die Erweiterung normalerweise Ihre Ordner anzeigt, auf „Erweiterung autorisieren“. Ein Aktivierungscode erscheint.",
+      "step1": "Klicken Sie in der Twitch-Seitenleiste dort, wo die Erweiterung normalerweise Ihre Listen anzeigt, auf „Erweiterung autorisieren“. Ein Aktivierungscode erscheint.",
       "step2": "Klicken Sie auf den Code. Twitch öffnet sich auf twitch.tv/activate mit bereits eingetragenem Code.",
       "step3": "Autorisieren Sie die Anwendung für den Zugriff auf Ihr Konto.",
       "outro": "Das war alles. Die Seitenleiste füllt sich nach wenigen Sekunden von selbst, und Sie werden nicht erneut gefragt — die Erweiterung hält die Autorisierung eigenständig aufrecht.",
@@ -279,17 +279,17 @@
     "off": "Aus"
   },
   "configPopup": {
-    "title": "Organisiere deine Favoriten",
+    "title": "Organisiere deine Listen",
     "channelsList": "Kanalliste",
     "save": "Speichern",
-    "resetPrompt": "Bist du sicher, dass du die Konfiguration zurücksetzen möchtest?",
+    "resetPrompt": "Konfiguration zurücksetzen?",
     "configList": "Konfiguration",
     "display": "Vorschau",
     "reset": "Konfiguration zurücksetzen",
     "cancel": "Abbrechen",
     "cleanConfig": "Konfiguration bereinigen",
     "cleanConfigTooltip": "{count, plural, one {# Kanal in dieser Konfiguration wird nicht mehr gefolgt. Aus der Liste entfernen} other {# Kanälen in dieser Konfiguration wird nicht mehr gefolgt. Aus der Liste entfernen}} (danach nicht vergessen zu speichern).",
-    "addNewListToRoot": "Neue Liste zum Stammelement hinzufügen",
+    "addNewListToRoot": "Liste hinzufügen",
     "close": "Schließen",
     "export": "Exportieren",
     "exportTooltip": "Die Konfiguration exportieren",
@@ -301,11 +301,11 @@
     "import": "Importieren",
     "importTooltip": "Eine Konfiguration importieren",
     "importPrompt": "Fügen Sie die Konfiguration hier ein.",
-    "importWarning": "Die aktuelle Konfiguration wird ersetzt, bis Sie sie speichern.",
+    "importWarning": "Nichts wird übernommen, bevor du speicherst.",
     "importPlaceholder": "Fügen Sie hier die exportierte Konfiguration ein …",
     "importError": "Ungültige oder unlesbare Konfiguration.",
     "importErrorEmpty": "Fügen Sie zuerst eine Konfiguration ein.",
-    "addSeparatorToRoot": "Trenner zum Wurzelelement hinzufügen",
+    "addSeparatorToRoot": "Trenner hinzufügen",
     "deleteListPrompt": "Die Liste „{name}“ mit ihrem gesamten Inhalt löschen?",
     "delete": "Löschen",
     "clearListPrompt": "Eine automatische Regel füllt die Liste selbst: Alle Kanäle, Unterlisten und Trennlinien in „{name}“ werden entfernt. Fortfahren?",
@@ -321,7 +321,7 @@
     "listName": "Listenname",
     "listNamePlaceholder": "Listennamen eingeben",
     "behavior": "Verhalten",
-    "sortStrategy": "Mit der benutzerdefinierten Sortierung kannst du die Reihenfolge selbst festlegen; alpha/viewer ist selbsterklärend. ACHTUNG: verwende die Sortierung ALPHA/VIEWER nur für eine Liste, die ausschließlich Kanäle enthält",
+    "sortStrategy": "Benutzerdefiniert: deine eigene Reihenfolge. Alphabetisch und Zuschauer: Kanäle werden automatisch sortiert. Unterlisten rücken dann darunter und Trenner werden ausgeblendet.",
     "sortMode": "Sortiermodus",
     "style": "Stil",
     "headerSize": "Kopfzeilengröße",
@@ -338,7 +338,7 @@
     "headerMode": "Kopfzeile",
     "headerModeHelp": "Zeigt eine anklickbare Kopfzeile über „Alle anderen Kanäle“. Ein Klick wechselt die Sortierung (alphabetisch / Zuschauerzahl) für die laufende Sitzung, ohne die gespeicherte Konfiguration zu ändern.",
     "listLayout": "Layout",
-    "listLayoutHelp": "Wie der Inhalt dieser Liste angeordnet wird: Zeilen, nebeneinander liegende Spalten, Reiter, ein Raster aus Avataren oder eine scrollende Leiste.",
+    "listLayoutHelp": "Spalten und Reiter ordnen Unterlisten an; die anderen ordnen Kanäle an.",
     "listColumns": "Spalten",
     "maxItems": "Maximal angezeigte Einträge",
     "maxItemsHelp": "Nur die ersten N Einträge werden angezeigt, der Rest hinter einer Ausklapp-Zeile. 0 = unbegrenzt.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "Das Element befindet sich bereits in der Liste",
-    "addList": "Neue Liste in {listId} hinzufügen",
+    "addList": "Unterliste hinzufügen",
     "addSeparator": "Trenner hinzufügen",
     "separatorPlaceholder": "Beschriftung des Trenners (optional)",
     "smartListLocked": "Smartlist: Der Inhalt stammt aus der Regel, von Hand lässt sich nichts hinzufügen",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "und gib diesen Code ein oder klicke auf den Code unten:",
     "authWaiting": "Warte auf Autorisierung…",
     "noLiveChannels": "Keine Kanäle live",
-    "noLiveChannelsHint": "Keiner der Kanäle in deinen Ordnern ist gerade online.",
-    "emptyConfig": "Noch keine Ordner eingerichtet",
-    "emptyConfigHint": "Sortiere die Kanäle, denen du folgst, in Ordner, um sie hier zu finden.",
+    "noLiveChannelsHint": "Keiner der Kanäle in deinen Listen ist gerade online.",
+    "emptyConfig": "Noch keine Listen eingerichtet",
+    "emptyConfigHint": "Sortiere die Kanäle, denen du folgst, in Listen, um sie hier zu finden.",
     "openConfig": "Konfigurationsfenster öffnen",
     "howToCreateConfig": "So erstelle ich meine Konfiguration",
     "portDisconnected": "Verbindung unterbrochen",
     "reconnectIn": "Neuer Versuch in {seconds} s",
     "reconnecting": "Verbinde erneut…",
     "contextLost": "Erweiterung aktualisiert",
-    "contextLostHint": "Lade die Seite neu, um deine Ordner zurückzubekommen.",
-    "waitingConfig": "Deine Ordner werden geladen",
+    "contextLostHint": "Lade die Seite neu, um deine Listen zurückzubekommen.",
+    "waitingConfig": "Deine Listen werden geladen",
     "waitingConfigHint": "Wir holen deine Konfiguration und die Kanäle, denen du folgst."
   },
   "sortSelect": {
@@ -456,22 +456,22 @@
       "tooltip": "Die Liste klappt beim Klicken auf die Kopfzeile aus/ein."
     },
     "showEvenIfOffline": {
-      "label": "Immer anzeigen",
-      "tooltip": "Die Liste wird angezeigt, auch wenn keiner ihrer Kanäle live ist."
+      "label": "Kopfzeile behalten, wenn niemand live ist",
+      "tooltip": "Die Kopfzeile der Liste bleibt in der Seitenleiste, auch wenn niemand aus der Liste live ist. Offline-Kanäle bleiben ausgeblendet."
     },
     "keepOneOpener": "Eine Liste braucht mindestens eine Möglichkeit, sich zu öffnen"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Abgerundete Kopfzeile",
-      "tooltip": "Abgerundete Listenkopfzeile, die beim Überfahren mit der Maus hervorgehoben wird. Die Seitenleiste folgt den Rundungen, wenn die Option „Leiste“ aktiviert ist."
+      "tooltip": "Abgerundete Listenkopfzeile, die beim Überfahren mit der Maus hervorgehoben wird. Die Farbleiste folgt den Rundungen, wenn die Option „Farbleiste“ aktiviert ist."
     },
     "indentRail": {
       "label": "Einzugslinie",
       "tooltip": "Rückt den Listeninhalt ein und zeichnet eine senkrechte Linie in den Rand. Die Linie übernimmt die gewählte Themenfarbe und bleibt ohne diese unsichtbar."
     },
     "hasBar": {
-      "label": "Leiste",
+      "label": "Farbleiste",
       "tooltip": "Zeichnet eine farbige Leiste seitlich an der Listenkopfzeile, in der gewählten Themenfarbe."
     },
     "dockLiveHalo": {
@@ -482,7 +482,7 @@
   "typeOptions": {
     "chevron": {
       "label": "Pfeil",
-      "tooltip": "Zeigt einen Pfeil vor dem Listensymbol, der auf den Inhalt zeigt und sich beim Öffnen nach unten dreht. Wird von den Symbolen Winkel und Kreuz ignoriert, die das bereits tun."
+      "tooltip": "Zeigt einen Pfeil vor dem Listensymbol, der auf den Inhalt zeigt und sich beim Öffnen nach unten dreht. Wird bei den Symbolen Winkel und Kreuz nicht angeboten, die das bereits anzeigen."
     },
     "exclusive": {
       "label": "Nur eine Unterliste offen",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "einfacher Zähler",
-    "badge": "Badge",
-    "nakedBadge": "schlichtes Badge",
+    "badge": "Badge „5 live“",
+    "nakedBadge": "Badge „5“",
     "withTotalCount": "Mit Gesamtzahl der Kanäle",
     "withLiveIcon": "Mit Gesamtzahl der Kanäle und Live/Offline-Symbol"
   },

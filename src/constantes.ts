@@ -409,7 +409,7 @@ export const currentConfig = 'currentConfig';
 export const ALL_OTHER_CHANNELS_ELEMENT = {
         "id": ALL_OTHER_CHANNELS,
         "channel_id": ALL_OTHER_CHANNELS,
-        "channel_name": "All others channels",
+        "channel_name": "All other channels",
         "sort": ALPHA_SORT,
         "type": ALL_OTHER_HEADER_NONE,
         "height": HEADER_HEIGHT_MEDIUM,

@@ -24,7 +24,7 @@
       "title": "Jak połączyć się za pierwszym razem",
       "intro": "To rozszerzenie nigdy nie odczytuje Twojego konta Twitch z własnej inicjatywy. Aby zbudować pasek boczny, potrzebuje listy obserwowanych przez Ciebie kanałów, a Twitch udostępnia tę listę tylko za Twoją zgodą: musisz raz autoryzować aplikację na swoim koncie. Dopóki tego nie zrobisz, rozszerzenie nie ma dostępu do niczego, a pasek boczny pozostaje pusty.",
       "stepsTitle": "Autoryzacja aplikacji",
-      "step1": "Na pasku bocznym Twitcha, tam gdzie rozszerzenie normalnie pokazywałoby Twoje foldery, kliknij «Autoryzuj rozszerzenie». Pojawi się kod aktywacyjny.",
+      "step1": "Na pasku bocznym Twitcha, tam gdzie rozszerzenie normalnie pokazywałoby Twoje listy, kliknij «Autoryzuj rozszerzenie». Pojawi się kod aktywacyjny.",
       "step2": "Kliknij kod. Twitch otworzy się na twitch.tv/activate z już wpisanym kodem.",
       "step3": "Zezwól aplikacji na dostęp do Twojego konta.",
       "outro": "To wszystko. Pasek boczny wypełnia się sam po kilku sekundach i nie zostaniesz o to zapytany ponownie — rozszerzenie samo podtrzymuje autoryzację.",
@@ -279,17 +279,17 @@
     "off": "Wył."
   },
   "configPopup": {
-    "title": "Zorganizuj swoje ulubione",
+    "title": "Zorganizuj swoje listy",
     "channelsList": "Lista kanałów",
     "save": "Zapisz",
-    "resetPrompt": "Czy na pewno chcesz zresetować konfigurację?",
+    "resetPrompt": "Zresetować konfigurację?",
     "configList": "Konfiguracja",
     "display": "Podgląd",
     "reset": "Zresetuj konfigurację",
     "cancel": "Anuluj",
     "cleanConfig": "Wyczyść konfigurację",
     "cleanConfigTooltip": "{count, plural, one {Nie obserwujesz już # kanału z tej konfiguracji. Usuń go z listy} few {Nie obserwujesz już # kanałów z tej konfiguracji. Usuń je z listy} many {Nie obserwujesz już # kanałów z tej konfiguracji. Usuń je z listy} other {Nie obserwujesz już # kanałów z tej konfiguracji. Usuń je z listy}} (pamiętaj, aby zapisać).",
-    "addNewListToRoot": "Dodaj nową listę do elementu głównego",
+    "addNewListToRoot": "Dodaj listę",
     "close": "Zamknij",
     "export": "Eksportuj",
     "exportTooltip": "Eksportuj konfigurację",
@@ -301,11 +301,11 @@
     "import": "Importuj",
     "importTooltip": "Importuj konfigurację",
     "importPrompt": "Wklej tutaj konfigurację.",
-    "importWarning": "Bieżąca konfiguracja zostanie zastąpiona do czasu jej zapisania.",
+    "importWarning": "Nic nie zostanie zachowane, dopóki nie zapiszesz.",
     "importPlaceholder": "Wklej tutaj wyeksportowaną konfigurację…",
     "importError": "Nieprawidłowa lub nieczytelna konfiguracja.",
     "importErrorEmpty": "Najpierw wklej konfigurację.",
-    "addSeparatorToRoot": "Dodaj separator do elementu głównego",
+    "addSeparatorToRoot": "Dodaj separator",
     "deleteListPrompt": "Usunąć listę „{name}” wraz z całą zawartością?",
     "delete": "Usuń",
     "clearListPrompt": "Reguła automatyczna sama wypełnia listę: kanały, podlisty i separatory z listy „{name}” zostaną usunięte. Kontynuować?",
@@ -321,7 +321,7 @@
     "listName": "Nazwa listy",
     "listNamePlaceholder": "Wpisz nazwę listy",
     "behavior": "Zachowanie",
-    "sortStrategy": "Sortowanie niestandardowe pozwala samodzielnie określić kolejność; alpha/viewer jest wystarczająco jasne. UWAGA: sortowanie ALPHA/VIEWER powinno być używane tylko na liście zawierającej wyłącznie kanały",
+    "sortStrategy": "Niestandardowe: Twoja kolejność. Alfabetyczne i według widzów: kanały są sortowane automatycznie. Podlisty trafiają wtedy pod nie, a separatory są ukryte.",
     "sortMode": "Tryb sortowania",
     "style": "Styl",
     "headerSize": "Rozmiar nagłówka",
@@ -338,7 +338,7 @@
     "headerMode": "Nagłówek",
     "headerModeHelp": "Pokazuje klikalny nagłówek nad «Wszystkie pozostałe kanały». Kliknięcie przełącza sortowanie (alfabetyczne / liczba widzów) na bieżącą sesję, bez zmiany zapisanej konfiguracji.",
     "listLayout": "Układ",
-    "listLayoutHelp": "Jak rozmieszczona jest zawartość tej listy: wiersze, kolumny obok siebie, karty, siatka awatarów lub przewijany pasek.",
+    "listLayoutHelp": "Kolumny i Karty układają podlisty; pozostałe układają kanały.",
     "listColumns": "Kolumny",
     "maxItems": "Maks. liczba pokazanych elementów",
     "maxItemsHelp": "Pokazywane są tylko pierwsze N pozycji, reszta pod rozwijanym wierszem. 0 = bez limitu.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "Ten element jest już na liście",
-    "addList": "Dodaj nową listę w {listId}",
+    "addList": "Dodaj podlistę",
     "addSeparator": "Dodaj separator",
     "separatorPlaceholder": "Etykieta separatora (opcjonalnie)",
     "smartListLocked": "Smartlist: jej zawartość pochodzi z reguły, nic nie można dodać ręcznie",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "i wpisz ten kod lub kliknij kod poniżej:",
     "authWaiting": "Oczekiwanie na autoryzację…",
     "noLiveChannels": "Brak kanałów na żywo",
-    "noLiveChannelsHint": "Żaden z kanałów w Twoich folderach nie jest teraz online.",
-    "emptyConfig": "Nie utworzono jeszcze folderów",
-    "emptyConfigHint": "Posegreguj obserwowane kanały w foldery, aby znaleźć je tutaj.",
+    "noLiveChannelsHint": "Żaden z kanałów na Twoich listach nie jest teraz online.",
+    "emptyConfig": "Nie utworzono jeszcze list",
+    "emptyConfigHint": "Posegreguj obserwowane kanały na listy, aby znaleźć je tutaj.",
     "openConfig": "Otwórz okno konfiguracji",
     "howToCreateConfig": "Jak utworzyć moją konfigurację",
     "portDisconnected": "Utracono połączenie",
     "reconnectIn": "Ponowna próba za {seconds} s",
     "reconnecting": "Ponowne łączenie…",
     "contextLost": "Rozszerzenie zaktualizowane",
-    "contextLostHint": "Odśwież stronę, aby odzyskać swoje foldery.",
-    "waitingConfig": "Wczytywanie Twoich folderów",
+    "contextLostHint": "Odśwież stronę, aby odzyskać swoje listy.",
+    "waitingConfig": "Wczytywanie Twoich list",
     "waitingConfigHint": "Pobieramy Twoją konfigurację i obserwowane kanały."
   },
   "sortSelect": {
@@ -456,22 +456,22 @@
       "tooltip": "Lista rozwija/zwija się po kliknięciu nagłówka."
     },
     "showEvenIfOffline": {
-      "label": "Zawsze pokazuj",
-      "tooltip": "Lista jest wyświetlana nawet wtedy, gdy żaden z jej kanałów nie jest na żywo."
+      "label": "Zachowaj nagłówek, gdy nikt nie nadaje",
+      "tooltip": "Nagłówek listy pozostaje na pasku bocznym, nawet gdy nikt z listy nie nadaje. Kanały offline pozostają ukryte."
     },
     "keepOneOpener": "Lista musi mieć co najmniej jeden sposób otwierania"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Zaokrąglony nagłówek",
-      "tooltip": "Zaokrąglony nagłówek listy, podświetlany po najechaniu myszą. Pasek boczny podąża za zaokrągleniami, gdy włączona jest opcja \"Pasek\"."
+      "tooltip": "Zaokrąglony nagłówek listy, podświetlany po najechaniu myszą. Kolorowy pasek podąża za zaokrągleniami, gdy włączona jest opcja \"Kolorowy pasek\"."
     },
     "indentRail": {
       "label": "Linia wcięcia",
       "tooltip": "Wcina zawartość listy i rysuje pionową linię na marginesie. Linia przyjmuje wybrany kolor motywu, a bez niego pozostaje niewidoczna."
     },
     "hasBar": {
-      "label": "Pasek",
+      "label": "Kolorowy pasek",
       "tooltip": "Rysuje kolorowy pasek z boku nagłówka listy, w wybranym kolorze motywu."
     },
     "dockLiveHalo": {
@@ -482,7 +482,7 @@
   "typeOptions": {
     "chevron": {
       "label": "Strzałka",
-      "tooltip": "Pokazuje strzałkę przed ikoną listy, skierowaną na zawartość i obracającą się w dół po otwarciu. Ikony kąta i krzyżyka ją pomijają, bo już to robią."
+      "tooltip": "Pokazuje strzałkę przed ikoną listy, skierowaną na zawartość i obracającą się w dół po otwarciu. Niedostępna z ikonami kąta i krzyżyka, które już to pokazują."
     },
     "exclusive": {
       "label": "Tylko jedna podlista otwarta",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "prosty licznik",
-    "badge": "odznaka",
-    "nakedBadge": "prosta odznaka",
+    "badge": "Odznaka „5 live”",
+    "nakedBadge": "Odznaka „5”",
     "withTotalCount": "Z łączną liczbą kanałów",
     "withLiveIcon": "Z łączną liczbą kanałów oraz ikoną na żywo/offline"
   },

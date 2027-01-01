@@ -24,7 +24,7 @@
       "title": "Näin yhdistät ensimmäisellä kerralla",
       "intro": "Tämä laajennus ei koskaan lue Twitch-tiliäsi omin päin. Sivupalkkisi rakentamiseen se tarvitsee listan seuraamistasi kanavista, ja Twitch luovuttaa sen listan vain jos annat luvan: sinun on kertaalleen valtuutettava sovellus tililläsi. Niin kauan kuin sitä ei ole tehty, laajennuksella ei ole pääsyä mihinkään ja sivupalkkisi pysyy tyhjänä.",
       "stepsTitle": "Sovelluksen valtuuttaminen",
-      "step1": "Napsauta Twitchin sivupalkissa, siinä kohdassa jossa laajennus tavallisesti näyttäisi kansiosi, kohtaa ”Valtuuta laajennus”. Näkyviin tulee aktivointikoodi.",
+      "step1": "Napsauta Twitchin sivupalkissa, siinä kohdassa jossa laajennus tavallisesti näyttäisi listasi, kohtaa ”Valtuuta laajennus”. Näkyviin tulee aktivointikoodi.",
       "step2": "Napsauta koodia. Twitch avautuu osoitteeseen twitch.tv/activate koodi valmiiksi täytettynä.",
       "step3": "Anna sovellukselle lupa käyttää tiliäsi.",
       "outro": "Siinä kaikki. Sivupalkki täyttyy itsestään muutamassa sekunnissa, eikä sinulta kysytä uudelleen — laajennus pitää valtuutuksen voimassa omin neuvoin.",
@@ -279,17 +279,17 @@
     "off": "Pois"
   },
   "configPopup": {
-    "title": "Järjestä suosikkisi",
+    "title": "Järjestä listasi",
     "channelsList": "Kanavaluettelo",
     "save": "Tallenna",
-    "resetPrompt": "Haluatko varmasti nollata asetukset?",
+    "resetPrompt": "Nollataanko asetukset?",
     "configList": "Asetukset",
     "display": "Esikatselu",
     "reset": "Nollaa asetukset",
     "cancel": "Peruuta",
     "cleanConfig": "Siivoa määritykset",
     "cleanConfigTooltip": "{count, plural, one {# kanavaa näissä määrityksissä ei enää seurata. Poista se luettelosta} other {# kanavaa näissä määrityksissä ei enää seurata. Poista ne luettelosta}} (muista tallentaa).",
-    "addNewListToRoot": "Lisää uusi lista juurielementtiin",
+    "addNewListToRoot": "Lisää lista",
     "close": "Sulje",
     "export": "Vie",
     "exportTooltip": "Vie kokoonpano",
@@ -301,11 +301,11 @@
     "import": "Tuo",
     "importTooltip": "Tuo kokoonpano",
     "importPrompt": "Liitä kokoonpano tähän.",
-    "importWarning": "Nykyinen kokoonpano korvataan siihen asti, kunnes tallennat sen.",
+    "importWarning": "Mitään ei säilytetä ennen kuin tallennat.",
     "importPlaceholder": "Liitä viety kokoonpano tähän…",
     "importError": "Virheellinen tai lukukelvoton kokoonpano.",
     "importErrorEmpty": "Liitä ensin kokoonpano.",
-    "addSeparatorToRoot": "Lisää erotin juurielementtiin",
+    "addSeparatorToRoot": "Lisää erotin",
     "deleteListPrompt": "Poistetaanko lista ”{name}” ja koko sen sisältö?",
     "delete": "Poista",
     "clearListPrompt": "Automaattinen sääntö täyttää listan itse: listan ”{name}” kanavat, alilistat ja erottimet poistetaan. Jatketaanko?",
@@ -321,7 +321,7 @@
     "listName": "Listan nimi",
     "listNamePlaceholder": "Syötä listan nimi",
     "behavior": "Käyttäytyminen",
-    "sortStrategy": "Mukautetun lajittelun avulla voit määrittää järjestyksen itse; alpha/viewer on riittävän selkeä. HUOM: käytä ALPHA/VIEWER-lajittelua vain listassa, joka sisältää pelkästään kanavia",
+    "sortStrategy": "Mukautettu: oma järjestyksesi. Aakkosjärjestys ja katsojat: kanavat lajitellaan automaattisesti. Alilistat siirtyvät silloin alle ja erottimet piilotetaan.",
     "sortMode": "Lajittelutila",
     "style": "Tyyli",
     "headerSize": "Otsikon koko",
@@ -338,7 +338,7 @@
     "headerMode": "Otsikko",
     "headerModeHelp": "Näyttää napsautettavan otsikon kohdan ”Kaikki muut kanavat” yläpuolella. Napsautus vaihtaa lajittelun (aakkosjärjestys / katsojamäärä) nykyisen istunnon ajaksi muuttamatta tallennettua kokoonpanoa.",
     "listLayout": "Asettelu",
-    "listLayoutHelp": "Miten tämän listan sisältö on järjestetty: rivit, rinnakkaiset sarakkeet, välilehdet, avatarien ruudukko tai vieritettävä telakka.",
+    "listLayoutHelp": "Sarakkeet ja Välilehdet järjestävät alilistoja; muut järjestävät kanavia.",
     "listColumns": "Sarakkeet",
     "maxItems": "Näytettävien kohteiden enimmäismäärä",
     "maxItemsHelp": "Vain ensimmäiset N kohdetta näkyvät, loput piilossa laajennettavan rivin takana. 0 = rajoittamaton.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "Kohde on jo listalla",
-    "addList": "Lisää uusi lista kohteeseen {listId}",
+    "addList": "Lisää alilista",
     "addSeparator": "Lisää erotin",
     "separatorPlaceholder": "Erottimen nimi (valinnainen)",
     "smartListLocked": "Smartlist: sen sisältö tulee säännöstä, käsin ei voi lisätä mitään",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "ja syötä tämä koodi tai napsauta alla olevaa koodia:",
     "authWaiting": "Odotetaan valtuutusta…",
     "noLiveChannels": "Ei kanavia livenä",
-    "noLiveChannelsHint": "Yksikään kansioidesi kanava ei ole juuri nyt verkossa.",
-    "emptyConfig": "Ei vielä luotuja kansioita",
-    "emptyConfigHint": "Lajittele seuraamasi kanavat kansioihin, niin löydät ne täältä.",
+    "noLiveChannelsHint": "Yksikään listojesi kanava ei ole juuri nyt verkossa.",
+    "emptyConfig": "Ei vielä luotuja listoja",
+    "emptyConfigHint": "Lajittele seuraamasi kanavat listoihin, niin löydät ne täältä.",
     "openConfig": "Avaa asetusikkuna",
     "howToCreateConfig": "Kuinka luon määritykseni",
     "portDisconnected": "Yhteys katkesi",
     "reconnectIn": "Uusi yritys {seconds} s kuluttua",
     "reconnecting": "Yhdistetään uudelleen…",
     "contextLost": "Laajennus päivitettiin",
-    "contextLostHint": "Päivitä sivu saadaksesi kansiosi takaisin.",
-    "waitingConfig": "Ladataan kansioitasi",
+    "contextLostHint": "Päivitä sivu saadaksesi listasi takaisin.",
+    "waitingConfig": "Ladataan listojasi",
     "waitingConfigHint": "Haetaan asetuksiasi ja seuraamiasi kanavia."
   },
   "sortSelect": {
@@ -456,22 +456,22 @@
       "tooltip": "Lista laajenee/supistuu, kun otsikkoa napsautetaan."
     },
     "showEvenIfOffline": {
-      "label": "Näytä aina",
-      "tooltip": "Lista näytetään silloinkin, kun yksikään sen kanavista ei ole livenä."
+      "label": "Säilytä otsikko, kun kukaan ei ole livenä",
+      "tooltip": "Listan otsikko pysyy sivupalkissa, vaikka kukaan listalla ei ole livenä. Offline-kanavat pysyvät piilossa."
     },
     "keepOneOpener": "Listalla täytyy olla vähintään yksi tapa avautua"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Pyöristetty otsikko",
-      "tooltip": "Pyöristetty listan otsikko, joka korostuu hiiren osoittimen alla. Sivupalkki seuraa pyöristettyjä kulmia, kun \"Palkki\"-asetus on käytössä."
+      "tooltip": "Pyöristetty listan otsikko, joka korostuu hiiren osoittimen alla. Väripalkki seuraa pyöristettyjä kulmia, kun \"Väripalkki\"-asetus on käytössä."
     },
     "indentRail": {
       "label": "Sisennysviiva",
       "tooltip": "Sisentää listan sisällön ja piirtää pystysuoran viivan marginaaliin. Viiva saa valitun teeman värin ja pysyy näkymättömänä ilman sitä."
     },
     "hasBar": {
-      "label": "Palkki",
+      "label": "Väripalkki",
       "tooltip": "Piirtää värillisen palkin listan otsikon sivuun, valitulla teeman värillä."
     },
     "dockLiveHalo": {
@@ -482,7 +482,7 @@
   "typeOptions": {
     "chevron": {
       "label": "Nuoli",
-      "tooltip": "Näyttää nuolen listan kuvakkeen edessä. Se osoittaa sisältöön ja kääntyy alas, kun lista on auki. Kulma- ja ristikuvakkeet ohittavat sen, koska ne tekevät jo saman."
+      "tooltip": "Näyttää nuolen listan kuvakkeen edessä. Se osoittaa sisältöön ja kääntyy alas, kun lista on auki. Ei tarjolla kulma- ja ristikuvakkeille, jotka näyttävät sen jo."
     },
     "exclusive": {
       "label": "Vain yksi alilista auki",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "yksinkertainen laskuri",
-    "badge": "merkki",
-    "nakedBadge": "pelkkä merkki",
+    "badge": "Merkki ”5 live”",
+    "nakedBadge": "Merkki ”5”",
     "withTotalCount": "Kanavien kokonaismäärällä",
     "withLiveIcon": "Kanavien kokonaismäärällä sekä live/offline-kuvakkeella"
   },

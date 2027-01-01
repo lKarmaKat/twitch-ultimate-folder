@@ -24,7 +24,7 @@
       "title": "Comment se connecter la première fois",
       "intro": "Cette extension ne lit jamais votre compte Twitch d'elle-même. Pour construire votre barre latérale, elle a besoin de la liste des chaînes que vous suivez, et Twitch ne la transmet que si vous l'y autorisez : vous devez autoriser l'application sur votre compte, une fois. Tant que ce n'est pas fait, l'extension n'a accès à rien et votre barre latérale reste vide.",
       "stepsTitle": "Autoriser l'application",
-      "step1": "Dans la barre latérale de Twitch, là où l'extension affichera vos dossiers, cliquez sur « Autoriser l'extension ». Un code d'activation apparaît.",
+      "step1": "Dans la barre latérale de Twitch, là où l'extension affichera vos listes, cliquez sur « Autoriser l'extension ». Un code d'activation apparaît.",
       "step2": "Cliquez sur le code. Twitch s'ouvre sur twitch.tv/activate, le code déjà rempli.",
       "step3": "Autorisez l'application à accéder à votre compte.",
       "outro": "C'est tout. La barre latérale se remplit d'elle-même au bout de quelques secondes, et la question ne vous sera plus posée — l'extension maintient l'autorisation active toute seule.",
@@ -206,7 +206,7 @@
         "flyout": "Flottant",
         "tabs": "Onglets",
         "grid": "Grille",
-        "dock": "Bande"
+        "dock": "Dock"
       },
       "steps": {
         "stack": [
@@ -245,7 +245,7 @@
         ],
         "dock": [
           "Créez une liste.",
-          "Choisissez Disposition → « Bande (avatars seuls) ».",
+          "Choisissez Disposition → « Dock (avatars seuls) ».",
           "Glissez-y des chaînes.",
           "Les chaînes se réduisent à une rangée d’avatars.",
           "Cliquez sur « Enregistrer »."
@@ -279,17 +279,17 @@
     "off": "Non"
   },
   "configPopup": {
-    "title": "Organisez vos favoris",
-    "channelsList": "Listes des chaînes",
+    "title": "Organisez vos listes",
+    "channelsList": "Liste des chaînes",
     "save": "Enregistrer",
-    "resetPrompt": "Étes vous sûr de vouloir supprimer la configuration ?",
+    "resetPrompt": "Réinitialiser la configuration ?",
     "configList": "Configuration",
-    "display": "Prévisualisation",
+    "display": "Aperçu",
     "reset": "Réinitialiser la configuration",
     "cancel": "Annuler",
     "cleanConfig": "Nettoyer la configuration",
     "cleanConfigTooltip": "{count, plural, one {# chaîne de cette configuration n'est plus suivie. La retirer de la liste} other {# chaînes de cette configuration ne sont plus suivies. Les retirer de la liste}} (pensez ensuite à enregistrer).",
-    "addNewListToRoot": "Ajouter une nouvelle liste à la liste racine",
+    "addNewListToRoot": "Ajouter une liste",
     "close": "Fermer",
     "export": "Exporter",
     "exportTooltip": "Exporter la configuration",
@@ -301,11 +301,11 @@
     "import": "Importer",
     "importTooltip": "Importer une configuration",
     "importPrompt": "Collez la configuration ici.",
-    "importWarning": "La configuration actuelle sera remplacée jusqu'à ce que vous l'enregistriez.",
+    "importWarning": "Rien n'est conservé tant que vous n'avez pas enregistré.",
     "importPlaceholder": "Collez ici la configuration exportée…",
     "importError": "Configuration invalide ou illisible.",
     "importErrorEmpty": "Collez d'abord une configuration.",
-    "addSeparatorToRoot": "Ajouter un séparateur à l'élément racine",
+    "addSeparatorToRoot": "Ajouter un séparateur",
     "deleteListPrompt": "Supprimer la liste « {name} » et tout son contenu ?",
     "delete": "Supprimer",
     "clearListPrompt": "Une règle automatique remplit la liste toute seule : les chaînes, sous-listes et séparateurs de « {name} » seront retirés. Continuer ?",
@@ -321,7 +321,7 @@
     "listName": "Nom de la liste",
     "listNamePlaceholder": "Entrez le nom de la liste",
     "behavior": "Comportement",
-    "sortStrategy": "le tri personnalisé vous permet de définir l'ordre de tri, alpha/viewer est suffisamment explicite, ATTENTION vous devriez utiliser le tri ALPHA/VIEWER sur une liste qui ne contient que des chaînes",
+    "sortStrategy": "Personnalisé : votre ordre. Alphabétique et spectateurs : tri automatique des chaînes. Les sous-listes passent alors en dessous et les séparateurs sont masqués.",
     "sortMode": "Mode de tri",
     "style": "Style",
     "headerSize": "Taille de l'en-tête",
@@ -330,15 +330,15 @@
     "listHeaderBadge": "Style de la pastille d'en-tête de liste",
     "help": "Aide",
     "headerSizeHelp": "Hauteur de l'en-tête de liste. Un en-tête petit est compact et n'affiche pas d'icône.",
-    "listIconHelp": "Icone qui s'affiche à côté du nom de la liste",
-    "listHeaderBarColorHelp": "Colore la barre d'en-tête, la pastille, l'icône et le rail d'indentation de la liste",
+    "listIconHelp": "Icône qui s'affiche à côté du nom de la liste",
+    "listHeaderBarColorHelp": "Colore la barre d'en-tête, la pastille, l'icône et le trait de retrait de la liste",
     "listCounterBadgeHelp": "Style de la pastille qui affiche le nombre de chaînes en ligne",
     "selectListPrompt": "Cliquez sur l'en-tête d'une liste pour la personnaliser",
     "emptyConfigPrompt": "Ajoutez une liste ou un élément « Toutes les autres chaînes » pour commencer à personnaliser",
     "headerMode": "En-tête",
     "headerModeHelp": "Affiche un en-tête cliquable au-dessus de « Toutes les autres chaînes ». Un clic bascule le tri (alphabétique / nombre de viewers) pour la session en cours, sans modifier la configuration enregistrée.",
     "listLayout": "Disposition",
-    "listLayoutHelp": "Comment le contenu de cette liste est disposé : lignes, colonnes côte à côte, onglets, grille d'avatars, ou bande défilante.",
+    "listLayoutHelp": "Colonnes et Onglets présentent des sous-listes ; les autres présentent des chaînes.",
     "listColumns": "Colonnes",
     "maxItems": "Nombre maximum affiché",
     "maxItemsHelp": "Seules les N premières entrées s'affichent, avec une ligne de repli pour le reste. 0 = illimité.",
@@ -357,7 +357,7 @@
     "sourceMoveUp": "Monter dans le cycle",
     "sourceMoveDown": "Descendre dans le cycle",
     "sourceAutoRotate": "Défilement automatique",
-    "sourceAutoRotateHelp": "Passe à la catégorie suivante toute seule. En pause tant que le pointeur est sur le bandeau.",
+    "sourceAutoRotateHelp": "Passe à la catégorie suivante toute seule. En pause tant que le pointeur est sur l'en-tête.",
     "sourceRotateSeconds": "Toutes les (secondes)",
     "groupLayout": "Disposition",
     "groupContent": "Contenu",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "L'élément est déjà dans la liste",
-    "addList": "Ajouter une nouvelle liste dans {listId}",
+    "addList": "Ajouter une sous-liste",
     "addSeparator": "Ajouter un séparateur",
     "separatorPlaceholder": "Libellé du séparateur (facultatif)",
     "smartListLocked": "Smartlist : son contenu vient de sa règle, on ne peut rien y ajouter à la main",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "et entrez ce code ou cliquez sur le code ci-dessous :",
     "authWaiting": "En attente de l'autorisation…",
     "noLiveChannels": "Aucune chaîne en direct",
-    "noLiveChannelsHint": "Aucune chaîne de vos dossiers n'est en ligne pour le moment.",
-    "emptyConfig": "Aucun dossier configuré",
-    "emptyConfigHint": "Rangez vos chaînes suivies dans des dossiers pour les retrouver ici.",
-    "openConfig": "Ouvrir la popup de config",
+    "noLiveChannelsHint": "Aucune chaîne de vos listes n'est en ligne pour le moment.",
+    "emptyConfig": "Aucune liste configurée",
+    "emptyConfigHint": "Rangez vos chaînes suivies dans des listes pour les retrouver ici.",
+    "openConfig": "Ouvrir la fenêtre de configuration",
     "howToCreateConfig": "Comment créer ma configuration",
     "portDisconnected": "Connexion perdue",
     "reconnectIn": "Nouvelle tentative dans {seconds} s",
     "reconnecting": "Reconnexion en cours…",
     "contextLost": "Extension mise à jour",
-    "contextLostHint": "Rafraîchissez la page pour retrouver vos dossiers.",
-    "waitingConfig": "Chargement de vos dossiers",
+    "contextLostHint": "Rafraîchissez la page pour retrouver vos listes.",
+    "waitingConfig": "Chargement de vos listes",
     "waitingConfigHint": "On récupère votre configuration et vos chaînes suivies."
   },
   "sortSelect": {
@@ -453,36 +453,36 @@
     },
     "extendsOnClick": {
       "label": "Se déplie au clic",
-      "tooltip": "La liste se déplie/replie au clic sur le header."
+      "tooltip": "La liste se déplie/replie au clic sur l'en-tête."
     },
     "showEvenIfOffline": {
-      "label": "Toujours afficher",
-      "tooltip": "La liste s'affiche même si aucune chaîne n'est en ligne"
+      "label": "Garder l'en-tête si personne n'est en live",
+      "tooltip": "L'en-tête de la liste reste dans la barre latérale même quand personne n'y est en direct. Les chaînes hors ligne restent masquées."
     },
     "keepOneOpener": "Une liste doit garder au moins un moyen de s’ouvrir"
   },
   "styleOptions": {
     "pillHeader": {
-      "label": "Header arrondi",
-      "tooltip": "Header de liste aux coins arrondis, mis en valeur au survol. La barre latérale suit les coins lorsque l'option « Barre » est activée."
+      "label": "En-tête arrondi",
+      "tooltip": "En-tête de liste aux coins arrondis, mis en valeur au survol. La barre de couleur suit les coins lorsque l'option « Barre de couleur » est activée."
     },
     "indentRail": {
-      "label": "Rail d'indentation",
+      "label": "Trait de retrait",
       "tooltip": "Indente le contenu de la liste et trace une ligne verticale dans la marge. La ligne prend la couleur de thème sélectionnée, et reste invisible sans."
     },
     "hasBar": {
-      "label": "Barre",
+      "label": "Barre de couleur",
       "tooltip": "Affiche une barre colorée sur le côté de l'en-tête de liste, avec la couleur de thème sélectionnée."
     },
     "dockLiveHalo": {
       "label": "Halo des chaînes en direct",
-      "tooltip": "Affiche un halo rouge autour de l'avatar des chaînes en direct en layout dock."
+      "tooltip": "Affiche un halo rouge autour de l'avatar des chaînes en direct dans la disposition Dock."
     }
   },
   "typeOptions": {
     "chevron": {
       "label": "Chevron",
-      "tooltip": "Affiche un chevron avant l'icône de la liste, pointant vers le contenu et pivotant vers le bas à l'ouverture. Ignoré par les icônes angle et croix, qui le font déjà."
+      "tooltip": "Affiche un chevron avant l'icône de la liste, pointant vers le contenu et pivotant vers le bas à l'ouverture. Non proposé avec les icônes angle et croix, qui l'indiquent déjà."
     },
     "exclusive": {
       "label": "Une seule sous-liste ouverte",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "Compteur simple",
-    "badge": "Pastille",
-    "nakedBadge": "Pastille nue",
+    "badge": "Pastille « 5 live »",
+    "nakedBadge": "Pastille « 5 »",
     "withTotalCount": "Avec compteur total de chaînes",
     "withLiveIcon": "Avec compteur total de chaînes et icône live/non live"
   },
@@ -583,7 +583,7 @@
     "flyout": "Panneau flottant",
     "tabs": "Onglets",
     "grid": "Grille",
-    "dock": "Bande (avatars seuls)"
+    "dock": "Dock (avatars seuls)"
   },
   "sourceKind": {
     "manual": "Manuelle",

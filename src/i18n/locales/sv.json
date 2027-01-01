@@ -24,7 +24,7 @@
       "title": "Så ansluter du första gången",
       "intro": "Det här tillägget läser aldrig ditt Twitch-konto på eget bevåg. För att bygga ditt sidofält behöver det listan över kanaler du följer, och Twitch lämnar bara ut den listan om du tillåter det: du måste godkänna applikationen på ditt konto, en gång. Så länge det inte är gjort har tillägget ingen åtkomst till någonting och ditt sidofält förblir tomt.",
       "stepsTitle": "Godkänna applikationen",
-      "step1": "I Twitchs sidofält, där tillägget normalt skulle visa dina mappar, klicka på ”Godkänn tillägget”. En aktiveringskod visas.",
+      "step1": "I Twitchs sidofält, där tillägget normalt skulle visa dina listor, klicka på ”Godkänn tillägget”. En aktiveringskod visas.",
       "step2": "Klicka på koden. Twitch öppnas på twitch.tv/activate med koden redan ifylld.",
       "step3": "Godkänn att applikationen får åtkomst till ditt konto.",
       "outro": "Det är allt. Sidofältet fyller sig självt efter några sekunder, och du kommer inte att tillfrågas igen — tillägget håller själv godkännandet vid liv.",
@@ -279,17 +279,17 @@
     "off": "Av"
   },
   "configPopup": {
-    "title": "Organisera dina favoriter",
+    "title": "Organisera dina listor",
     "channelsList": "Kanallista",
     "save": "Spara",
-    "resetPrompt": "Är du säker på att du vill återställa konfigurationen?",
+    "resetPrompt": "Återställa konfigurationen?",
     "configList": "Konfiguration",
     "display": "Förhandsgranskning",
     "reset": "Återställ konfiguration",
     "cancel": "Avbryt",
     "cleanConfig": "Rensa konfigurationen",
     "cleanConfigTooltip": "{count, plural, one {# kanal i den här konfigurationen följs inte längre. Ta bort den från listan} other {# kanaler i den här konfigurationen följs inte längre. Ta bort dem från listan}} (kom ihåg att spara).",
-    "addNewListToRoot": "Lägg till ny lista i rotelementet",
+    "addNewListToRoot": "Lägg till en lista",
     "close": "Stäng",
     "export": "Exportera",
     "exportTooltip": "Exportera konfigurationen",
@@ -301,11 +301,11 @@
     "import": "Importera",
     "importTooltip": "Importera en konfiguration",
     "importPrompt": "Klistra in konfigurationen här.",
-    "importWarning": "Den aktuella konfigurationen ersätts tills du sparar den.",
+    "importWarning": "Inget behålls förrän du sparar.",
     "importPlaceholder": "Klistra in den exporterade konfigurationen här…",
     "importError": "Ogiltig eller oläsbar konfiguration.",
     "importErrorEmpty": "Klistra in en konfiguration först.",
-    "addSeparatorToRoot": "Lägg till en avdelare i rotelementet",
+    "addSeparatorToRoot": "Lägg till en avdelare",
     "deleteListPrompt": "Ta bort listan ”{name}” och allt i den?",
     "delete": "Ta bort",
     "clearListPrompt": "En automatisk regel fyller listan själv: kanaler, underlistor och avdelare i ”{name}” tas bort. Fortsätta?",
@@ -321,7 +321,7 @@
     "listName": "Listnamn",
     "listNamePlaceholder": "Ange listnamn",
     "behavior": "Beteende",
-    "sortStrategy": "Med anpassad sortering kan du själv bestämma sorteringsordningen; alpha/viewer är tydliga nog. OBS: använd ALPHA/VIEWER-sortering endast på en lista som bara innehåller kanaler",
+    "sortStrategy": "Anpassad: din egen ordning. Alfabetisk och tittare: kanalerna sorteras automatiskt. Underlistor hamnar då nedanför och avdelare döljs.",
     "sortMode": "Sorteringsläge",
     "style": "Stil",
     "headerSize": "Storlek på listhuvud",
@@ -338,7 +338,7 @@
     "headerMode": "Rubrik",
     "headerModeHelp": "Visar en klickbar rubrik ovanför ”Alla andra kanaler”. Ett klick växlar sorteringen (bokstavsordning / antal tittare) för den aktuella sessionen, utan att ändra den sparade konfigurationen.",
     "listLayout": "Layout",
-    "listLayoutHelp": "Hur innehållet i listan ordnas: rader, kolumner sida vid sida, flikar, ett rutnät av avatarer eller en rullbar docka.",
+    "listLayoutHelp": "Kolumner och Flikar ordnar underlistor; de andra ordnar kanaler.",
     "listColumns": "Kolumner",
     "maxItems": "Max antal visade poster",
     "maxItemsHelp": "Endast de första N posterna visas, med en utfällbar rad för resten. 0 = obegränsat.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "Objektet finns redan i listan",
-    "addList": "Lägg till ny lista i {listId}",
+    "addList": "Lägg till en underlista",
     "addSeparator": "Lägg till en avdelare",
     "separatorPlaceholder": "Avdelarens etikett (valfritt)",
     "smartListLocked": "Smartlist: innehållet kommer från regeln, inget kan läggas till för hand",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "och ange den här koden eller klicka på koden nedan:",
     "authWaiting": "Väntar på auktorisering…",
     "noLiveChannels": "Inga kanaler live",
-    "noLiveChannelsHint": "Ingen av kanalerna i dina mappar är online just nu.",
-    "emptyConfig": "Inga mappar har skapats än",
-    "emptyConfigHint": "Sortera kanalerna du följer i mappar för att hitta dem här.",
+    "noLiveChannelsHint": "Ingen av kanalerna i dina listor är online just nu.",
+    "emptyConfig": "Inga listor har skapats än",
+    "emptyConfigHint": "Sortera kanalerna du följer i listor för att hitta dem här.",
     "openConfig": "Öppna konfigurationsfönstret",
     "howToCreateConfig": "Så skapar du din konfiguration",
     "portDisconnected": "Anslutningen bröts",
     "reconnectIn": "Nytt försök om {seconds} s",
     "reconnecting": "Återansluter…",
     "contextLost": "Tillägget uppdaterades",
-    "contextLostHint": "Ladda om sidan för att få tillbaka dina mappar.",
-    "waitingConfig": "Laddar dina mappar",
+    "contextLostHint": "Ladda om sidan för att få tillbaka dina listor.",
+    "waitingConfig": "Laddar dina listor",
     "waitingConfigHint": "Vi hämtar din konfiguration och kanalerna du följer."
   },
   "sortSelect": {
@@ -456,22 +456,22 @@
       "tooltip": "Listan fälls ut/ihop när du klickar på rubriken."
     },
     "showEvenIfOffline": {
-      "label": "Visa alltid",
-      "tooltip": "Listan visas även när ingen av dess kanaler är live."
+      "label": "Behåll rubriken när ingen är live",
+      "tooltip": "Listans rubrik ligger kvar i sidofältet även när ingen i listan är live. Offlinekanaler förblir dolda."
     },
     "keepOneOpener": "En lista behöver minst ett sätt att öppnas"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Rundat listhuvud",
-      "tooltip": "Rundat listhuvud som markeras när muspekaren förs över det. Sidofältet följer hörnen när alternativet \"Fält\" är aktiverat."
+      "tooltip": "Rundat listhuvud som markeras när muspekaren förs över det. Färgfältet följer hörnen när alternativet \"Färgfält\" är aktiverat."
     },
     "indentRail": {
       "label": "Indragslinje",
       "tooltip": "Drar in listans innehåll och ritar en lodrät linje i marginalen. Linjen får den valda temafärgen och förblir osynlig utan den."
     },
     "hasBar": {
-      "label": "Fält",
+      "label": "Färgfält",
       "tooltip": "Ritar ett färgat fält på sidan av listans rubrik, i den valda temafärgen."
     },
     "dockLiveHalo": {
@@ -482,7 +482,7 @@
   "typeOptions": {
     "chevron": {
       "label": "Pil",
-      "tooltip": "Visar en pil före listans ikon, riktad mot innehållet och nedvänd när listan är öppen. Ignoreras av ikonerna vinkel och kryss, som redan gör det."
+      "tooltip": "Visar en pil före listans ikon, riktad mot innehållet och nedvänd när listan är öppen. Erbjuds inte med ikonerna vinkel och kryss, som redan visar det."
     },
     "exclusive": {
       "label": "Endast en underlista öppen",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "enkel räknare",
-    "badge": "badge",
-    "nakedBadge": "enkel badge",
+    "badge": "Badge ”5 live”",
+    "nakedBadge": "Badge ”5”",
     "withTotalCount": "Med totalt antal kanaler",
     "withLiveIcon": "Med totalt antal kanaler och live/offline-ikon"
   },

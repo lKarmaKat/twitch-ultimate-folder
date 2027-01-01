@@ -24,7 +24,7 @@
       "title": "Kako se povezati prvi put",
       "intro": "Ovo proširenje nikada samo od sebe ne čita vaš Twitch račun. Da bi izgradilo vašu bočnu traku, treba mu popis kanala koje pratite, a Twitch taj popis predaje samo ako to dopustite: morate jednom odobriti aplikaciju na svom računu. Dok se to ne učini, proširenje nema pristup ničemu i vaša bočna traka ostaje prazna.",
       "stepsTitle": "Odobravanje aplikacije",
-      "step1": "U Twitchevoj bočnoj traci, ondje gdje bi proširenje inače prikazivalo vaše mape, kliknite «Odobri proširenje». Pojavljuje se aktivacijski kod.",
+      "step1": "U Twitchevoj bočnoj traci, ondje gdje bi proširenje inače prikazivalo vaše popise, kliknite «Odobri proširenje». Pojavljuje se aktivacijski kod.",
       "step2": "Kliknite na kod. Twitch se otvara na twitch.tv/activate s već upisanim kodom.",
       "step3": "Odobrite aplikaciji pristup vašem računu.",
       "outro": "To je sve. Bočna traka se sama popuni nakon nekoliko sekundi i više vas se neće pitati — proširenje samo održava odobrenje aktivnim.",
@@ -279,17 +279,17 @@
     "off": "Ne"
   },
   "configPopup": {
-    "title": "Organizirajte svoje favorite",
+    "title": "Organizirajte svoje popise",
     "channelsList": "Popis kanala",
     "save": "Spremi",
-    "resetPrompt": "Jeste li sigurni da želite poništiti konfiguraciju?",
+    "resetPrompt": "Poništiti konfiguraciju?",
     "configList": "Konfiguracija",
     "display": "Pregled",
     "reset": "Poništi konfiguraciju",
     "cancel": "Odustani",
     "cleanConfig": "Očisti konfiguraciju",
     "cleanConfigTooltip": "{count, plural, one {# kanal u ovoj konfiguraciji više se ne prati. Ukloni ga s popisa} few {# kanala u ovoj konfiguraciji više se ne prate. Ukloni ih s popisa} other {# kanala u ovoj konfiguraciji više se ne prati. Ukloni ih s popisa}} (ne zaboravite spremiti).",
-    "addNewListToRoot": "Dodaj novi popis u korijenski element",
+    "addNewListToRoot": "Dodaj popis",
     "close": "Zatvori",
     "export": "Izvoz",
     "exportTooltip": "Izvezi konfiguraciju",
@@ -301,11 +301,11 @@
     "import": "Uvoz",
     "importTooltip": "Uvezi konfiguraciju",
     "importPrompt": "Zalijepite konfiguraciju ovdje.",
-    "importWarning": "Trenutačna konfiguracija bit će zamijenjena dok je ne spremite.",
+    "importWarning": "Ništa se ne zadržava dok ne spremite.",
     "importPlaceholder": "Zalijepite ovdje izvezenu konfiguraciju…",
     "importError": "Nevažeća ili nečitljiva konfiguracija.",
     "importErrorEmpty": "Najprije zalijepite konfiguraciju.",
-    "addSeparatorToRoot": "Dodaj razdjelnik u korijenski element",
+    "addSeparatorToRoot": "Dodaj razdjelnik",
     "deleteListPrompt": "Izbrisati popis „{name}” i sav njegov sadržaj?",
     "delete": "Izbriši",
     "clearListPrompt": "Automatsko pravilo samo popunjava popis: kanali, podpopisi i razdjelnici s popisa „{name}” bit će uklonjeni. Nastaviti?",
@@ -321,7 +321,7 @@
     "listName": "Naziv popisa",
     "listNamePlaceholder": "Unesite naziv popisa",
     "behavior": "Ponašanje",
-    "sortStrategy": "Prilagođeno razvrstavanje omogućuje vam da sami odredite redoslijed; alpha/gledatelji je dovoljno jasno. POZOR: razvrstavanje ALPHA/VIEWER koristite samo na popisu koji sadrži isključivo kanale",
+    "sortStrategy": "Prilagođeno: vaš redoslijed. Abecedno i gledatelji: kanali se razvrstavaju automatski. Podpopisi tada prelaze ispod, a razdjelnici se skrivaju.",
     "sortMode": "Način razvrstavanja",
     "style": "Stil",
     "headerSize": "Veličina zaglavlja",
@@ -338,7 +338,7 @@
     "headerMode": "Zaglavlje",
     "headerModeHelp": "Prikazuje zaglavlje na koje se može kliknuti iznad «Svi ostali kanali». Klik mijenja razvrstavanje (abecedno / broj gledatelja) za trenutačnu sesiju, bez mijenjanja spremljene konfiguracije.",
     "listLayout": "Raspored",
-    "listLayoutHelp": "Kako je raspoređen sadržaj ovog popisa: redovi, stupci jedan pored drugog, kartice, mreža avatara ili traka za pomicanje.",
+    "listLayoutHelp": "Stupci i Kartice raspoređuju podpopise; ostali raspoređuju kanale.",
     "listColumns": "Stupci",
     "maxItems": "Najveći broj prikazanih stavki",
     "maxItemsHelp": "Prikazuju se samo prvih N stavki, s retkom za proširenje ostatka. 0 = neograničeno.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "Stavka je već na popisu",
-    "addList": "Dodaj novi popis u {listId}",
+    "addList": "Dodaj podpopis",
     "addSeparator": "Dodaj razdjelnik",
     "separatorPlaceholder": "Oznaka razdjelnika (neobavezno)",
     "smartListLocked": "Smartlist: sadržaj dolazi iz pravila, ništa se ne može dodati ručno",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "i unesite ovaj kod ili kliknite na kod ispod:",
     "authWaiting": "Čeka se autorizacija…",
     "noLiveChannels": "Nema kanala uživo",
-    "noLiveChannelsHint": "Nijedan kanal iz vaših mapa trenutačno nije na mreži.",
-    "emptyConfig": "Još nema postavljenih mapa",
-    "emptyConfigHint": "Razvrstajte kanale koje pratite u mape kako biste ih pronašli ovdje.",
+    "noLiveChannelsHint": "Nijedan kanal s vaših popisa trenutačno nije na mreži.",
+    "emptyConfig": "Još nema postavljenih popisa",
+    "emptyConfigHint": "Razvrstajte kanale koje pratite u popise kako biste ih pronašli ovdje.",
     "openConfig": "Otvori prozor za konfiguraciju",
     "howToCreateConfig": "Kako stvoriti moju konfiguraciju",
     "portDisconnected": "Veza je prekinuta",
     "reconnectIn": "Novi pokušaj za {seconds} s",
     "reconnecting": "Ponovno povezivanje…",
     "contextLost": "Proširenje je ažurirano",
-    "contextLostHint": "Osvježite stranicu kako biste vratili svoje mape.",
-    "waitingConfig": "Učitavanje vaših mapa",
+    "contextLostHint": "Osvježite stranicu kako biste vratili svoje popise.",
+    "waitingConfig": "Učitavanje vaših popisa",
     "waitingConfigHint": "Dohvaćamo vašu konfiguraciju i kanale koje pratite."
   },
   "sortSelect": {
@@ -456,22 +456,22 @@
       "tooltip": "Popis se proširuje/skuplja klikom na zaglavlje."
     },
     "showEvenIfOffline": {
-      "label": "Uvijek prikaži",
-      "tooltip": "Popis se prikazuje čak i kada nijedan njegov kanal nije uživo."
+      "label": "Zadrži zaglavlje kad nitko nije uživo",
+      "tooltip": "Zaglavlje popisa ostaje u bočnoj traci i kad nitko s popisa nije uživo. Offline kanali ostaju skriveni."
     },
     "keepOneOpener": "Popis mora imati barem jedan način otvaranja"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Zaobljeno zaglavlje",
-      "tooltip": "Zaobljeno zaglavlje popisa, istaknuto prelaskom miša. Bočna traka prati zaobljene rubove kada je omogućena opcija \"Traka\"."
+      "tooltip": "Zaobljeno zaglavlje popisa, istaknuto prelaskom miša. Traka u boji prati zaobljene rubove kada je omogućena opcija \"Traka u boji\"."
     },
     "indentRail": {
       "label": "Crta uvlake",
       "tooltip": "Uvlači sadržaj popisa i iscrtava okomitu crtu uz rub. Crta preuzima odabranu boju teme, a bez nje ostaje nevidljiva."
     },
     "hasBar": {
-      "label": "Traka",
+      "label": "Traka u boji",
       "tooltip": "Iscrtava obojenu traku uz rub zaglavlja popisa, u odabranoj boji teme."
     },
     "dockLiveHalo": {
@@ -482,7 +482,7 @@
   "typeOptions": {
     "chevron": {
       "label": "Strelica",
-      "tooltip": "Prikazuje strelicu ispred ikone popisa, okrenutu prema sadržaju i zakrenutu prema dolje kada je popis otvoren. Ikone kuta i križa je zanemaruju jer to već rade."
+      "tooltip": "Prikazuje strelicu ispred ikone popisa, okrenutu prema sadržaju i zakrenutu prema dolje kada je popis otvoren. Ne nudi se uz ikone kuta i križa jer one to već pokazuju."
     },
     "exclusive": {
       "label": "Samo jedan podpopis otvoren",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "jednostavni brojač",
-    "badge": "oznaka",
-    "nakedBadge": "jednostavna oznaka",
+    "badge": "Oznaka „5 live”",
+    "nakedBadge": "Oznaka „5”",
     "withTotalCount": "S ukupnim brojem kanala",
     "withLiveIcon": "S ukupnim brojem kanala i ikonom uživo/izvan mreže"
   },

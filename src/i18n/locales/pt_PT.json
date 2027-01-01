@@ -24,7 +24,7 @@
       "title": "Como ligar-se pela primeira vez",
       "intro": "Esta extensão nunca lê a sua conta Twitch por iniciativa própria. Para construir a sua barra lateral precisa da lista de canais que segue, e a Twitch só entrega essa lista se o permitir: tem de autorizar a aplicação na sua conta, uma vez. Enquanto isso não for feito, a extensão não tem acesso a nada e a sua barra lateral fica vazia.",
       "stepsTitle": "Autorizar a aplicação",
-      "step1": "Na barra lateral da Twitch, onde a extensão normalmente apresentaria as suas pastas, clique em «Autorizar a extensão». Aparece um código de ativação.",
+      "step1": "Na barra lateral da Twitch, onde a extensão normalmente apresentaria as suas listas, clique em «Autorizar a extensão». Aparece um código de ativação.",
       "step2": "Clique no código. A Twitch abre em twitch.tv/activate com o código já preenchido.",
       "step3": "Autorize a aplicação a aceder à sua conta.",
       "outro": "É tudo. A barra lateral preenche-se sozinha ao fim de alguns segundos, e não lhe voltará a ser perguntado — a extensão mantém a autorização ativa por si própria.",
@@ -279,17 +279,17 @@
     "off": "Não"
   },
   "configPopup": {
-    "title": "Organize os seus favoritos",
+    "title": "Organize as suas listas",
     "channelsList": "Lista de canais",
     "save": "Guardar",
-    "resetPrompt": "Tem a certeza de que quer repor a configuração?",
+    "resetPrompt": "Repor a configuração?",
     "configList": "Configuração",
     "display": "Pré-visualização",
     "reset": "Repor configuração",
     "cancel": "Cancelar",
     "cleanConfig": "Limpar a configuração",
     "cleanConfigTooltip": "{count, plural, one {Já não segue # canal desta configuração. Remova-o da lista} other {Já não segue # canais desta configuração. Remova-os da lista}} (não se esqueça de guardar).",
-    "addNewListToRoot": "Adicionar nova lista ao elemento raiz",
+    "addNewListToRoot": "Adicionar uma lista",
     "close": "Fechar",
     "export": "Exportar",
     "exportTooltip": "Exportar a configuração",
@@ -301,11 +301,11 @@
     "import": "Importar",
     "importTooltip": "Importar uma configuração",
     "importPrompt": "Cole aqui a configuração.",
-    "importWarning": "A configuração atual será substituída até que a guarde.",
+    "importWarning": "Nada é mantido enquanto não guardar.",
     "importPlaceholder": "Cole aqui a configuração exportada…",
     "importError": "Configuração inválida ou ilegível.",
     "importErrorEmpty": "Cole primeiro uma configuração.",
-    "addSeparatorToRoot": "Adicionar um separador ao elemento raiz",
+    "addSeparatorToRoot": "Adicionar um separador",
     "deleteListPrompt": "Eliminar a lista «{name}» e todo o seu conteúdo?",
     "delete": "Eliminar",
     "clearListPrompt": "Uma regra automática preenche a lista sozinha: os canais, sublistas e separadores de «{name}» serão removidos. Continuar?",
@@ -321,7 +321,7 @@
     "listName": "Nome da lista",
     "listNamePlaceholder": "Introduza o nome da lista",
     "behavior": "Comportamento",
-    "sortStrategy": "A ordenação personalizada permite definir a ordem de classificação; alfa/espectadores é suficientemente explícito. ATENÇÃO: utilize a ordenação ALPHA/VIEWER apenas numa lista que contenha só canais",
+    "sortStrategy": "Personalizado: a sua ordem. Alfabético e espectadores: os canais são ordenados automaticamente. As sublistas passam então para baixo e os separadores ficam ocultos.",
     "sortMode": "Modo de ordenação",
     "style": "Estilo",
     "headerSize": "Tamanho do cabeçalho",
@@ -331,14 +331,14 @@
     "help": "Ajuda",
     "headerSizeHelp": "Altura do cabeçalho da lista. Um cabeçalho pequeno é compacto e não mostra ícone.",
     "listIconHelp": "Ícone apresentado junto ao nome da lista",
-    "listHeaderBarColorHelp": "Colore a barra do cabeçalho, o selo, o ícone e a guia de indentação da lista",
+    "listHeaderBarColorHelp": "Colore a barra do cabeçalho, o selo, o ícone e a linha de indentação da lista",
     "listCounterBadgeHelp": "Estilo do emblema que apresenta o número de canais online",
     "selectListPrompt": "Clique no cabeçalho de uma lista para a personalizar",
     "emptyConfigPrompt": "Adicione uma lista ou um elemento \"Todos os outros canais\" para começar a personalizar",
     "headerMode": "Cabeçalho",
     "headerModeHelp": "Apresenta um cabeçalho clicável por cima de «Todos os outros canais». Ao clicar nele alterna a ordenação (alfabética / número de espectadores) na sessão atual, sem alterar a configuração guardada.",
     "listLayout": "Esquema",
-    "listLayoutHelp": "Como o conteúdo desta lista é organizado: linhas, colunas lado a lado, separadores, uma grelha de avatares ou uma barra deslizante.",
+    "listLayoutHelp": "Colunas e Separadores organizam sublistas; os restantes organizam canais.",
     "listColumns": "Colunas",
     "maxItems": "Máximo de itens mostrados",
     "maxItemsHelp": "Só as primeiras N entradas são mostradas, com uma linha para expandir o resto. 0 = ilimitado.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "O elemento já está na lista",
-    "addList": "Adicionar nova lista em {listId}",
+    "addList": "Adicionar uma sublista",
     "addSeparator": "Adicionar um separador",
     "separatorPlaceholder": "Etiqueta do separador (opcional)",
     "smartListLocked": "Smartlist: o conteúdo vem da sua regra, não é possível adicionar nada à mão",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "e introduza este código ou clique no código abaixo:",
     "authWaiting": "A aguardar autorização…",
     "noLiveChannels": "Sem canais em direto",
-    "noLiveChannelsHint": "Nenhum dos canais nas suas pastas está online neste momento.",
-    "emptyConfig": "Ainda não há pastas configuradas",
-    "emptyConfigHint": "Organize os canais que segue em pastas para os encontrar aqui.",
+    "noLiveChannelsHint": "Nenhum dos canais nas suas listas está online neste momento.",
+    "emptyConfig": "Ainda não há listas configuradas",
+    "emptyConfigHint": "Organize os canais que segue em listas para os encontrar aqui.",
     "openConfig": "Abrir janela de configuração",
     "howToCreateConfig": "Como criar a minha configuração",
     "portDisconnected": "Ligação perdida",
     "reconnectIn": "Nova tentativa em {seconds} s",
     "reconnecting": "A reconectar…",
     "contextLost": "Extensão atualizada",
-    "contextLostHint": "Recarregue a página para recuperar as suas pastas.",
-    "waitingConfig": "A carregar as suas pastas",
+    "contextLostHint": "Recarregue a página para recuperar as suas listas.",
+    "waitingConfig": "A carregar as suas listas",
     "waitingConfigHint": "Estamos a obter a sua configuração e os canais que segue."
   },
   "sortSelect": {
@@ -456,22 +456,22 @@
       "tooltip": "A lista expande/recolhe ao clicar no cabeçalho."
     },
     "showEvenIfOffline": {
-      "label": "Mostrar sempre",
-      "tooltip": "A lista é apresentada mesmo quando nenhum dos seus canais está em direto."
+      "label": "Manter o cabeçalho se ninguém estiver em direto",
+      "tooltip": "O cabeçalho da lista mantém-se na barra lateral mesmo quando ninguém da lista está em direto. Os canais offline continuam ocultos."
     },
     "keepOneOpener": "Uma lista precisa de pelo menos uma forma de abrir"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Cabeçalho arredondado",
-      "tooltip": "Cabeçalho da lista arredondado, destacado ao passar o rato. A barra lateral acompanha os cantos quando a opção \"Barra\" está ativada."
+      "tooltip": "Cabeçalho da lista arredondado, destacado ao passar o rato. A barra de cor acompanha os cantos quando a opção \"Barra de cor\" está ativada."
     },
     "indentRail": {
-      "label": "Guia de indentação",
+      "label": "Linha de indentação",
       "tooltip": "Indenta o conteúdo da lista e desenha uma linha vertical na margem. A linha assume a cor do tema selecionada e permanece invisível sem ela."
     },
     "hasBar": {
-      "label": "Barra",
+      "label": "Barra de cor",
       "tooltip": "Desenha uma barra colorida na lateral do cabeçalho da lista, com a cor do tema selecionada."
     },
     "dockLiveHalo": {
@@ -482,7 +482,7 @@
   "typeOptions": {
     "chevron": {
       "label": "Seta",
-      "tooltip": "Mostra uma seta antes do ícone da lista, apontando para o conteúdo e a rodar para baixo ao abrir. Ignorada pelos ícones de ângulo e cruz, que já o fazem."
+      "tooltip": "Mostra uma seta antes do ícone da lista, apontando para o conteúdo e a rodar para baixo ao abrir. Não é disponibilizada com os ícones de ângulo e cruz, que já o indicam."
     },
     "exclusive": {
       "label": "Uma sublista aberta de cada vez",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "contador simples",
-    "badge": "emblema",
-    "nakedBadge": "emblema simples",
+    "badge": "Emblema “5 live”",
+    "nakedBadge": "Emblema “5”",
     "withTotalCount": "Com contagem total de canais",
     "withLiveIcon": "Com contagem total de canais e ícone em direto/offline"
   },

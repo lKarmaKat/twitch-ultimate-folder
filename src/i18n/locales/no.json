@@ -24,7 +24,7 @@
       "title": "Slik kobler du til første gang",
       "intro": "Denne utvidelsen leser aldri Twitch-kontoen din på eget initiativ. For å bygge sidefeltet ditt trenger den listen over kanaler du følger, og Twitch gir bare fra seg den listen hvis du tillater det: du må godkjenne applikasjonen på kontoen din, én gang. Så lenge det ikke er gjort, har utvidelsen ingen tilgang til noe, og sidefeltet ditt forblir tomt.",
       "stepsTitle": "Godkjenne applikasjonen",
-      "step1": "I Twitchs sidefelt, der utvidelsen normalt ville vist mappene dine, klikker du på «Godkjenn utvidelsen». En aktiveringskode vises.",
+      "step1": "I Twitchs sidefelt, der utvidelsen normalt ville vist listene dine, klikker du på «Godkjenn utvidelsen». En aktiveringskode vises.",
       "step2": "Klikk på koden. Twitch åpnes på twitch.tv/activate med koden allerede fylt ut.",
       "step3": "Godkjenn at applikasjonen får tilgang til kontoen din.",
       "outro": "Det er alt. Sidefeltet fyller seg selv etter noen sekunder, og du blir ikke spurt igjen — utvidelsen holder godkjenningen i live på egen hånd.",
@@ -279,17 +279,17 @@
     "off": "Av"
   },
   "configPopup": {
-    "title": "Organiser favorittene dine",
+    "title": "Organiser listene dine",
     "channelsList": "Kanalliste",
     "save": "Lagre",
-    "resetPrompt": "Er du sikker på at du vil tilbakestille konfigurasjonen?",
+    "resetPrompt": "Tilbakestille konfigurasjonen?",
     "configList": "Konfigurasjon",
     "display": "Forhåndsvisning",
     "reset": "Tilbakestill konfigurasjon",
     "cancel": "Avbryt",
     "cleanConfig": "Rydd opp i konfigurasjonen",
     "cleanConfigTooltip": "{count, plural, one {# kanal i denne konfigurasjonen følges ikke lenger. Fjern den fra listen} other {# kanaler i denne konfigurasjonen følges ikke lenger. Fjern dem fra listen}} (husk å lagre etterpå).",
-    "addNewListToRoot": "Legg til ny liste i rotelementet",
+    "addNewListToRoot": "Legg til en liste",
     "close": "Lukk",
     "export": "Eksporter",
     "exportTooltip": "Eksporter konfigurasjonen",
@@ -301,11 +301,11 @@
     "import": "Importer",
     "importTooltip": "Importer en konfigurasjon",
     "importPrompt": "Lim inn konfigurasjonen her.",
-    "importWarning": "Den nåværende konfigurasjonen erstattes til du lagrer den.",
+    "importWarning": "Ingenting beholdes før du lagrer.",
     "importPlaceholder": "Lim inn den eksporterte konfigurasjonen her…",
     "importError": "Ugyldig eller ulesbar konfigurasjon.",
     "importErrorEmpty": "Lim inn en konfigurasjon først.",
-    "addSeparatorToRoot": "Legg til et skille i rotelementet",
+    "addSeparatorToRoot": "Legg til et skille",
     "deleteListPrompt": "Slette listen «{name}» og alt innholdet i den?",
     "delete": "Slett",
     "clearListPrompt": "En automatisk regel fyller listen selv: kanaler, underlister og skillelinjer i «{name}» blir fjernet. Fortsette?",
@@ -321,7 +321,7 @@
     "listName": "Listenavn",
     "listNamePlaceholder": "Skriv inn listenavn",
     "behavior": "Atferd",
-    "sortStrategy": "Egendefinert sortering lar deg selv bestemme rekkefølgen; alpha/viewer er tydelig nok. OBS: bruk ALPHA/VIEWER-sortering kun på en liste som bare inneholder kanaler",
+    "sortStrategy": "Egendefinert: din egen rekkefølge. Alfabetisk og seere: kanalene sorteres automatisk. Underlister flyttes da nedenfor og skillelinjer skjules.",
     "sortMode": "Sorteringsmodus",
     "style": "Stil",
     "headerSize": "Størrelse på listeoverskrift",
@@ -338,7 +338,7 @@
     "headerMode": "Overskrift",
     "headerModeHelp": "Viser en klikkbar overskrift over «Alle andre kanaler». Å klikke på den bytter sorteringen (alfabetisk / antall seere) for gjeldende økt, uten å endre den lagrede konfigurasjonen.",
     "listLayout": "Layout",
-    "listLayoutHelp": "Hvordan innholdet i denne listen er ordnet: rader, kolonner side om side, faner, et rutenett av avatarer eller en rullbar dokk.",
+    "listLayoutHelp": "Kolonner og Faner ordner underlister; de andre ordner kanaler.",
     "listColumns": "Kolonner",
     "maxItems": "Maks. antall viste elementer",
     "maxItemsHelp": "Bare de første N oppføringene vises, med en utvidbar rad for resten. 0 = ubegrenset.",
@@ -369,7 +369,7 @@
   },
   "configList": {
     "alreadyInList": "Elementet finnes allerede i listen",
-    "addList": "Legg til ny liste i {listId}",
+    "addList": "Legg til en underliste",
     "addSeparator": "Legg til et skille",
     "separatorPlaceholder": "Merkelapp for skillet (valgfritt)",
     "smartListLocked": "Smartlist: innholdet kommer fra regelen, ingenting kan legges til for hånd",
@@ -403,17 +403,17 @@
     "authInstructionAfter": "og skriv inn denne koden eller klikk på koden nedenfor:",
     "authWaiting": "Venter på autorisasjon…",
     "noLiveChannels": "Ingen kanaler direkte",
-    "noLiveChannelsHint": "Ingen av kanalene i mappene dine er tilkoblet akkurat nå.",
-    "emptyConfig": "Ingen mapper opprettet ennå",
-    "emptyConfigHint": "Sorter kanalene du følger i mapper for å finne dem her.",
+    "noLiveChannelsHint": "Ingen av kanalene i listene dine er tilkoblet akkurat nå.",
+    "emptyConfig": "Ingen lister opprettet ennå",
+    "emptyConfigHint": "Sorter kanalene du følger i lister for å finne dem her.",
     "openConfig": "Åpne konfigurasjonsvinduet",
     "howToCreateConfig": "Slik lager du konfigurasjonen din",
     "portDisconnected": "Tilkoblingen ble brutt",
     "reconnectIn": "Nytt forsøk om {seconds} s",
     "reconnecting": "Kobler til igjen…",
     "contextLost": "Utvidelsen ble oppdatert",
-    "contextLostHint": "Last inn siden på nytt for å få tilbake mappene dine.",
-    "waitingConfig": "Laster mappene dine",
+    "contextLostHint": "Last inn siden på nytt for å få tilbake listene dine.",
+    "waitingConfig": "Laster listene dine",
     "waitingConfigHint": "Vi henter konfigurasjonen din og kanalene du følger."
   },
   "sortSelect": {
@@ -456,22 +456,22 @@
       "tooltip": "Listen utvides/kollapser når du klikker på overskriften."
     },
     "showEvenIfOffline": {
-      "label": "Vis alltid",
-      "tooltip": "Listen vises selv når ingen av kanalene dens er direkte."
+      "label": "Behold overskriften når ingen er live",
+      "tooltip": "Listeoverskriften blir værende i sidefeltet selv når ingen i listen er live. Frakoblede kanaler forblir skjult."
     },
     "keepOneOpener": "En liste trenger minst én måte å åpnes på"
   },
   "styleOptions": {
     "pillHeader": {
       "label": "Avrundet overskrift",
-      "tooltip": "Avrundet listeoverskrift som utheves når musepekeren er over den. Sidefeltet følger hjørnene når alternativet «Felt» er aktivert."
+      "tooltip": "Avrundet listeoverskrift som utheves når musepekeren er over den. Fargefeltet følger hjørnene når alternativet «Fargefelt» er aktivert."
     },
     "indentRail": {
       "label": "Innrykkslinje",
       "tooltip": "Rykker inn innholdet i listen og tegner en loddrett linje i margen. Linjen får den valgte temafargen og forblir usynlig uten den."
     },
     "hasBar": {
-      "label": "Felt",
+      "label": "Fargefelt",
       "tooltip": "Tegner et farget felt på siden av listeoverskriften, i den valgte temafargen."
     },
     "dockLiveHalo": {
@@ -482,7 +482,7 @@
   "typeOptions": {
     "chevron": {
       "label": "Pil",
-      "tooltip": "Viser en pil foran listeikonet, rettet mot innholdet og vendt ned når listen er åpen. Ignoreres av ikonene vinkel og kryss, som allerede gjør det."
+      "tooltip": "Viser en pil foran listeikonet, rettet mot innholdet og vendt ned når listen er åpen. Tilbys ikke med ikonene vinkel og kryss, som allerede viser det."
     },
     "exclusive": {
       "label": "Bare én underliste åpen",
@@ -523,8 +523,8 @@
   },
   "counterType": {
     "bareCounter": "enkel teller",
-    "badge": "merke",
-    "nakedBadge": "enkelt merke",
+    "badge": "Merke «5 live»",
+    "nakedBadge": "Merke «5»",
     "withTotalCount": "Med totalt antall kanaler",
     "withLiveIcon": "Med totalt antall kanaler og direkte/offline-ikon"
   },
