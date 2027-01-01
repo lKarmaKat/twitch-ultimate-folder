@@ -248,9 +248,8 @@ export function createDefaultSource() {
   };
 }
 
-/* Every colour holds at least 3.2:1 against both Twitch backgrounds
-   (#18181b and #f7f7f8) so it stays legible on either theme. Colors the
-   header bar, badge, icon and indent rail. */
+/* Every colour holds at least 3.2:1 against both Twitch backgrounds. Yellow and
+   gold cannot in one shade: the light theme stylesheets override their variable. */
 export const THEME_COLOR = [
   {
     id: 1,
@@ -304,7 +303,91 @@ export const THEME_COLOR = [
     id: 13,
     name: 'bar.graphite',
     color: "#7E7E92"
+  },{
+    id: 14,
+    name: 'bar.scarlet',
+    color: "#DB0700"
+  },{
+    id: 15,
+    name: 'bar.brick',
+    color: "#AD4C45"
+  },{
+    id: 16,
+    name: 'bar.caramel',
+    color: "#A36200"
+  },{
+    id: 17,
+    name: 'bar.gold',
+    color: "var(--list-gold, #E0B040)"
+  },{
+    id: 18,
+    name: 'bar.yellow',
+    color: "var(--list-yellow, #FFD60A)"
+  },{
+    id: 19,
+    name: 'bar.olive',
+    color: "#706D1C"
+  },{
+    id: 20,
+    name: 'bar.forest',
+    color: "#257A00"
+  },{
+    id: 21,
+    name: 'bar.petrol',
+    color: "#31737A"
+  },{
+    id: 22,
+    name: 'bar.denim',
+    color: "#4967B8"
+  },{
+    id: 23,
+    name: 'bar.ultramarine',
+    color: "#4053FF"
+  },{
+    id: 24,
+    name: 'bar.royalPurple',
+    color: "#B300D6"
+  },{
+    id: 25,
+    name: 'bar.orchid',
+    color: "#C554D1"
+  },{
+    id: 26,
+    name: 'bar.plum',
+    color: "#A8439B"
+  },{
+    id: 27,
+    name: 'bar.fuchsia',
+    color: "#E000B4"
+  },{
+    id: 28,
+    name: 'bar.raspberry',
+    color: "#D10062"
+  },{
+    id: 29,
+    name: 'bar.taupe',
+    color: "#80645C"
+  },{
+    id: 30,
+    name: 'bar.khaki',
+    color: "#848F4F"
+  },{
+    id: 31,
+    name: 'bar.wisteria',
+    color: "#8D6BC2"
+  },{
+    id: 32,
+    name: 'bar.oldRose',
+    color: "#C76D8E"
   }
+]
+
+/* Picker order, by hue. Ids are saved in user configs: never renumber them. */
+export const THEME_COLOR_ORDER = [
+  14, 4, 15, 3, 16, 5, 17, 18,
+  19, 20, 2, 6, 21, 7, 8, 22,
+  9, 23, 1, 10, 24, 11, 25, 26,
+  27, 28, 12, 29, 30, 13, 31, 32
 ]
 
 

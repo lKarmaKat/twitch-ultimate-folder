@@ -6,6 +6,7 @@
     let { value = $bindable("") } = $props();
 
     const uid = $props.id();
+    const pickerColors = CST.THEME_COLOR_ORDER.map(id => CST.THEME_COLOR.find(o => o.id === id));
     let selected = $derived(CST.THEME_COLOR.find(o => o.id === value));
     let selectedName = $derived(selected ? $_(selected.name) : $_('common.none'));
 
@@ -41,7 +42,7 @@
                 onmouseenter={() => hoveredName = $_('common.none')}
                 onfocus={() => hoveredName = $_('common.none')}
                 onclick={() => value = ""}></button>
-            {#each CST.THEME_COLOR as opt}
+            {#each pickerColors as opt}
                 <button type="button" class="dot" class:active={value === opt.id}
                     style:background={opt.color}
                     aria-label={$_(opt.name)}

@@ -149,6 +149,8 @@
 /* ************* */
 
 #display-container.light {
+    --list-gold: #8F6A14;
+    --list-yellow: #857000;
     color: rgb(14, 14, 16);
     --scrollbar-color: rgba(201, 201, 202, 0.25);
     --scrollbar-color-hover: rgba(201, 201, 202, 0.5);

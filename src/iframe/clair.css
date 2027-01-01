@@ -35,6 +35,8 @@
     --selected-header-text: #45108f;
     --list-rail: rgba(123, 63, 201, 0.20);
     --list-rail-active: rgba(123, 63, 201, 0.5);
+    --list-gold: #8F6A14;
+    --list-yellow: #857000;
     --empty-hint-arrow: #7b3fc9;
     --empty-hint-text: rgb(83, 83, 95);
 }
