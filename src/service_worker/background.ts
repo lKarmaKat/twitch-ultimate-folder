@@ -249,14 +249,16 @@ api.storage.local.remove("theme");
 if (__TELEMETRY__) startTelemetry();
 
 let currentAlignmentLeft = true;
-api.storage.local.get("alignmentLeft").then((data) => {
+const alignmentReady = api.storage.local.get("alignmentLeft").then((data) => {
   currentAlignmentLeft = data.alignmentLeft === 0 ? false : true ;
-})
+}).catch(err => logBackgroundError("background:readAlignment", err));
 let sendCurrentAlignmentOnConnect = (port: chrome.runtime.Port) => {
-  port.postMessage({
-    "type": CST.ALIGNMENT,
-    "data": currentAlignmentLeft
-  });
+  alignmentReady.then(() => {
+    port.postMessage({
+      "type": CST.ALIGNMENT,
+      "data": currentAlignmentLeft
+    });
+  }).catch(err => logBackgroundError("background:sendCurrentAlignmentOnConnect", err));
 }
 
 let currentSkinModern = true;
@@ -520,10 +522,12 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
 
     if (msg.type === CST.GET_ALIGNMENT) {
-      sendResponse({
-        type: CST.ALIGNMENT, // SENDING THE TYPE BACK IS POINTLESS HERE
-        data: currentAlignmentLeft
-      })
+      alignmentReady.then(() => {
+        sendResponse({
+          type: CST.ALIGNMENT, // SENDING THE TYPE BACK IS POINTLESS HERE
+          data: currentAlignmentLeft
+        });
+      });
       return true;
     }
 
