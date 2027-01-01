@@ -12,7 +12,7 @@
     import { applyListDefaults } from '../configSnapshot.js';
     import { confirmRequest } from '../event.svelte.js';
     import { effectiveLayout, layoutRefusal, allowsDirectChannels, countDirectChannels, removeDirectChannels, applyLayout } from '../layoutRules';
-    import { getPanelVisibility } from '../panelRules';
+    import { getPanelVisibility, isLastOpener } from '../panelRules';
     import { refusalText } from '../refusalText.js';
 
     let { configManager } = $props();
@@ -77,16 +77,16 @@
 
 </script>
 
-{#snippet checkbox(id, target, key, option)}
-    <div class="behavior-item">
-        <input type="checkbox" {id} bind:checked={target[key]}/>
+{#snippet checkbox(id, target, key, option, locked = false)}
+    <div class="behavior-item" title={locked ? $_('behaviour.keepOneOpener') : undefined}>
+        <input type="checkbox" {id} disabled={locked} bind:checked={target[key]}/>
         <label for={id}>{$_(option.label)}</label>
         <span class="help-badge" data-tooltip={$_(option.tooltip)}>?</span>
     </div>
 {/snippet}
 
 {#snippet behaviour(option)}
-    {@render checkbox(option.id, listConfig.behavior, option.id, option)}
+    {@render checkbox(option.id, listConfig.behavior, option.id, option, isLastOpener(listConfig.behavior, option.id))}
 {/snippet}
 
 {#snippet typeOption(key)}

@@ -391,7 +391,8 @@
     "showEvenIfOffline": {
       "label": "Uvijek prikaži",
       "tooltip": "Popis se prikazuje čak i kada nijedan njegov kanal nije uživo."
-    }
+    },
+    "keepOneOpener": "Popis mora imati barem jedan način otvaranja"
   },
   "styleOptions": {
     "pillHeader": {

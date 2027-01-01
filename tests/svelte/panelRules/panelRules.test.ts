@@ -1,5 +1,5 @@
 import * as CST from '../../../src/constantes';
-import { getPanelVisibility, shownInParent } from '../../../src/svelte/panelRules';
+import { getPanelVisibility, isLastOpener, opensOnClick, shownInParent } from '../../../src/svelte/panelRules';
 
 const {
 	LIST_LAYOUT_STACK: ROWS, LIST_LAYOUT_FLYOUT: FLYOUT, LIST_LAYOUT_SPLIT: COLUMNS,
@@ -127,5 +127,28 @@ describe('column or tab of another list', () => {
 	it('keeps the grid options in a tab but not in a column', () => {
 		expect(getPanelVisibility(config, '4').columns).toBe(true);
 		expect(getPanelVisibility({ ...config, 3: list(GRID) }, '3').columns).toBe(false);
+	});
+});
+
+describe('ways to open a list', () => {
+	const behavior = (startup: boolean, hover: boolean, click: boolean) => ({
+		[CST.EXTENDED_ON_STARTUP]: startup, [CST.EXTENDEDS_ON_HOVER]: hover, [CST.EXTENDEDS_ON_CLICK]: click
+	});
+
+	it('opens on click when the saved config offers nothing', () => {
+		expect(opensOnClick(behavior(false, false, false))).toBe(true);
+		expect(opensOnClick(undefined)).toBe(true);
+		expect(opensOnClick(behavior(true, false, false))).toBe(false);
+		expect(opensOnClick(behavior(false, true, false))).toBe(false);
+		expect(opensOnClick(behavior(false, false, true))).toBe(true);
+	});
+
+	it('locks the only checked opener', () => {
+		expect(isLastOpener(behavior(false, false, true), CST.EXTENDEDS_ON_CLICK)).toBe(true);
+		expect(isLastOpener(behavior(false, true, false), CST.EXTENDEDS_ON_HOVER)).toBe(true);
+		expect(isLastOpener(behavior(true, false, false), CST.EXTENDED_ON_STARTUP)).toBe(true);
+		expect(isLastOpener(behavior(false, true, true), CST.EXTENDEDS_ON_CLICK)).toBe(false);
+		expect(isLastOpener(behavior(false, false, true), CST.EXTENDEDS_ON_HOVER)).toBe(false);
+		expect(isLastOpener(behavior(false, false, false), CST.SHOW_EVEN_IF_NO_LIVE)).toBe(false);
 	});
 });

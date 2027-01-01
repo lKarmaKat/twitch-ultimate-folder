@@ -391,7 +391,8 @@
     "showEvenIfOffline": {
       "label": "Visa alltid",
       "tooltip": "Listan visas även när ingen av dess kanaler är live."
-    }
+    },
+    "keepOneOpener": "En lista behöver minst ett sätt att öppnas"
   },
   "styleOptions": {
     "pillHeader": {

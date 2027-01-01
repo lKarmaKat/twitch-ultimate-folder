@@ -391,7 +391,8 @@
     "showEvenIfOffline": {
       "label": "Näytä aina",
       "tooltip": "Lista näytetään silloinkin, kun yksikään sen kanavista ei ole livenä."
-    }
+    },
+    "keepOneOpener": "Listalla täytyy olla vähintään yksi tapa avautua"
   },
   "styleOptions": {
     "pillHeader": {

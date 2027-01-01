@@ -457,7 +457,8 @@
     "showEvenIfOffline": {
       "label": "Toujours afficher",
       "tooltip": "La liste s'affiche même si aucune chaîne n'est en ligne"
-    }
+    },
+    "keepOneOpener": "Une liste doit garder au moins un moyen de s’ouvrir"
   },
   "styleOptions": {
     "pillHeader": {

@@ -457,7 +457,8 @@
     "showEvenIfOffline": {
       "label": "Always show",
       "tooltip": "The list is displayed even when none of its channels are live."
-    }
+    },
+    "keepOneOpener": "A list needs at least one way to open"
   },
   "styleOptions": {
     "pillHeader": {

@@ -12,6 +12,7 @@
 	import { hasVisibleContent } from '../listVisibility.js';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
 	import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from '../layoutRules';
+	import { opensOnClick } from '../panelRules';
 	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
     let {
@@ -119,7 +120,7 @@
 	let behavior = $derived(configManager.selectedConfig[listId]?.behavior ?? {});
 	let startupExtended = $derived(behavior[CST.EXTENDED_ON_STARTUP] ?? false);
 	let hoverEnabled = $derived(behavior[CST.EXTENDEDS_ON_HOVER] ?? false);
-	let clickEnabled = $derived(behavior[CST.EXTENDEDS_ON_CLICK] ?? false);
+	let clickEnabled = $derived(opensOnClick(behavior));
 
 	let header = $derived.by(() => {
 		return configManager.selectedConfig[listId]?.style.header;

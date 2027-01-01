@@ -391,7 +391,8 @@
     "showEvenIfOffline": {
       "label": "Vis alltid",
       "tooltip": "Listen vises selv når ingen av kanalene dens er direkte."
-    }
+    },
+    "keepOneOpener": "En liste trenger minst én måte å åpnes på"
   },
   "styleOptions": {
     "pillHeader": {

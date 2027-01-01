@@ -391,7 +391,8 @@
     "showEvenIfOffline": {
       "label": "Mostrar sempre",
       "tooltip": "A lista é apresentada mesmo quando nenhum dos seus canais está em direto."
-    }
+    },
+    "keepOneOpener": "Uma lista precisa de pelo menos uma forma de abrir"
   },
   "styleOptions": {
     "pillHeader": {

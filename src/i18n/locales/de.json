@@ -391,7 +391,8 @@
     "showEvenIfOffline": {
       "label": "Immer anzeigen",
       "tooltip": "Die Liste wird angezeigt, auch wenn keiner ihrer Kanäle live ist."
-    }
+    },
+    "keepOneOpener": "Eine Liste braucht mindestens eine Möglichkeit, sich zu öffnen"
   },
   "styleOptions": {
     "pillHeader": {

@@ -1,6 +1,17 @@
 import * as CST from '../constantes';
 import { effectiveLayout, showsDirectChannels, countDirectChannels } from './layoutRules';
 
+const OPENERS = [CST.EXTENDED_ON_STARTUP, CST.EXTENDEDS_ON_HOVER, CST.EXTENDEDS_ON_CLICK];
+
+/** A list with no way to open, as configs saved before the lock can be, opens on click. */
+export function opensOnClick(behavior: any): boolean {
+	return !!behavior?.[CST.EXTENDEDS_ON_CLICK] || !OPENERS.some(id => behavior?.[id]);
+}
+
+export function isLastOpener(behavior: any, id: number): boolean {
+	return OPENERS.includes(id) && !!behavior?.[id] && OPENERS.every(other => other === id || !behavior[other]);
+}
+
 /** The Columns or Tabs list showing this one as a column or a tab, if any. */
 export function shownInParent(config: any, listId: string): { layout: number, name: string } | null {
 	for (const list of Object.values<any>(config)) {

@@ -143,7 +143,7 @@ test('startup + click: open on load, click closes it', async ({ page }) => {
 	expect(await isOpen(page)).toBe(false);
 });
 
-test('no behavior checked: stays closed and is not openable', async ({ page }) => {
+test('no behavior saved: opens on click', async ({ page }) => {
 	await setup(page, confWithBehavior(false, false, false));
 	expect(await isOpen(page)).toBe(false);
 
@@ -153,7 +153,7 @@ test('no behavior checked: stays closed and is not openable', async ({ page }) =
 
 	await nestedList(page).header.click();
 	await page.waitForTimeout(700);
-	expect(await isOpen(page)).toBe(false);
+	expect(await isOpen(page)).toBe(true);
 });
 
 test('a config reload resets a click-opened folder back to its startup state', async ({ page }) => {
