@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Ultimate Twitch Folders** is a Chrome/Edge/Firefox extension (Manifest v3) that lets users reorganize their followed Twitch channels into custom nested folder structures displayed in the Twitch sidebar.
 
-Published on the Chrome Web Store and on AMO, so configs saved by earlier versions are in the wild and must keep working. When the config model changes: never drop an existing field, read new fields with `?? default` at the point of use rather than migrating storage (that is already how `source` is handled), and keep a superseded field mirrored on save — `ENVELOPE_VERSION` in `configTransfer.ts` stays at `1`, so an export made by a newer version still imports into an older install.
+**The application is in production** (Chrome Web Store and AMO): never break saved configs. Every config saved since version 1.0.0, including exported ones, must keep working. When the config model changes: never drop an existing field, read new fields with `?? default` at the point of use rather than migrating storage (that is already how `source` is handled), and keep a superseded field mirrored on save — `ENVELOPE_VERSION` in `configTransfer.ts` stays at `1`, so an export made by a newer version still imports into an older install.
 
 ## Commands
 
