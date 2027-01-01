@@ -218,3 +218,18 @@ test('flyout: expanded on startup and on hover leave the chevron closed', async 
 	await expect(header.locator('.header-chevron')).not.toHaveClass(/extended/);
 	await expect(header.locator('.header-chevron')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
 });
+
+test('exclusive: a startup-only sub-list reopens on click once a sibling closed it', async ({ page }) => {
+	const conf = confTwoLists(true, false);
+	conf.configsList[0]['10'].behavior = { 0: true, 1: false, 2: false };
+	await setup(page, conf);
+
+	await nested(page, 1).header.click();
+	await page.waitForTimeout(700);
+	expect(await isOpen(nested(page, 0))).toBe(false);
+
+	await nested(page, 0).header.click();
+	await page.waitForTimeout(700);
+	expect(await isOpen(nested(page, 0))).toBe(true);
+	expect(await isOpen(nested(page, 1))).toBe(false);
+});

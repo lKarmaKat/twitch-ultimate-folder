@@ -163,6 +163,12 @@ describe('ways to open a list', () => {
 		expect(opensOnClick(behavior(false, false, true))).toBe(true);
 	});
 
+	it('lets a startup-only list reopen on click under an exclusive parent', () => {
+		expect(opensOnClick(behavior(true, false, false), true)).toBe(true);
+		expect(opensOnClick(behavior(false, true, false), true)).toBe(false);
+		expect(opensOnClick(behavior(true, true, false), true)).toBe(false);
+	});
+
 	it('locks the only checked opener', () => {
 		expect(isLastOpener(behavior(false, false, true), CST.EXTENDEDS_ON_CLICK)).toBe(true);
 		expect(isLastOpener(behavior(false, true, false), CST.EXTENDEDS_ON_HOVER)).toBe(true);

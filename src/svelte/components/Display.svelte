@@ -118,7 +118,7 @@
 	let behavior = $derived(configManager.selectedConfig[listId]?.behavior ?? {});
 	let startupExtended = $derived(startsExpanded(configManager.selectedConfig[listId]));
 	let hoverEnabled = $derived(behavior[CST.EXTENDEDS_ON_HOVER] ?? false);
-	let clickEnabled = $derived(opensOnClick(behavior));
+	let clickEnabled = $derived(opensOnClick(behavior, typeof onExclusiveToggle === 'function'));
 
 	let header = $derived.by(() => {
 		return configManager.selectedConfig[listId]?.style.header;

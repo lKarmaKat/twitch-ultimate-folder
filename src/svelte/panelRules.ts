@@ -4,9 +4,11 @@ import { ICON_ANGLE, ICON_CROSS } from './components/icons/ids';
 
 const OPENERS = [CST.EXTENDED_ON_STARTUP, CST.EXTENDEDS_ON_HOVER, CST.EXTENDEDS_ON_CLICK];
 
-/** A list with no way to open, as configs saved before the lock can be, opens on click. */
-export function opensOnClick(behavior: any): boolean {
-	return !!behavior?.[CST.EXTENDEDS_ON_CLICK] || !OPENERS.some(id => behavior?.[id]);
+/** A list with no way to (re)open, once an exclusive parent closed it or as saved before the lock, opens on click. */
+export function opensOnClick(behavior: any, exclusiveChild = false): boolean {
+	return !!behavior?.[CST.EXTENDEDS_ON_CLICK]
+		|| !OPENERS.some(id => behavior?.[id])
+		|| (exclusiveChild && !behavior?.[CST.EXTENDEDS_ON_HOVER]);
 }
 
 /** "Expanded on startup" is ignored by lists that cannot be collapsed under their header. */
