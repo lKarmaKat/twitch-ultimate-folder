@@ -5,6 +5,7 @@
 	import { dndzone, TRIGGERS, SHADOW_ITEM_MARKER_PROPERTY_NAME } from 'svelte-dnd-action';
 	import { _ } from 'svelte-i18n';
 	import { get } from 'svelte/store';
+	import { tick } from 'svelte';
 	import Self from './ConfigList.svelte'
     import CogBtn from './CogBtn.svelte';
     import { effectiveLayout, canDropInto, newSubListLayout } from '../layoutRules';
@@ -118,6 +119,7 @@
 				newNode.type.layout = subListLayout;
 				configManager.selectedConfig[currentId] = newNode;
 				configManager.selectedConfig[listId]["items"].push({id: currentId, type: CST.TYPE_LIST})
+				revealNewList(currentId);
 			} else {
 				currentId++;
 			}
@@ -126,6 +128,13 @@
 	}
 
 	addRootNode = addNode;
+
+	async function revealNewList(id) {
+		configChangeEvent.current = id;
+		allOthersChannelSelectedEvent.current = false;
+		await tick();
+		document.getElementById(`list-${id}`)?.scrollIntoView({ block: 'nearest' });
+	}
 
 	function addSeparator() {
 		let taken = new Set();
@@ -214,7 +223,7 @@
 	<div class="list-header" onclick={selectConfig}>
 		<p class="list-title"><span class="layout-icon-slot"><LayoutIcon /></span><strong>{configManager.selectedConfig[listId]?.name}</strong></p>
 		<div class="list-side-menu">
-			<button id="add-list-{listId}" class="add-list" disabled={addListLockedReason !== null} onclick={() => addNode()} title={addListLockedReason ?? $_('configList.addList', { values: { listId } })}>+</button>
+			<button id="add-list-{listId}" class="add-list" disabled={addListLockedReason !== null} onclick={(e) => { e.stopPropagation(); addNode(); }} title={addListLockedReason ?? $_('configList.addList', { values: { listId } })}>+</button>
 			<button id="add-separator-{listId}" class="add-separator" disabled={isSmartList} onclick={(e)=>{ e.stopPropagation(); addSeparator()}} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addSeparator')}>—</button>
 			<button class="delete delete-list" onclick={(e)=>{  e.stopPropagation(); requestListDeletion()}}>x</button>
 		</div>
