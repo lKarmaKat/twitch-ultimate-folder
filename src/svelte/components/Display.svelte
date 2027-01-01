@@ -1120,7 +1120,8 @@
 		padding: 0.3em;
 	}
 	.grid-items > .list-separator,
-	.grid-items > .nested-list {
+	.grid-items > .nested-list,
+	.grid-items > .all-other-header {
 		grid-column: 1 / -1;
 	}
 	.grid-items > .nested-list.unshown {
