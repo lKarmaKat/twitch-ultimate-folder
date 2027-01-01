@@ -282,6 +282,10 @@ async function openList(page: Page, listId: string) {
 	await popupFrame(page).locator('.source-editor').waitFor();
 }
 
+async function confirmClearList(page: Page) {
+	await popupFrame(page).locator('#clear-list-confirm-yes').click();
+}
+
 async function pickContentKind(page: Page, label: string) {
 	const row = popupFrame(page).locator('.source-editor > .row').first();
 	await row.locator('.trigger').click();
@@ -304,6 +308,7 @@ test('config: turning a manual list into a smartList empties it, sub-lists inclu
 
 	await openList(page, '20');
 	await pickContentKind(page, 'By game');
+	await confirmClearList(page);
 
 	await expect(configItems(page, '20')).toHaveCount(0);
 	await expect(popupFrame(page).locator('#add-list-20')).toBeDisabled();
@@ -316,6 +321,7 @@ test('config: changing the content type of a smartList empties it too', async ({
 
 	await openList(page, '10');
 	await pickContentKind(page, 'By language');
+	await confirmClearList(page);
 
 	await expect(configItems(page, '10')).toHaveCount(0);
 });
@@ -334,6 +340,7 @@ test('config: putting a smartList back on manual does not bring its content back
 
 	await openList(page, '20');
 	await pickContentKind(page, 'By game');
+	await confirmClearList(page);
 	await pickContentKind(page, 'Manual');
 
 	await expect(configItems(page, '20')).toHaveCount(0);

@@ -20,6 +20,13 @@ describe("snapshotConfig", () => {
         expect(snapshotConfig(opened)).toBe(snapshotConfig(saved));
     });
 
+    test("values written back by the options form are not a change", () => {
+        const opened: any = { rootList: oldList() };
+        for (const { id } of CST.BEHAVIOUR) opened.rootList.behavior[id] = false;
+        opened.rootList.style.theme = '';
+        expect(snapshotConfig(opened)).toBe(snapshotConfig({ rootList: oldList() }));
+    });
+
     test("does not mutate its argument", () => {
         const config = { rootList: oldList() };
         snapshotConfig(config);
