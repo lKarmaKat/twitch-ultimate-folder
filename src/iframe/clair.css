@@ -14,6 +14,10 @@
     --panel-border: #e5e5e7;
     --panel-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     --dnd-outline: #7b3fc9;
+    --selected-frame: #7b3fc9;
+    --selected-bg: color-mix(in srgb, #7b3fc9 8%, #efeff1);
+    --selected-header-bg: color-mix(in srgb, #7b3fc9 20%, #efeff1);
+    --selected-header-text: #45108f;
     --list-rail: rgba(123, 63, 201, 0.20);
     --list-rail-active: rgba(123, 63, 201, 0.5);
     /* cog button of the "all other channels" row: white glyph on a grey plate */

@@ -43,6 +43,9 @@
 	let showEmptyHint = $derived(listId === 'rootList' && (configManager.selectedConfig[listId]?.items?.length ?? 0) === 0);
 
 
+	let isSelected = $derived(listId !== 'rootList' && configChangeEvent.current === listId && !allOthersChannelSelectedEvent.current);
+	let isDropTarget = $derived((configManager.selectedConfig[listId]?.items ?? []).some(i => i[SHADOW_ITEM_MARKER_PROPERTY_NAME]));
+
 	// let duplicatedElementError = $derived(!)
 	let duplicatedElementError = $state(false)
 	$effect(() => {
@@ -202,7 +205,7 @@
 </script>
 
 
-<div id="list-{listId}" class="list-container" class:is-root={listId === 'rootList'}>
+<div id="list-{listId}" class="list-container" class:is-root={listId === 'rootList'} class:selected={isSelected} class:drop-target={isDropTarget}>
 	<!-- svelte-ignore a11y-click-events-have-key-events -->
 	<!-- svelte-ignore a11y-no-static-element-interactions -->
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -223,7 +226,7 @@
 		use:dndzone={{items:configManager.selectedConfig[listId].items, flipDurationMs, centreDraggedOnCursor: false, transformDraggedElement,
 			dropTargetClasses: ['increased-drop-margin'], dropFromOthersDisabled: refusesDrop
 		, morphDisabled: true, useCursorForDetection: true,
-		dropTargetStyle: {outline: 'var(--dnd-outline, rgb(191, 148, 255)) solid 2px'}}}
+		dropTargetStyle: {outline: '1px dashed var(--list-rail-active, rgb(191, 148, 255))'}}}
 		onconsider={handleDndConsider} 
 		onfinalize ={handleDndFinalize}>
 			{#each configManager.selectedConfig[listId].items as item(item.id)}
@@ -434,6 +437,27 @@
 	}
 	.nested-list {
 		padding: 0.15em 0;
+	}
+	/* the selected list steps back while a drag targets another one */
+	:global(#config-list:not(:has(.list-container.drop-target))) .list-container.selected,
+	:global(#config-list) .list-container.drop-target {
+		position: relative;
+		background-color: var(--selected-bg) !important;
+	}
+	:global(#config-list:not(:has(.list-container.drop-target))) .list-container.selected::after,
+	:global(#config-list) .list-container.drop-target::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border: 2px solid var(--selected-frame);
+		border-radius: 8px;
+		pointer-events: none;
+		z-index: 1000;
+	}
+	:global(#config-list:not(:has(.list-container.drop-target))) .list-container.selected > .list-header,
+	:global(#config-list) .list-container.drop-target > .list-header {
+		background-color: var(--selected-header-bg);
+		color: var(--selected-header-text);
 	}
 	.delete {
 		border: 1px solid rgba(216, 57, 57, 0.685);
