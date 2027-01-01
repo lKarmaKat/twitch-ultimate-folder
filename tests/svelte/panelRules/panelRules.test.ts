@@ -1,0 +1,131 @@
+import * as CST from '../../../src/constantes';
+import { getPanelVisibility, shownInParent } from '../../../src/svelte/panelRules';
+
+const {
+	LIST_LAYOUT_STACK: ROWS, LIST_LAYOUT_FLYOUT: FLYOUT, LIST_LAYOUT_SPLIT: COLUMNS,
+	LIST_LAYOUT_TABS: TABS, LIST_LAYOUT_GRID: GRID, LIST_LAYOUT_DOCK: DOCK
+} = CST;
+
+const channel = (id: number) => ({ id: `item${id}`, channel_id: id });
+const sub = (id: number) => ({ id, type: CST.TYPE_LIST });
+const separator = { id: 'sep1', type: CST.TYPE_SEPARATOR, name: '' };
+const allOthers = { id: 'others', channel_id: CST.ALL_OTHER_CHANNELS };
+const list = (layout: number, items: any[] = [], type: any = {}, name = 'a list') =>
+	({ name, items, type: { layout, ...type }, source: { kind: CST.SOURCE_KIND_MANUAL } });
+
+function shown(layout: number, type: any = {}, items: any[] = [channel(1)]) {
+	const { shownIn, ...options } = getPanelVisibility({ 1: list(layout, items, type) }, '1');
+	return Object.entries(options).filter(([, visible]) => visible).map(([key]) => key).sort();
+}
+
+const HEADER = ['height', 'badge', 'chevron', 'rounded', 'bar'];
+const EXPANSION = ['expansion', 'alwaysShow'];
+const expected = (...keys: string[]) => keys.sort();
+
+describe('options shown per layout', () => {
+	it('Rows', () => {
+		expect(shown(ROWS)).toEqual(expected('sort', 'maxItems', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon', 'rail'));
+	});
+
+	it('Columns', () => {
+		expect(shown(COLUMNS, {}, [sub(2)])).toEqual(expected('autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon', 'rail'));
+	});
+
+	it('Flyout', () => {
+		expect(shown(FLYOUT)).toEqual(expected('sort', 'maxItems', 'autoRotate', 'alwaysShow', ...HEADER, 'icon'));
+	});
+
+	it('Tabs', () => {
+		expect(shown(TABS, {}, [sub(2)])).toEqual(expected('autoRotate', 'alwaysShow', 'height', 'badge', 'rounded', 'bar'));
+	});
+
+	it('Grid', () => {
+		expect(shown(GRID)).toEqual(expected('columns', 'sort', 'maxItems', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon', 'rail'));
+	});
+
+	it('Dock', () => {
+		expect(shown(DOCK)).toEqual(expected('liveHalo', 'sort', 'maxItems', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon'));
+	});
+
+	it.each([
+		[ROWS, ['sort', 'maxItems', 'headless', 'rail']],
+		[GRID, ['columns', 'sort', 'maxItems', 'headless', 'rail']],
+		[DOCK, ['liveHalo', 'sort', 'maxItems', 'headless']],
+		[COLUMNS, ['headless', 'rail']]
+	])('without header, layout %i', (layout, keys) => {
+		expect(shown(layout, { headless: true }, layout === COLUMNS ? [sub(2)] : [channel(1)])).toEqual(expected(...keys));
+	});
+
+	it.each([FLYOUT, TABS])('ignores a stored "No header" on layout %i', layout => {
+		expect(shown(layout, { headless: true })).toContain('height');
+		expect(shown(layout, { headless: true })).not.toContain('headless');
+	});
+});
+
+describe('options depending on the content', () => {
+	it('offers "one sub-list at a time" only with sub-lists', () => {
+		expect(shown(ROWS)).not.toContain('exclusive');
+		expect(shown(ROWS, {}, [sub(2)])).toContain('exclusive');
+		expect(shown(ROWS, { headless: true }, [sub(2)])).toContain('exclusive');
+		expect(shown(FLYOUT, {}, [sub(2)])).toContain('exclusive');
+		expect(shown(COLUMNS, {}, [sub(2)])).not.toContain('exclusive');
+	});
+
+	it('offers the sort on columns only when something is shown under them', () => {
+		expect(shown(COLUMNS, {}, [sub(2)])).not.toContain('sort');
+		expect(shown(COLUMNS, {}, [sub(2), channel(1)])).toContain('sort');
+		expect(shown(COLUMNS, {}, [sub(2), separator])).toContain('sort');
+		const config = { rootList: list(ROWS, [sub(1), allOthers]), 1: list(COLUMNS, [channel(1)]) };
+		expect(getPanelVisibility(config, '1').sort).toBe(false);
+	});
+
+	it('hides the icon of a small header', () => {
+		expect(shown(ROWS, { height: CST.HEADER_HEIGHT_SMALL })).not.toContain('icon');
+	});
+
+	it('follows the rendered layout of an automatic list saved as tabs', () => {
+		const smart = { ...list(TABS), source: { kind: CST.SOURCE_KIND_GAME } };
+		const visibility = getPanelVisibility({ 1: smart }, '1');
+		expect(visibility.sort).toBe(true);
+		expect(visibility.expansion).toBe(true);
+		expect(visibility.headless).toBe(false);
+	});
+
+	it('does not touch the stored config', () => {
+		const config = { 1: list(TABS, [sub(2)], { headless: true, maxItems: 3 }) };
+		const before = JSON.stringify(config);
+		getPanelVisibility(config, '1');
+		expect(JSON.stringify(config)).toBe(before);
+	});
+});
+
+describe('column or tab of another list', () => {
+	const config = {
+		1: list(COLUMNS, [sub(3)], {}, 'Games'),
+		2: list(TABS, [sub(4)], {}, 'Music'),
+		3: list(ROWS, [channel(1), sub(5)], { headless: false }),
+		4: list(GRID, [channel(2)], { height: CST.HEADER_HEIGHT_SMALL }),
+		5: list(ROWS)
+	};
+
+	it('names the parent', () => {
+		expect(shownInParent(config, '3')).toEqual({ layout: COLUMNS, name: 'Games' });
+		expect(shownInParent(config, '4')).toEqual({ layout: TABS, name: 'Music' });
+		expect(shownInParent(config, '5')).toBeNull();
+	});
+
+	it('only keeps the icon among the opening and header options', () => {
+		for (const id of ['3', '4']) {
+			const visibility = getPanelVisibility(config, id);
+			expect(visibility.icon).toBe(true);
+			for (const key of ['expansion', 'exclusive', 'alwaysShow', 'headless', 'height', 'badge', 'chevron', 'rounded', 'bar', 'autoRotate'] as const) {
+				expect(visibility[key]).toBe(false);
+			}
+		}
+	});
+
+	it('keeps the grid options in a tab but not in a column', () => {
+		expect(getPanelVisibility(config, '4').columns).toBe(true);
+		expect(getPanelVisibility({ ...config, 3: list(GRID) }, '3').columns).toBe(false);
+	});
+});

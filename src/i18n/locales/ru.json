@@ -295,7 +295,14 @@
     "sourceLanguage": "Язык",
     "sourceLanguagePlaceholder": "Выберите язык",
     "sourceFreshMinutes": "Начато менее чем (минут) назад",
-    "sourceFreshMinutesHelp": "Показывает только каналы, начавшие трансляцию не позднее указанного числа минут назад."
+    "sourceFreshMinutesHelp": "Показывает только каналы, начавшие трансляцию не позднее указанного числа минут назад.",
+    "groupLayout": "Расположение",
+    "groupContent": "Содержимое",
+    "groupOpening": "Открытие и видимость",
+    "groupHeader": "Заголовок",
+    "groupColor": "Цвет",
+    "shownAsColumn": "Показывается как столбец списка «{name}»",
+    "shownAsTab": "Показывается как вкладка списка «{name}»"
   },
   "configList": {
     "alreadyInList": "Этот элемент уже есть в списке",

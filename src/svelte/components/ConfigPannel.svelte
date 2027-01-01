@@ -12,6 +12,7 @@
     import { applyListDefaults } from '../configSnapshot.js';
     import { confirmRequest } from '../event.svelte.js';
     import { effectiveLayout, layoutRefusal, allowsDirectChannels, countDirectChannels, removeDirectChannels, applyLayout } from '../layoutRules';
+    import { getPanelVisibility } from '../panelRules';
     import { refusalText } from '../refusalText.js';
 
     let { configManager } = $props();
@@ -20,25 +21,14 @@
     let allOtherItem = $state();
     const sortOptions = CST.SORT_STRATEGY.filter(s => s.id !== CST.CUSTOM_SORT);
     const headerOptions = CST.ALL_OTHER_HEADER_TYPE;
-    const behaviorTypeOptions = CST.TYPE_OPTIONS.filter(o => o.group === 'behavior');
-    const styleTypeOptions = CST.TYPE_OPTIONS.filter(o => o.group === 'style');
     const layoutOptions = CST.LIST_LAYOUT_OPTIONS;
+    const toggle = (options, key) => options.find(o => o.key === key);
+    const [startup, hover, click, alwaysShow] = CST.BEHAVIOUR;
     let layout = $derived(effectiveLayout(listConfig));
-    let showsColumns = $derived(layout === CST.LIST_LAYOUT_GRID);
-    let showsRail = $derived(!CST.LIST_LAYOUTS_WITHOUT_RAIL.includes(layout));
-    let showsHeadless = $derived(
-        listConfig?.type.layout === CST.LIST_LAYOUT_DOCK
-        || listConfig?.type.layout === CST.LIST_LAYOUT_STACK
-        || listConfig?.type.layout === CST.LIST_LAYOUT_GRID
-        || listConfig?.type.layout === CST.LIST_LAYOUT_SPLIT
-    );
-    // pillHeader/hasBar/chevron only style the list-header, which a headless list never renders.
-    let hidesHeaderStyle = $derived(
-        (listConfig?.type.layout === CST.LIST_LAYOUT_DOCK
-            || listConfig?.type.layout === CST.LIST_LAYOUT_GRID
-            || listConfig?.type.layout === CST.LIST_LAYOUT_SPLIT)
-        && listConfig?.type[CST.TYPE_HEADLESS]
-    );
+    let shows = $derived(listConfig && configManager.selectedConfig[listeId]
+        ? getPanelVisibility(configManager.selectedConfig, listeId)
+        : null);
+
     function requestLayout(next) {
         const listId = listeId;
         if (layoutRefusal(configManager.selectedConfig, listId, next)) return;
@@ -87,6 +77,35 @@
 
 </script>
 
+{#snippet checkbox(id, target, key, option)}
+    <div class="behavior-item">
+        <input type="checkbox" {id} bind:checked={target[key]}/>
+        <label for={id}>{$_(option.label)}</label>
+        <span class="help-badge" data-tooltip={$_(option.tooltip)}>?</span>
+    </div>
+{/snippet}
+
+{#snippet behaviour(option)}
+    {@render checkbox(option.id, listConfig.behavior, option.id, option)}
+{/snippet}
+
+{#snippet typeOption(key)}
+    {@render checkbox(key, listConfig.type, key, toggle(CST.TYPE_OPTIONS, key))}
+{/snippet}
+
+{#snippet styleOption(key)}
+    {@const option = toggle(CST.STYLE_OPTIONS, key)}
+    {@render checkbox(key, listConfig.style[option.group], key, option)}
+{/snippet}
+
+{#snippet selectRow(label, help, control)}
+    <div class="row">
+        <p>{$_(label)}</p>
+        <span class="help-badge" data-tooltip={$_(help)}>?</span>
+        {@render control()}
+    </div>
+{/snippet}
+
 <div class="pannel-container">
     {#if allOthersChannelSelectedEvent.current}
         {#if allOtherItem}
@@ -95,37 +114,30 @@
             </div>
             <div class="pannel-body">
                 <div class="bloc">
-                    <div class="row">
-                        <p>{$_('configPannel.headerMode')}</p>
-                        <span class="help-badge" data-tooltip={$_('configPannel.headerModeHelp')}>?</span>
-                        <SortSelect
-                            bind:value={allOtherItem.type}
-                            options={headerOptions}/>
-                    </div>
+                    <p class="bloc-title">{$_('configPannel.groupContent')}</p>
+                    {#snippet allOthersSort()}
+                        <SortSelect bind:value={allOtherItem.sort} options={sortOptions}/>
+                    {/snippet}
+                    {@render selectRow('configPannel.sortMode', 'configPannel.sortStrategy', allOthersSort)}
+                </div>
+                <div class="bloc">
+                    <p class="bloc-title">{$_('configPannel.groupHeader')}</p>
+                    {#snippet allOthersHeader()}
+                        <SortSelect bind:value={allOtherItem.type} options={headerOptions}/>
+                    {/snippet}
+                    {@render selectRow('configPannel.headerMode', 'configPannel.headerModeHelp', allOthersHeader)}
                     {#if allOtherItem.type === CST.ALL_OTHER_HEADER_SORTABLE}
-                        <div class="row">
-                            <p>{$_('configPannel.headerSize')}</p>
-                            <span class="help-badge" data-tooltip={$_('configPannel.headerSizeHelp')}>?</span>
-                            <SortSelect
-                                bind:value={allOtherItem.height}
-                                options={CST.HEADER_HEIGHT_TYPE}/>
-                        </div>
+                        {#snippet allOthersSize()}
+                            <SortSelect bind:value={allOtherItem.height} options={CST.HEADER_HEIGHT_TYPE}/>
+                        {/snippet}
+                        {@render selectRow('configPannel.headerSize', 'configPannel.headerSizeHelp', allOthersSize)}
                         {#if allOtherItem.height !== CST.HEADER_HEIGHT_SMALL}
-                            <div class="row">
-                                <p>{$_('configPannel.listHeaderIcon')}</p>
-                                <span class="help-badge" data-tooltip={$_('configPannel.listIconHelp')}>?</span>
-                                <IconSelect
-                                    bind:value={allOtherItem.iconType}/>
-                            </div>
+                            {#snippet allOthersIcon()}
+                                <IconSelect bind:value={allOtherItem.iconType}/>
+                            {/snippet}
+                            {@render selectRow('configPannel.listHeaderIcon', 'configPannel.listIconHelp', allOthersIcon)}
                         {/if}
                     {/if}
-                    <div class="row">
-                        <p>{$_('configPannel.sortMode')}</p>
-                        <span class="help-badge" data-tooltip={$_('configPannel.sortStrategy')}>?</span>
-                        <SortSelect
-                            bind:value={allOtherItem.sort}
-                            options={sortOptions}/>
-                    </div>
                 </div>
             </div>
         {/if}
@@ -138,149 +150,115 @@
             id="liste-name"
             bind:value={listConfig.name} placeholder={$_('configPannel.listNamePlaceholder')} />
         </div>
-        {#if listConfig.behavior}
+        {#if listConfig.behavior && shows}
             <div class="pannel-body">
                 <div class="bloc">
-                    <SourceRuleEditor listConfig={listConfig} configManager={configManager}/>
-                </div>
-                <div class="bloc">
-                    <p>{$_('configPannel.behavior')}</p>
-                    <div class="grid">
-                        {#each CST.BEHAVIOUR as item}
-                            <div class="behavior-item">
-                                <input
-                                    type="checkbox"
-                                    id={item.id}
-                                    bind:checked={listConfig.behavior[item.id]}/>
-                                <label for={item.id}>{$_(item.label)}</label>
-                                <span
-                                    class="help-badge"
-                                    data-tooltip={$_(item.tooltip)}>?</span>
-                            </div>
-                        {/each}
-                        {#each behaviorTypeOptions as item}
-                            <div class="behavior-item">
-                                <input
-                                    type="checkbox"
-                                    id={item.key}
-                                    bind:checked={listConfig.type[item.key]}/>
-                                <label for={item.key}>{$_(item.label)}</label>
-                                <span
-                                    class="help-badge"
-                                    data-tooltip={$_(item.tooltip)}>?</span>
-                            </div>
-                        {/each}
-                    </div>
-                    <div class="row">
-                        <p>{$_('configPannel.sortMode')}</p>
-                        <span class="help-badge" data-tooltip={$_('configPannel.sortStrategy')}>?</span>
-                        <SortSelect
-                            bind:value={listConfig.sort}
-                            options={sortSelectOptions}/>
-                    </div>
-                </div>
-                <div class="bloc">
-                    <p>{$_('configPannel.style')}</p>
-                    <div class="row">
-                        <p>{$_('configPannel.listLayout')}</p>
-                        <span class="help-badge" data-tooltip={$_('configPannel.listLayoutHelp')}>?</span>
+                    <p class="bloc-title">{$_('configPannel.groupLayout')}</p>
+                    {#snippet layoutSelect()}
                         <SortSelect
                             value={layout}
                             options={layoutOptions}
                             disabledReason={(id) => refusalText($_, layoutRefusal(configManager.selectedConfig, listeId, id))}
                             onselect={requestLayout}/>
-                    </div>
-                    <div class="row">
-                        <p>{$_('configPannel.listHeaderBarColor')}</p>
-                        <span
-                            class="help-badge"
-                            data-tooltip={$_('configPannel.listHeaderBarColorHelp')}>?</span>
-                        <BarColorSelect
-                            bind:value={listConfig.style.theme}/>
-                    </div>
-                    {#if showsColumns}
+                    {/snippet}
+                    {@render selectRow('configPannel.listLayout', 'configPannel.listLayoutHelp', layoutSelect)}
+                    {#if shows.columns}
                         <div class="row">
                             <p>{$_('configPannel.listColumns')}</p>
                             <input type="number" min="2" max="6" bind:value={listConfig.type.columns} />
                         </div>
                     {/if}
-                    <div class="row">
-                        <p>{$_('configPannel.maxItems')}</p>
-                        <span class="help-badge" data-tooltip={$_('configPannel.maxItemsHelp')}>?</span>
-                        <input type="number" min="0" bind:value={listConfig.type.maxItems} />
-                    </div>
-                    <div class="grid">
-                        {#if showsHeadless}
-                            {@const headlessItem = CST.TYPE_OPTIONS.find(o => o.key === CST.TYPE_HEADLESS)}
-                            <div class="behavior-item">
-                                <input
-                                    type="checkbox"
-                                    id={headlessItem.key}
-                                    bind:checked={listConfig.type[headlessItem.key]}/>
-                                <label for={headlessItem.key}>{$_(headlessItem.label)}</label>
-                                <span
-                                    class="help-badge"
-                                    data-tooltip={$_(headlessItem.tooltip)}>?</span>
-                            </div>
-                        {/if}
-                        {#each CST.STYLE_OPTIONS as item}
-                            {#if (item.key !== CST.STYLE_INDENT_RAIL || showsRail)
-                                && (item.key !== CST.STYLE_DOCK_LIVE_HALO || listConfig.type.layout === CST.LIST_LAYOUT_DOCK)
-                                && (item.key !== CST.STYLE_PILL_HEADER || !hidesHeaderStyle)
-                                && (item.key !== CST.STYLE_HAS_BAR || !hidesHeaderStyle)}
-                                <div class="behavior-item">
-                                    <input
-                                        type="checkbox"
-                                        id={item.key}
-                                        bind:checked={listConfig.style[item.group][item.key]}/>
-                                    <label for={item.key}>{$_(item.label)}</label>
-                                    <span
-                                        class="help-badge"
-                                        data-tooltip={$_(item.tooltip)}>?</span>
-                                </div>
-                            {/if}
-                        {/each}
-                        {#each styleTypeOptions as item}
-                            {#if item.key !== CST.TYPE_HEADLESS && (item.key !== CST.TYPE_CHEVRON || !hidesHeaderStyle)}
-                                <div class="behavior-item">
-                                    <input
-                                        type="checkbox"
-                                        id={item.key}
-                                        bind:checked={listConfig.type[item.key]}/>
-                                    <label for={item.key}>{$_(item.label)}</label>
-                                    <span
-                                        class="help-badge"
-                                        data-tooltip={$_(item.tooltip)}>?</span>
-                                </div>
-                            {/if}
-                        {/each}
-                    </div>
-                    <div class="row">
-                        <p>{$_('configPannel.headerSize')}</p>
-                        <span
-                            class="help-badge"
-                            data-tooltip={$_('configPannel.headerSizeHelp')}>?</span>
-                        <SortSelect
-                            bind:value={listConfig.type.height}
-                            options={CST.HEADER_HEIGHT_TYPE}/>
-                    </div>
-                    {#if listConfig.type.height !== CST.HEADER_HEIGHT_SMALL}
-                        <div class="row">
-                            <p>{$_('configPannel.listHeaderIcon')}</p>
-                            <span
-                                class="help-badge"
-                                data-tooltip={$_('configPannel.listIconHelp')}>?</span>
-                            <IconSelect
-                                bind:value={listConfig.type.iconType}/>
+                    {#if shows.liveHalo}
+                        <div class="grid">
+                            {@render styleOption(CST.STYLE_DOCK_LIVE_HALO)}
                         </div>
                     {/if}
-                    <div class="row">
-                        <p>{$_('configPannel.listHeaderBadge')}</p>
-                        <span
-                            class="help-badge"
-                            data-tooltip={$_('configPannel.listCounterBadgeHelp')}>?</span>
-                        <CounterTypeSelect
-                            bind:value={listConfig.type.viewerCountType}/>
+                </div>
+                <div class="bloc">
+                    <p class="bloc-title">{$_('configPannel.groupContent')}</p>
+                    <SourceRuleEditor listConfig={listConfig} configManager={configManager} showsAutoRotate={shows.autoRotate}/>
+                    {#if shows.sort}
+                        {#snippet sortSelect()}
+                            <SortSelect bind:value={listConfig.sort} options={sortSelectOptions}/>
+                        {/snippet}
+                        {@render selectRow('configPannel.sortMode', 'configPannel.sortStrategy', sortSelect)}
+                    {/if}
+                    {#if shows.maxItems}
+                        <div class="row">
+                            <p>{$_('configPannel.maxItems')}</p>
+                            <span class="help-badge" data-tooltip={$_('configPannel.maxItemsHelp')}>?</span>
+                            <input type="number" min="0" bind:value={listConfig.type.maxItems} />
+                        </div>
+                    {/if}
+                </div>
+                {#if shows.expansion || shows.exclusive || shows.alwaysShow}
+                    <div class="bloc">
+                        <p class="bloc-title">{$_('configPannel.groupOpening')}</p>
+                        <div class="grid">
+                            {#if shows.expansion}
+                                {@render behaviour(startup)}
+                                {@render behaviour(hover)}
+                                {@render behaviour(click)}
+                            {/if}
+                            {#if shows.exclusive}
+                                {@render typeOption(CST.TYPE_EXCLUSIVE)}
+                            {/if}
+                            {#if shows.alwaysShow}
+                                {@render behaviour(alwaysShow)}
+                            {/if}
+                        </div>
+                    </div>
+                {/if}
+                <div class="bloc">
+                    <p class="bloc-title">{$_('configPannel.groupHeader')}</p>
+                    {#if shows.shownIn}
+                        <p class="shown-in">{$_(shows.shownIn.layout === CST.LIST_LAYOUT_TABS ? 'configPannel.shownAsTab' : 'configPannel.shownAsColumn', { values: { name: shows.shownIn.name } })}</p>
+                    {/if}
+                    {#if shows.headless}
+                        <div class="grid">
+                            {@render typeOption(CST.TYPE_HEADLESS)}
+                        </div>
+                    {/if}
+                    {#if shows.height}
+                        {#snippet heightSelect()}
+                            <SortSelect bind:value={listConfig.type.height} options={CST.HEADER_HEIGHT_TYPE}/>
+                        {/snippet}
+                        {@render selectRow('configPannel.headerSize', 'configPannel.headerSizeHelp', heightSelect)}
+                    {/if}
+                    {#if shows.icon}
+                        {#snippet iconSelect()}
+                            <IconSelect bind:value={listConfig.type.iconType}/>
+                        {/snippet}
+                        {@render selectRow('configPannel.listHeaderIcon', 'configPannel.listIconHelp', iconSelect)}
+                    {/if}
+                    {#if shows.badge}
+                        {#snippet badgeSelect()}
+                            <CounterTypeSelect bind:value={listConfig.type.viewerCountType}/>
+                        {/snippet}
+                        {@render selectRow('configPannel.listHeaderBadge', 'configPannel.listCounterBadgeHelp', badgeSelect)}
+                    {/if}
+                    <div class="grid">
+                        {#if shows.chevron}
+                            {@render typeOption(CST.TYPE_CHEVRON)}
+                        {/if}
+                        {#if shows.rounded}
+                            {@render styleOption(CST.STYLE_PILL_HEADER)}
+                        {/if}
+                    </div>
+                </div>
+                <div class="bloc">
+                    <p class="bloc-title">{$_('configPannel.groupColor')}</p>
+                    {#snippet colorSelect()}
+                        <BarColorSelect bind:value={listConfig.style.theme}/>
+                    {/snippet}
+                    {@render selectRow('configPannel.listHeaderBarColor', 'configPannel.listHeaderBarColorHelp', colorSelect)}
+                    <div class="grid">
+                        {#if shows.bar}
+                            {@render styleOption(CST.STYLE_HAS_BAR)}
+                        {/if}
+                        {#if shows.rail}
+                            {@render styleOption(CST.STYLE_INDENT_RAIL)}
+                        {/if}
                     </div>
                 </div>
             </div>
@@ -339,6 +317,12 @@
         padding: 0.5em 1em;
         border: 1px solid grey;
         border-radius: .5em;
+    }
+    .bloc-title {
+        font-weight: 700;
+    }
+    .shown-in {
+        opacity: 0.8;
     }
     .pannel-body {
         display: flex;

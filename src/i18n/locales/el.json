@@ -295,7 +295,14 @@
     "sourceLanguage": "Γλώσσα",
     "sourceLanguagePlaceholder": "Επιλέξτε γλώσσα",
     "sourceFreshMinutes": "Ξεκίνησε πριν από λιγότερο από (λεπτά)",
-    "sourceFreshMinutesHelp": "Εμφανίζει μόνο κανάλια που ξεκίνησαν τη μετάδοση πριν από λιγότερα από τόσα λεπτά."
+    "sourceFreshMinutesHelp": "Εμφανίζει μόνο κανάλια που ξεκίνησαν τη μετάδοση πριν από λιγότερα από τόσα λεπτά.",
+    "groupLayout": "Διάταξη",
+    "groupContent": "Περιεχόμενο",
+    "groupOpening": "Άνοιγμα και ορατότητα",
+    "groupHeader": "Κεφαλίδα",
+    "groupColor": "Χρώμα",
+    "shownAsColumn": "Εμφανίζεται ως στήλη της «{name}»",
+    "shownAsTab": "Εμφανίζεται ως καρτέλα της «{name}»"
   },
   "configList": {
     "alreadyInList": "Το στοιχείο υπάρχει ήδη στη λίστα",

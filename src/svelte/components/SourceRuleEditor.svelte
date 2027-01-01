@@ -10,7 +10,7 @@
     import { sourceKindRefusal, switchToManualContent } from '../layoutRules';
     import { refusalText } from '../refusalText.js';
 
-    let { listConfig, configManager } = $props();
+    let { listConfig, configManager, showsAutoRotate } = $props();
 
     const kindOptions = CST.SOURCE_KIND_OPTIONS;
     const languageOptions = CST.TWITCH_LANGUAGE_CODES.map(l => ({ id: l.id, name: l.label, flag: TWITCH_LANGUAGE_FLAGS[l.id] }));
@@ -25,10 +25,6 @@
 
     let selectedGames = $derived(listConfig.source.games ?? []);
     let selectedIds = $derived(new Set(selectedGames.map(g => String(g.id))));
-    let headless = $derived(
-        CST.LIST_LAYOUTS_WITH_HEADLESS.includes(listConfig.type?.layout ?? CST.LIST_LAYOUT_STACK)
-        && (listConfig.type?.[CST.TYPE_HEADLESS] ?? false)
-    );
 
     function applyKind(list, kind) {
         if (kind === CST.SOURCE_KIND_MANUAL) return switchToManualContent(configManager.selectedConfig, configChangeEvent.current);
@@ -198,7 +194,7 @@
                 {/if}
             </ul>
 
-            {#if selectedGames.length > 1 && !headless}
+            {#if selectedGames.length > 1 && showsAutoRotate}
                 <div class="behavior-item">
                     <input
                         type="checkbox"

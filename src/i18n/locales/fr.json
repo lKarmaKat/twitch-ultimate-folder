@@ -358,7 +358,14 @@
     "sourceMoveDown": "Descendre dans le cycle",
     "sourceAutoRotate": "Défilement automatique",
     "sourceAutoRotateHelp": "Passe à la catégorie suivante toute seule. En pause tant que le pointeur est sur le bandeau.",
-    "sourceRotateSeconds": "Toutes les (secondes)"
+    "sourceRotateSeconds": "Toutes les (secondes)",
+    "groupLayout": "Disposition",
+    "groupContent": "Contenu",
+    "groupOpening": "Ouverture et visibilité",
+    "groupHeader": "En-tête",
+    "groupColor": "Couleur",
+    "shownAsColumn": "Affichée comme colonne de « {name} »",
+    "shownAsTab": "Affichée comme onglet de « {name} »"
   },
   "configList": {
     "alreadyInList": "L'élément est déjà dans la liste",

@@ -295,7 +295,14 @@
     "sourceLanguage": "Lingua",
     "sourceLanguagePlaceholder": "Seleziona una lingua",
     "sourceFreshMinutes": "Iniziato da meno di (minuti)",
-    "sourceFreshMinutesHelp": "Mostra solo i canali che hanno iniziato lo streaming da meno di questo numero di minuti."
+    "sourceFreshMinutesHelp": "Mostra solo i canali che hanno iniziato lo streaming da meno di questo numero di minuti.",
+    "groupLayout": "Disposizione",
+    "groupContent": "Contenuto",
+    "groupOpening": "Apertura e visibilità",
+    "groupHeader": "Intestazione",
+    "groupColor": "Colore",
+    "shownAsColumn": "Mostrata come colonna di «{name}»",
+    "shownAsTab": "Mostrata come scheda di «{name}»"
   },
   "configList": {
     "alreadyInList": "L'elemento è già nella lista",

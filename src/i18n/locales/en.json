@@ -358,7 +358,14 @@
     "sourceMoveDown": "Move down in the cycle",
     "sourceAutoRotate": "Cycle automatically",
     "sourceAutoRotateHelp": "Moves to the next category on its own. Pauses while the pointer is over the header.",
-    "sourceRotateSeconds": "Every (seconds)"
+    "sourceRotateSeconds": "Every (seconds)",
+    "groupLayout": "Layout",
+    "groupContent": "Content",
+    "groupOpening": "Opening and visibility",
+    "groupHeader": "Header",
+    "groupColor": "Color",
+    "shownAsColumn": "Shown as a column of “{name}”",
+    "shownAsTab": "Shown as a tab of “{name}”"
   },
   "configList": {
     "alreadyInList": "The item is already in the list",

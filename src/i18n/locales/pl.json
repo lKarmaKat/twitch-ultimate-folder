@@ -295,7 +295,14 @@
     "sourceLanguage": "Język",
     "sourceLanguagePlaceholder": "Wybierz język",
     "sourceFreshMinutes": "Rozpoczęto mniej niż (minut) temu",
-    "sourceFreshMinutesHelp": "Pokazuje tylko kanały, które zaczęły transmisję w ciągu tylu minut."
+    "sourceFreshMinutesHelp": "Pokazuje tylko kanały, które zaczęły transmisję w ciągu tylu minut.",
+    "groupLayout": "Układ",
+    "groupContent": "Zawartość",
+    "groupOpening": "Otwieranie i widoczność",
+    "groupHeader": "Nagłówek",
+    "groupColor": "Kolor",
+    "shownAsColumn": "Wyświetlana jako kolumna listy „{name}”",
+    "shownAsTab": "Wyświetlana jako karta listy „{name}”"
   },
   "configList": {
     "alreadyInList": "Ten element jest już na liście",

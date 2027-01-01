@@ -295,7 +295,14 @@
     "sourceLanguage": "Språk",
     "sourceLanguagePlaceholder": "Velg et språk",
     "sourceFreshMinutes": "Startet for mindre enn (minutter) siden",
-    "sourceFreshMinutesHelp": "Viser bare kanaler som begynte å sende for mindre enn dette antallet minutter siden."
+    "sourceFreshMinutesHelp": "Viser bare kanaler som begynte å sende for mindre enn dette antallet minutter siden.",
+    "groupLayout": "Oppsett",
+    "groupContent": "Innhold",
+    "groupOpening": "Åpning og synlighet",
+    "groupHeader": "Overskrift",
+    "groupColor": "Farge",
+    "shownAsColumn": "Vises som en kolonne i «{name}»",
+    "shownAsTab": "Vises som en fane i «{name}»"
   },
   "configList": {
     "alreadyInList": "Elementet finnes allerede i listen",

@@ -295,7 +295,14 @@
     "sourceLanguage": "Jezik",
     "sourceLanguagePlaceholder": "Odaberite jezik",
     "sourceFreshMinutes": "Počelo prije manje od (minuta)",
-    "sourceFreshMinutesHelp": "Prikazuje samo kanale koji su počeli streamati prije manje od ovog broja minuta."
+    "sourceFreshMinutesHelp": "Prikazuje samo kanale koji su počeli streamati prije manje od ovog broja minuta.",
+    "groupLayout": "Raspored",
+    "groupContent": "Sadržaj",
+    "groupOpening": "Otvaranje i vidljivost",
+    "groupHeader": "Zaglavlje",
+    "groupColor": "Boja",
+    "shownAsColumn": "Prikazuje se kao stupac popisa „{name}”",
+    "shownAsTab": "Prikazuje se kao kartica popisa „{name}”"
   },
   "configList": {
     "alreadyInList": "Stavka je već na popisu",

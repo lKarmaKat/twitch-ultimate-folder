@@ -295,7 +295,14 @@
     "sourceLanguage": "Kieli",
     "sourceLanguagePlaceholder": "Valitse kieli",
     "sourceFreshMinutes": "Alkanut alle (minuuttia) sitten",
-    "sourceFreshMinutesHelp": "Näyttää vain kanavat, joiden lähetys on alkanut tämän minuuttimäärän sisällä."
+    "sourceFreshMinutesHelp": "Näyttää vain kanavat, joiden lähetys on alkanut tämän minuuttimäärän sisällä.",
+    "groupLayout": "Asettelu",
+    "groupContent": "Sisältö",
+    "groupOpening": "Avaaminen ja näkyvyys",
+    "groupHeader": "Otsikko",
+    "groupColor": "Väri",
+    "shownAsColumn": "Näytetään listan ”{name}” sarakkeena",
+    "shownAsTab": "Näytetään listan ”{name}” välilehtenä"
   },
   "configList": {
     "alreadyInList": "Kohde on jo listalla",

@@ -295,7 +295,14 @@
     "sourceLanguage": "Språk",
     "sourceLanguagePlaceholder": "Välj ett språk",
     "sourceFreshMinutes": "Startade för mindre än (minuter) sedan",
-    "sourceFreshMinutesHelp": "Visar bara kanaler som började sända för mindre än så här många minuter sedan."
+    "sourceFreshMinutesHelp": "Visar bara kanaler som började sända för mindre än så här många minuter sedan.",
+    "groupLayout": "Layout",
+    "groupContent": "Innehåll",
+    "groupOpening": "Öppning och synlighet",
+    "groupHeader": "Rubrik",
+    "groupColor": "Färg",
+    "shownAsColumn": "Visas som en kolumn i ”{name}”",
+    "shownAsTab": "Visas som en flik i ”{name}”"
   },
   "configList": {
     "alreadyInList": "Objektet finns redan i listan",

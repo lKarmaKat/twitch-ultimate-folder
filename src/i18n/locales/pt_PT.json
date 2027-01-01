@@ -295,7 +295,14 @@
     "sourceLanguage": "Idioma",
     "sourceLanguagePlaceholder": "Seleciona um idioma",
     "sourceFreshMinutes": "Iniciado há menos de (minutos)",
-    "sourceFreshMinutesHelp": "Mostra apenas os canais que começaram a transmitir há menos deste número de minutos."
+    "sourceFreshMinutesHelp": "Mostra apenas os canais que começaram a transmitir há menos deste número de minutos.",
+    "groupLayout": "Disposição",
+    "groupContent": "Conteúdo",
+    "groupOpening": "Abertura e visibilidade",
+    "groupHeader": "Cabeçalho",
+    "groupColor": "Cor",
+    "shownAsColumn": "Apresentada como coluna de «{name}»",
+    "shownAsTab": "Apresentada como separador de «{name}»"
   },
   "configList": {
     "alreadyInList": "O elemento já está na lista",

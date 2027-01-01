@@ -295,7 +295,14 @@
     "sourceLanguage": "Език",
     "sourceLanguagePlaceholder": "Изберете език",
     "sourceFreshMinutes": "Започнало преди по-малко от (минути)",
-    "sourceFreshMinutesHelp": "Показва само каналите, чието излъчване е започнало преди по-малко от посочения брой минути."
+    "sourceFreshMinutesHelp": "Показва само каналите, чието излъчване е започнало преди по-малко от посочения брой минути.",
+    "groupLayout": "Оформление",
+    "groupContent": "Съдържание",
+    "groupOpening": "Отваряне и видимост",
+    "groupHeader": "Заглавна част",
+    "groupColor": "Цвят",
+    "shownAsColumn": "Показва се като колона на „{name}“",
+    "shownAsTab": "Показва се като раздел на „{name}“"
   },
   "configList": {
     "alreadyInList": "Елементът вече е в списъка",

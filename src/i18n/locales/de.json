@@ -295,7 +295,14 @@
     "sourceLanguage": "Sprache",
     "sourceLanguagePlaceholder": "Sprache auswählen",
     "sourceFreshMinutes": "Gestartet vor weniger als (Minuten)",
-    "sourceFreshMinutesHelp": "Zeigt nur Kanäle, deren Stream vor weniger als dieser Anzahl Minuten begonnen hat."
+    "sourceFreshMinutesHelp": "Zeigt nur Kanäle, deren Stream vor weniger als dieser Anzahl Minuten begonnen hat.",
+    "groupLayout": "Anordnung",
+    "groupContent": "Inhalt",
+    "groupOpening": "Öffnen und Sichtbarkeit",
+    "groupHeader": "Kopfzeile",
+    "groupColor": "Farbe",
+    "shownAsColumn": "Wird als Spalte von „{name}“ angezeigt",
+    "shownAsTab": "Wird als Tab von „{name}“ angezeigt"
   },
   "configList": {
     "alreadyInList": "Das Element befindet sich bereits in der Liste",
