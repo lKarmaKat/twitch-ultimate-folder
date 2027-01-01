@@ -1,5 +1,6 @@
 <script>
     import { _ } from 'svelte-i18n';
+    import ConfigLink from './ConfigLink.svelte';
 
     let { configManager } = $props();
 
@@ -27,13 +28,8 @@
     <p class="hint">{$_('status.emptyConfigHint')}</p>
 
     <div class="links">
-        <button type="button" class="config-link" onclick={openConfig}>
-            {$_('status.openConfig')}
-        </button>
-
-        <button type="button" class="config-link" onclick={openHelp}>
-            {$_('status.howToCreateConfig')}
-        </button>
+        <ConfigLink label={$_('status.openConfig')} onclick={openConfig} />
+        <ConfigLink label={$_('status.howToCreateConfig')} onclick={openHelp} />
     </div>
 </div>
 
@@ -87,38 +83,6 @@
         align-items: center;
         gap: 0.1em;
         margin-top: 0.2em;
-    }
-
-    .config-link {
-        padding: 0.35em 0.2em;
-        border: none;
-        background: none;
-        font: inherit;
-        font-size: 1em;
-        font-weight: 600;
-        color: #9147ff;
-        cursor: pointer;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-        text-decoration-thickness: 1px;
-        border-radius: 0.2em;
-        transition: color 0.12s ease;
-    }
-
-    .config-link:hover {
-        color: #a970ff;
-        text-decoration-thickness: 2px;
-    }
-
-    .config-link:focus-visible {
-        outline: 2px solid #9147ff;
-        outline-offset: 0.15em;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .config-link {
-            transition: none;
-        }
     }
 
     /* Same halo values as FolderIcon, text colours from the Twitch sidebar. */

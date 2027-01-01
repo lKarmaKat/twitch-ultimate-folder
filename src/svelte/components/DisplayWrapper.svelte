@@ -142,7 +142,7 @@
   {:else if configEmpty}
     <EmptyConfig configManager={configManager} />
   {:else if noLiveChannels}
-    <NoLiveChannels />
+    <NoLiveChannels configManager={configManager} />
   {:else}
     <Display
     listId={"rootList"}

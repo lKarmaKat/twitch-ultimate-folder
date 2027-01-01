@@ -1,5 +1,8 @@
 <script>
     import { _ } from 'svelte-i18n';
+    import ConfigLink from './ConfigLink.svelte';
+
+    let { configManager } = $props();
 </script>
 
 <div class="empty-state">
@@ -13,6 +16,8 @@
 
     <p class="message" data-testid="status">{$_('status.noLiveChannels')}</p>
     <p class="hint">{$_('status.noLiveChannelsHint')}</p>
+
+    <ConfigLink label={$_('status.openConfig')} onclick={() => configManager.openConfigPopup()} />
 </div>
 
 <style>
@@ -27,8 +32,7 @@
         text-align: center;
     }
 
-    /* Neutral register: this state calls for no action, so it must not carry
-       the purple reserved for clickable things. */
+    /* Neutral plate: the purple is reserved for the clickable link below. */
     .icon-plate {
         display: flex;
         align-items: center;
