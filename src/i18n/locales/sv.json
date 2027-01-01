@@ -602,5 +602,10 @@
     "subListLayout": "Inte tillåtet med en underlista av typen ”{layout}”",
     "noAutomaticContent": "En lista av typen ”{layout}” kan inte fyllas automatiskt",
     "holdsAllOthers": "Ta först bort elementet ”Alla andra kanaler” från den här listan"
+  },
+  "configOutline": {
+    "title": "Översikt",
+    "hint": "Klicka på en lista för att gå till den",
+    "empty": "Den här översikten hjälper dig att hitta i strukturen för dina listor."
   }
 }

@@ -21,12 +21,15 @@
 		/* right: 0.78rem; */
         left: 0;
 		transform: translate(-100%, 0);
-		padding: 0.2rem 0.35rem;
-		background: hsl(0, 0%, 20%);
-		color: hsl(0, 0%, 98%);
-		font-size: 0.95em;
-		border-radius: 0.25rem;
-		filter: drop-shadow(0 1px 2px hsla(0, 0%, 0%, 0.2));
+		box-sizing: border-box;
+		padding: 6px 8px;
+		border: 1px solid #5f5f6b;
+		border-radius: 6px;
+		background: #46464f;
+		color: #efeff1;
+		font-size: 14px;
+		line-height: 1.45;
+		filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
 		width: max-content;
 	}
 
@@ -37,7 +40,7 @@
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
-		max-width: 24rem;
+		max-width: 300px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: normal;
@@ -49,7 +52,17 @@
 		font-size: 0.85em;
 		font-weight: 600;
 		letter-spacing: 0.02em;
-		color: hsl(264, 100%, 82%);
+		color: #d1b3ff;
+	}
+
+	:global(html.tw-root--theme-light #tooltip) {
+		border-color: #c8c8d0;
+		background: #fff;
+		color: #0e0e10;
+	}
+
+	:global(html.tw-root--theme-light #tooltip .tt-game) {
+		color: #5c16c5;
 	}
 
 </style>

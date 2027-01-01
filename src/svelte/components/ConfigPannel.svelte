@@ -276,6 +276,21 @@
 
 
 <style>
+    :global(.pannel-container .row),
+    :global(.pannel-container .behavior-item) {
+        position: relative;
+    }
+    :global(.pannel-container span.help-badge) {
+        position: static;
+    }
+    :global(.pannel-container span.help-badge::after) {
+        left: 0;
+        right: 0;
+        bottom: calc(100% + 6px);
+        width: auto;
+        max-width: 340px;
+        transform: none;
+    }
     .select-channel-flex {
         display: flex;
         flex-direction: column;
@@ -299,27 +314,37 @@
         padding: 0.3em 0em 0.3em 0em;
     }
     .pannel-header {
-        display: flex;
-        flex-direction: row;
-        padding: 0.3em 1em;
-        border-radius: .3em;
+        padding: 2px 4px 12px;
         min-width: 0;
     }
-    .pannel-header input {
-        flex: 1 1 auto;
-        /* Without this the input keeps its intrinsic width (size=20) and overflows */
-        min-width: 0;
-        /* width: 100%; */
-        width: auto;
+    .pannel-header p,
+    .bloc-title {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--section-fg);
+    }
+    .pannel-header p {
+        margin: 0 0 6px;
+    }
+    .pannel-header input[type=text] {
+        box-sizing: border-box;
+        width: 100%;
+        height: 32px;
+        padding: 0 10px;
+        border: 1px solid var(--field-border);
+        border-radius: 4px;
+        background: var(--field-bg);
+        font: 600 15px Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
     .bloc {
-        margin: 0.5em 0em;
-        padding: 0.5em 1em;
-        border: 1px solid grey;
-        border-radius: .5em;
+        margin: 0;
+        padding: 12px 4px;
+        border-top: 1px solid var(--panel-line);
     }
     .bloc-title {
-        font-weight: 700;
+        margin: 0 0 8px;
     }
     .shown-in {
         opacity: 0.8;
@@ -357,8 +382,11 @@
         gap: 0.4em;
     }
     .row {
-        margin: 1em 0;
+        margin: 10px 0 0;
         flex-wrap: wrap;
+    }
+    .bloc-title + .row {
+        margin-top: 0;
     }
 
 /* The "?" badge */

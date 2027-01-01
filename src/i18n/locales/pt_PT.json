@@ -602,5 +602,10 @@
     "subListLayout": "Não permitido com uma sublista “{layout}”",
     "noAutomaticContent": "Uma lista “{layout}” não se pode preencher automaticamente",
     "holdsAllOthers": "Remova primeiro o elemento “Todos os outros canais” desta lista"
+  },
+  "configOutline": {
+    "title": "Índice",
+    "hint": "Clique numa lista para ir até ela",
+    "empty": "Este índice ajuda-o a orientar-se na estrutura das suas listas."
   }
 }

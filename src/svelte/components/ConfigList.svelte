@@ -8,6 +8,7 @@
 	import { tick } from 'svelte';
 	import Self from './ConfigList.svelte'
     import CogBtn from './CogBtn.svelte';
+    import ActionIcon from './ActionIcon.svelte';
     import { effectiveLayout, canDropInto, newSubListLayout } from '../layoutRules';
     import LayoutStackIcon from './icons/LayoutStackIcon.svelte';
     import LayoutSplitIcon from './icons/LayoutSplitIcon.svelte';
@@ -227,9 +228,9 @@
 	<div class="list-header" onclick={selectConfig}>
 		<p class="list-title"><span class="layout-icon-slot"><LayoutIcon /></span><strong>{configManager.selectedConfig[listId]?.name}</strong></p>
 		<div class="list-side-menu">
-			<button id="add-list-{listId}" class="add-list" disabled={addListLockedReason !== null} onclick={(e) => { e.stopPropagation(); addNode(); }} title={addListLockedReason ?? $_('configList.addList', { values: { listId } })}>+</button>
-			<button id="add-separator-{listId}" class="add-separator" disabled={isSmartList} onclick={(e)=>{ e.stopPropagation(); addSeparator()}} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addSeparator')}>—</button>
-			<button class="delete delete-list" onclick={(e)=>{  e.stopPropagation(); requestListDeletion()}}>x</button>
+			<button id="add-list-{listId}" class="add-list" disabled={addListLockedReason !== null} onclick={(e) => { e.stopPropagation(); addNode(); }} title={addListLockedReason ?? $_('configList.addList', { values: { listId } })}><ActionIcon name="plus" /></button>
+			<button id="add-separator-{listId}" class="add-separator" disabled={isSmartList} onclick={(e)=>{ e.stopPropagation(); addSeparator()}} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addSeparator')}><ActionIcon name="separator" /></button>
+			<button class="delete delete-list" title={$_('configPopup.delete')} aria-label={$_('configPopup.delete')} onclick={(e)=>{  e.stopPropagation(); requestListDeletion()}}><ActionIcon name="trash" /></button>
 		</div>
 	</div>
 	{/if}
@@ -338,6 +339,27 @@
 	.channel {
 		position: relative;
 	}
+	:global(#config-list a.card) {
+		padding: 3px 8px;
+	}
+	:global(#config-list a.card .game-name) {
+		display: none;
+	}
+	:global(#config-list a.card .profile-picture) {
+		width: 24px;
+		height: 24px;
+	}
+	:global(#config-list a.card .layout-container) {
+		max-height: 24px;
+	}
+	:global(#config-list .list-header .list-title) {
+		padding-block: 4px !important;
+		line-height: 20px;
+	}
+	:global(#config-list .separator-row) {
+		min-height: 24px;
+		padding-block: 2px;
+	}
 	/* floating menus right of a channel, over the DraggableChannel card */
 	.channel-side-menu,
 	.other-channels-side-menu {
@@ -377,13 +399,13 @@
 		--side-menu-btn-width: 22px;
 		display: flex;
 		flex-direction: row;
-		align-items: stretch;
+		align-items: center;
 		align-self: stretch;
-		gap: 0.2em;
+		gap: 4px;
 		margin-left: auto;	/* pins the menu to the right of the header */
 		flex: 0 0 auto;
 		width: auto;		/* cancels the div { width: 100% } above */
-		padding: 0;
+		padding: 0 4px 0 0;
 		max-height: 100%;
 		opacity: 0;
 		transition: opacity 0.2s linear;
@@ -478,30 +500,6 @@
 		background-color: rgba(216, 57, 57, 0.685);
 		min-width: var(--side-menu-btn-width);
 	}
-	.add-list,
-	.add-separator {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5em;
-		width: auto;
-		padding: 0.6em 1.5em;
-		font-weight: 600;
-		font-size: 0.95em;
-		color: #fff;
-		border: none;
-		cursor: pointer;
-		transition: box-shadow 0.15s ease, transform 0.1s ease;
-		background: linear-gradient(135deg, #772ce8, #5c16c5);
-	}
-	.add-separator {
-		padding: 0.6em 1em;
-		background: linear-gradient(135deg, #8a8a99, #5c5c6b);
-	}
-	.add-list:disabled,
-	.add-separator:disabled {
-		opacity: 0.4;
-		cursor: not-allowed;
-	}
 	.separator-item {
 		color: #fff;
 	}
@@ -535,10 +533,32 @@
 		outline: none;
 		font-style: normal;
 	}
-	.delete-list {
-		height: 100%;
+	.list-side-menu button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		min-width: 0;
+		border: none;
+		border-radius: 6px;
+		background: transparent;
+		color: var(--btn-ghost-fg);
+		cursor: pointer;
 	}
-	.list-side-menu button,
+	.list-side-menu button:hover {
+		background: var(--btn-soft-hover);
+		color: var(--btn-text);
+	}
+	.list-side-menu button:disabled {
+		background: transparent;
+		opacity: 0.35;
+		cursor: not-allowed;
+	}
+	.list-side-menu .delete-list:hover {
+		background: #bb1411;
+		color: #fff;
+	}
 	.other-channels-side-menu button,
 	.channel-side-menu button{
 		height: 100%;

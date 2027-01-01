@@ -602,5 +602,10 @@
     "subListLayout": "Ei sallittu alilistan ”{layout}” kanssa",
     "noAutomaticContent": "Lista ”{layout}” ei voi täyttyä automaattisesti",
     "holdsAllOthers": "Poista ensin kohde ”Kaikki muut kanavat” tästä listasta"
+  },
+  "configOutline": {
+    "title": "Sisällys",
+    "hint": "Siirry luetteloon napsauttamalla sitä",
+    "empty": "Tämän sisällyksen avulla löydät tiesi luetteloidesi rakenteessa."
   }
 }

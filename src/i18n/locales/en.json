@@ -602,5 +602,10 @@
     "subListLayout": "Not allowed with a “{layout}” sub-list",
     "noAutomaticContent": "A “{layout}” list cannot fill itself automatically",
     "holdsAllOthers": "Remove the “All other channels” element from this list first"
+  },
+  "configOutline": {
+    "title": "Outline",
+    "hint": "Click a list to jump to it",
+    "empty": "This outline helps you find your way through the structure of your lists."
   }
 }

@@ -132,11 +132,18 @@ function show() {
     input[type=text] {
         font-size: 1em;
         background: transparent;
-        border: none;
-        width: 90%;
+        box-sizing: border-box;
+        width: 100%;
+        height: 30px;
+        margin-bottom: 6px;
+        padding: 0 28px 0 10px;
+        border: 1px solid var(--field-border);
+        border-radius: 6px;
+        background: var(--search-bg);
     }
     input[type="text"]:focus {
         outline: none;
+        border-color: #9147ff;
     }
     .search-wrapper {
         position: relative;
@@ -145,7 +152,8 @@ function show() {
     }
     .clear-search-btn {
         position: absolute;
-        right: 0.25em;
+        top: 7px;
+        right: 0.4em;
         display: flex;
         align-items: center;
         justify-content: center;

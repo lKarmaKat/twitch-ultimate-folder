@@ -7,6 +7,8 @@
   import DisplayWrapper from './DisplayWrapper.svelte';
   import FlyoutPopup from './FlyoutPopup.svelte';
   import ConfigTransfer from './ConfigTransfer.svelte';
+  import ActionIcon from './ActionIcon.svelte';
+  import ConfigOutline from './ConfigOutline.svelte';
   import ConfigManager from '../configManager.svelte';
   import PortConnector from '../portConnector.svelte';
   import {  STARTUP_CONF } from '../../constantes.js'
@@ -15,9 +17,11 @@ import { api } from '../../browserApi.js';
   import { _ } from 'svelte-i18n';
   import { applyLocale } from '../../i18n/index.js';
   import { writable, derived, get } from 'svelte/store';
+  import { MediaQuery } from 'svelte/reactivity';
   
 
   let configManager = new ConfigManager();
+  const roomForOutline = new MediaQuery('min-width: 1834px');
   let loading = $derived.by(() => {
     return !(configManager.channelsPickRef.length > 1 && configManager.channelsConfigList && Object.getOwnPropertyNames(configManager.channelsConfigList).length > 0)
   })
@@ -223,7 +227,7 @@ import { api } from '../../browserApi.js';
           </div>
         </div> -->
         <div class="content-column">
-          <div class="flex-container">
+          <div class="flex-container" class:with-outline={roomForOutline.current}>
             <div class="channels-ref-container col">
               <h2 class="section-name">{$_('configPopup.channelsList')}</h2>
               <div class="channels-container">
@@ -233,6 +237,12 @@ import { api } from '../../browserApi.js';
               </div>
             </div>
             {#if configManager.channelsPickRef.length}
+            {#if roomForOutline.current}
+            <div class="outline-column col">
+              <h2 class="section-name">{$_('configOutline.title')}</h2>
+              <ConfigOutline configManager={configManager} />
+            </div>
+            {/if}
             <div class="config-list-container col">
               <div class="header-row-flex">
                 <h2 class="section-name">{$_('configPopup.configList')}</h2>
@@ -240,12 +250,14 @@ import { api } from '../../browserApi.js';
                   id="add-root-list"
                   class="root-list-btn help-badge"
                   onclick={addRootNodeFromConfigList}
-                  data-tooltip={$_('configPopup.addNewListToRoot')}><strong>+</strong></button>
+                  aria-label={$_('configPopup.addNewListToRoot')}
+                  data-tooltip={$_('configPopup.addNewListToRoot')}><ActionIcon name="plus" /></button>
                 <button
                   id="add-root-separator"
                   class="root-list-btn help-badge"
                   onclick={() => addRootSeparator()}
-                  data-tooltip={$_('configPopup.addSeparatorToRoot')}><strong>—</strong></button>
+                  aria-label={$_('configPopup.addSeparatorToRoot')}
+                  data-tooltip={$_('configPopup.addSeparatorToRoot')}><ActionIcon name="separator" /></button>
               </div>
               <div id="config-list" class="channels-container">
                 <ConfigList listId="rootList"
@@ -381,7 +393,7 @@ import { api } from '../../browserApi.js';
     position: fixed;
     display: flex;
     flex-direction: column;
-    font-family: sans-serif;
+    font-family: Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     /* background-color: rgb(57, 57, 65); */
@@ -475,6 +487,19 @@ import { api } from '../../browserApi.js';
     flex: 1 1 auto;
     min-height: 0;
   }
+  div.flex-container.with-outline {
+    grid-template-columns:
+      290px
+      260px
+      335px
+      minmax(260px, 620px)
+      max-content;
+  }
+  @media (min-width: 1834px) {
+    div.popup.loading {
+      width: 1818px;
+    }
+  }
   @media (max-width: 1000px) {
     div.flex-container {
       grid-template-columns:
@@ -505,32 +530,50 @@ import { api } from '../../browserApi.js';
   .bottom-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
-    width: auto;
-    padding: 0.6em 1.5em;
-    font-weight: 600;
-    font-size: 0.95em;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 14px;
+    font: 600 13px Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: #fff;
     border: none;
-    border-radius: 0.625em;
-    /* box-shadow: 0 3px 12px rgba(122, 61, 255, 0.45); */
+    border-radius: 6px;
     cursor: pointer;
-    transition: box-shadow 0.15s ease, transform 0.1s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
   .root-list-btn {
+    display: inline-flex;
     flex: none;
-    padding: 1.1em 1.9em;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
     border: none;
-    border-radius: 0.625em;
-  }
-  .root-list-btn,
-  .close-btn,
-  .save-btn {
-    background: linear-gradient(135deg, #772ce8, #5c16c5);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--btn-ghost-fg);
+    cursor: pointer;
   }
   .close-btn {
-    padding: 0.4em 0.8em;
-    margin: 0.5em .4em .5em 0;
+    width: 32px;
+    padding: 0;
+    margin: 0 0 0 4px;
+    font-size: 15px;
+    background: transparent;
+    color: var(--btn-ghost-fg);
+  }
+  .root-list-btn:hover,
+  .close-btn:hover {
+    background: var(--btn-soft-hover);
+    color: var(--btn-text);
+  }
+  .save-btn {
+    background: #9147ff;
+  }
+  .save-btn:hover {
+    background: #772ce8;
   }
   .save-error {
     align-self: center;
@@ -545,42 +588,49 @@ import { api } from '../../browserApi.js';
     background: #157a40;
   }
   .reset-btn {
-    background: linear-gradient(135deg, #75282d, #ee4242);;
-    /* background: linear-gradient(135deg, #6d013c, #ee4242); */
+    background: transparent;
+    box-shadow: inset 0 0 0 1px currentColor;
+    color: var(--btn-danger-fg);
     margin-right: 1em;
   }
-  /* Ambre : c'est un correctif, pas la suppression definitive qu'annonce Reset */
+  .reset-btn:hover {
+    background: #bb1411;
+    color: #fff;
+  }
   .clean-btn {
-    background: linear-gradient(135deg, #8a5a13, #e0a53a);
+    background: var(--btn-soft);
+    color: var(--btn-text);
     margin-right: 1em;
   }
-  .clean-btn svg {
-    width: 1.05em;
-    height: 1.05em;
+  .clean-btn:hover {
+    background: var(--btn-soft-hover);
   }
-  .clean-btn:hover,
-  .reset-btn:hover,
-  .save-btn:hover {
-    /* box-shadow: 0 5px 18px rgba(122, 61, 255, 0.6); */
-    transform: translateY(-1px);
-  }
-  .clean-btn:active,
-  .reset-btn:active,
-  .save-btn:active {
-    transform: translateY(1px);
-    /* box-shadow: 0 2px 6px rgba(122, 61, 255, 0.5); */
-  }
+  .clean-btn svg,
   .reset-btn svg,
   .save-btn svg {
-    width: 1.05em;
-    height: 1.05em;
+    width: 14px;
+    height: 14px;
+  }
+
+  .popup :global(button),
+  .popup :global(input),
+  .popup :global(select) {
+    font-family: inherit;
+  }
+
+  .header .left {
+    font-size: 16px;
+    font-weight: 600;
   }
 
   .main .section-name {
     flex: 0 0 auto;
     min-width: 0;
     margin-bottom: .5rem;
-    line-height: 3.2rem;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+    color: var(--section-fg);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -592,7 +642,7 @@ import { api } from '../../browserApi.js';
     justify-content: space-between;
     align-items: center;
     gap: 0.5em;
-    height: 3.2rem;
+    height: 24px;
     margin-bottom: .5rem;
   }
   .header-row-flex .section-name {
@@ -610,13 +660,13 @@ import { api } from '../../browserApi.js';
     background-color: rgba(0, 0, 0, 0.5); /* dims the popup, same in light/dark */
   }
   .confirm-modal {
-    min-width: 300px;
-    max-width: min(90%, 34em);
+    width: 30em;
+    max-width: 90%;
     overflow-wrap: anywhere;
     padding: 0.5em 1.5em 1.4em;
     border-radius: 0.75em;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    font-family: sans-serif;
+    font-family: Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   .confirm-modal-header {
     display: flex;
@@ -633,7 +683,13 @@ import { api } from '../../browserApi.js';
     gap: 0.75em;
   }
   .confirm-actions .reset-btn {
-    margin-right: 0; /* cancels the existing margin-right:1em */
+    margin-right: 0;
+    box-shadow: none;
+    background: #bb1411;
+    color: #fff;
+  }
+  .confirm-actions .reset-btn:hover {
+    background: #9e0f0d;
   }
 
 </style>

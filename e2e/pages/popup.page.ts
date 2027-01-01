@@ -66,12 +66,12 @@ export class PopupPage {
 
     async clickAddList(listId: string) {
         let list = await this.getListInConfigChannelList(listId)
-        await list.getByRole('button').getByText('+').click();
+        await list.locator('.add-list').first().click();
     }
 
     async clickRemoveList(listId: string) {
         let listHeader = (await this.getListInConfigChannelList(listId)).locator('.list-header')
-        await listHeader.getByRole('button').getByText('x').click();
+        await listHeader.locator('.delete-list').click();
     }
 
     async confirmDelete() {
@@ -98,7 +98,7 @@ export class PopupPage {
     }
 
     async clickAddBtn(btnLoc: Locator) {
-        let btn = await btnLoc.getByRole('button').filter({ hasText: '+'})
+        let btn = btnLoc.locator('.add-list').first()
         btn.click();
     }
 

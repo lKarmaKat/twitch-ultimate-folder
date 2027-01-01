@@ -91,6 +91,18 @@ import { api } from '../browserApi.js';
     if (response?.type === CST.SKIN) skinModern = response.data;
   }
 
+  function selectAlignment(value) {
+    if (alignment === value) return;
+    alignment = value;
+    onAlignmentChange();
+  }
+
+  function selectSkin(value) {
+    if (skinModern === value) return;
+    skinModern = value;
+    onSkinChange();
+  }
+
   async function onFlyoutSideChange(value) {
     const response = await api.runtime.sendMessage({ type: CST.CHANGE_FLYOUT_SIDE, value });
     if (response?.type === CST.FLYOUT_SIDE) flyoutSide = response.data;
@@ -167,26 +179,24 @@ import { api } from '../browserApi.js';
             </div>
           {/if}
 
-          <label class="row" for="alignment">
+          <div class="row stacked">
             <div class="row-info">
               <div class="row-label">{$_('actionPopup.alignment')}</div>
               <div class="row-sub">{$_('actionPopup.alignmentSub')}</div>
             </div>
-            <input type="checkbox" class="tgl" id="alignment" bind:checked={alignment} onchange={onAlignmentChange}>
-            <span class="sw">
-              <span class="track"></span>
-              <span class="lbl-on">{$_('actionPopup.right')}</span>
-              <span class="lbl-off">{$_('actionPopup.left')}</span>
-              <span class="thumb"></span>
-            </span>
-          </label>
+            <div class="seg" role="radiogroup" aria-label={$_('actionPopup.alignment')} style="--seg-count:2; --seg-index:{alignment ? 1 : 0};">
+              <span class="seg-thumb"></span>
+              <button type="button" role="radio" aria-checked={!alignment} class:on={!alignment} onclick={() => selectAlignment(false)}>{$_('actionPopup.left')}</button>
+              <button type="button" role="radio" aria-checked={alignment} class:on={alignment} onclick={() => selectAlignment(true)}>{$_('actionPopup.right')}</button>
+            </div>
+          </div>
 
-          <div class="row">
+          <div class="row stacked">
             <div class="row-info">
               <div class="row-label">{$_('actionPopup.flyoutSide')}</div>
               <div class="row-sub">{$_('actionPopup.flyoutSideSub')}</div>
             </div>
-            <div class="seg" role="radiogroup" aria-label={$_('actionPopup.flyoutSide')} style="--seg-index:{flyoutSide};">
+            <div class="seg" role="radiogroup" aria-label={$_('actionPopup.flyoutSide')} style="--seg-count:3; --seg-index:{flyoutSide};">
               <span class="seg-thumb"></span>
               {#each flyoutSides as side (side.id)}
                 <button
@@ -199,19 +209,17 @@ import { api } from '../browserApi.js';
             </div>
           </div>
 
-          <label class="row" for="skin">
+          <div class="row stacked">
             <div class="row-info">
               <div class="row-label">{$_('actionPopup.skin')}</div>
               <div class="row-sub">{$_('actionPopup.skinSub')}</div>
             </div>
-            <input type="checkbox" class="tgl" id="skin" bind:checked={skinModern} onchange={onSkinChange}>
-            <span class="sw">
-              <span class="track"></span>
-              <span class="lbl-on">{$_('actionPopup.skinModern')}</span>
-              <span class="lbl-off">{$_('actionPopup.skinNative')}</span>
-              <span class="thumb"></span>
-            </span>
-          </label>
+            <div class="seg" role="radiogroup" aria-label={$_('actionPopup.skin')} style="--seg-count:2; --seg-index:{skinModern ? 1 : 0};">
+              <span class="seg-thumb"></span>
+              <button type="button" role="radio" aria-checked={!skinModern} class:on={!skinModern} onclick={() => selectSkin(false)}>{$_('actionPopup.skinNative')}</button>
+              <button type="button" role="radio" aria-checked={skinModern} class:on={skinModern} onclick={() => selectSkin(true)}>{$_('actionPopup.skinModern')}</button>
+            </div>
+          </div>
 
           <div class="row">
             <div class="row-info">
@@ -254,6 +262,14 @@ import { api } from '../browserApi.js';
 </div>
 
 <style>
+  @font-face {
+    font-family: 'Inter';
+    src: url('../../assets/font/inter-v20-latin-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
   *,
   *::before,
   *::after {
@@ -263,28 +279,28 @@ import { api } from '../browserApi.js';
   }
 
   :global(body) {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: Inter, Roobert, 'Segoe UI', Helvetica, Arial, sans-serif;
     width: 320px;
     margin: 0;
   }
 
   .app {
     width: 320px;
-    background: #f2f2f7;
+    background: #f7f7f8;
   }
 
   /* ——— Config popup ——— */
   .popup {
     width: 320px;
-    background: #f2f2f7;
+    background: #f7f7f8;
     display: flex;
     flex-direction: column;
   }
 
   .card {
-    margin: 16px 12px 8px;
+    margin: 10px 10px 6px;
     background: #ffffff;
-    border-radius: 14px;
+    border-radius: 8px;
     /* overflow: hidden; */
   }
 
@@ -293,7 +309,7 @@ import { api } from '../browserApi.js';
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 14px 16px 10px;
+    padding: 10px 16px 8px;
     border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
   }
 
@@ -317,9 +333,9 @@ import { api } from '../browserApi.js';
   }
 
   .card-header h1 {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 600;
-    color: #1c1c1e;
+    color: #0e0e10;
     letter-spacing: -0.01em;
   }
 
@@ -331,8 +347,8 @@ import { api } from '../browserApi.js';
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 18px 16px 16px;
+    gap: 4px;
+    padding: 10px 16px;
     text-align: center;
     border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
   }
@@ -347,24 +363,24 @@ import { api } from '../browserApi.js';
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
     /* Translucent purple: readable on both backgrounds, nothing to vary. */
     background: rgba(145, 71, 255, 0.16);
   }
 
   .icon-plate svg {
-    width: 22px;
-    height: 22px;
-    fill: #7b3fc9;
+    width: 16px;
+    height: 16px;
+    fill: #772ce8;
   }
 
   .state-title {
     margin: 0;
     font-size: 15px;
     font-weight: 650;
-    color: #1c1c1e;
+    color: #0e0e10;
     letter-spacing: -0.01em;
   }
 
@@ -372,8 +388,8 @@ import { api } from '../browserApi.js';
     margin: 0;
     max-width: 240px;
     font-size: 13px;
-    line-height: 1.42;
-    color: #56525f;
+    line-height: 1.3;
+    color: #53535f;
     text-wrap: balance;
   }
 
@@ -381,14 +397,14 @@ import { api } from '../browserApi.js';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 8px 14px;
     gap: 12px;
     cursor: pointer;
     transition: background 0.15s;
   }
 
   .row:active {
-    background: #f2f2f7;
+    background: #f7f7f8;
   }
 
   .row:not(:last-child) {
@@ -401,18 +417,20 @@ import { api } from '../browserApi.js';
 
   .row-label {
     font-size: 14px;
+    line-height: 18px;
     font-weight: 400;
-    color: #1c1c1e;
+    color: #0e0e10;
   }
 
   .row-sub {
     font-size: 12px;
-    color: #636368;
-    margin-top: 2px;
+    color: #53535f;
+    margin-top: 1px;
+    line-height: 15px;
   }
 
   .row-link {
-    color: #7b3fc9;
+    color: #772ce8;
     text-decoration: none;
   }
 
@@ -425,8 +443,22 @@ import { api } from '../browserApi.js';
   .row-notice {
     font-size: 13px;
     line-height: 1.4;
-    color: #636368;
+    color: #53535f;
     text-wrap: balance;
+  }
+
+  .row.stacked {
+    flex-wrap: wrap;
+    gap: 6px;
+    cursor: default;
+  }
+
+  .row.stacked:active {
+    background: transparent;
+  }
+
+  .row.stacked .row-info {
+    flex-basis: 100%;
   }
 
   .lang-wrap {
@@ -452,7 +484,7 @@ import { api } from '../browserApi.js';
     position: absolute;
     inset: 0;
     border-radius: 30px;
-    background: #e5e5ea;
+    background: #d3d3d9;
     transition: background 0.25s ease;
   }
 
@@ -463,7 +495,7 @@ import { api } from '../browserApi.js';
     transform: translateY(-50%);
     font-size: 10px;
     font-weight: 600;
-    color: #636368;
+    color: #53535f;
     letter-spacing: 0.03em;
     pointer-events: none;
     transition: opacity 0.2s;
@@ -499,7 +531,7 @@ import { api } from '../browserApi.js';
   }
 
   input[type="checkbox"].tgl:checked + .sw .track {
-    background: #34c759;
+    background: #9147ff;
   }
 
   input[type="checkbox"].tgl:checked + .sw .thumb {
@@ -519,20 +551,20 @@ import { api } from '../browserApi.js';
     position: relative;
     display: flex;
     flex-shrink: 0;
-    width: 138px;
+    width: 100%;
     height: 30px;
     padding: 3px;
-    border-radius: 30px;
-    background: #e5e5ea;
+    border-radius: 6px;
+    background: #efeff1;
   }
 
   .seg .seg-thumb {
     position: absolute;
     top: 3px;
     left: 3px;
-    width: calc((100% - 6px) / 3);
+    width: calc((100% - 6px) / var(--seg-count));
     height: 24px;
-    border-radius: 30px;
+    border-radius: 4px;
     background: #ffffff;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22), 0 0.5px 1px rgba(0, 0, 0, 0.1);
     transform: translateX(calc(var(--seg-index) * 100%));
@@ -549,10 +581,9 @@ import { api } from '../browserApi.js';
     background: none;
     cursor: pointer;
     font-family: inherit;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    color: #636368;
+    color: #53535f;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -560,7 +591,7 @@ import { api } from '../browserApi.js';
   }
 
   .seg button.on {
-    color: #1c1c1e;
+    color: #0e0e10;
   }
 
   .btn {
@@ -568,17 +599,19 @@ import { api } from '../browserApi.js';
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 9px 16px;
-    border-radius: 10px;
+    width: 100%;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 6px;
     border: none;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    transition: background-color 0.15s, transform 0.1s;
     white-space: nowrap;
-    background: rgb(92, 22, 197);
-    color: #e2dfdf;
+    background: #9147ff;
+    color: #fff;
   }
 
   .btn:active {
@@ -592,7 +625,7 @@ import { api } from '../browserApi.js';
   }
 
   .btn-primary:hover {
-    opacity: 0.88;
+    background: #772ce8;
   }
 
   /* ——— Ko-fi (echoes the help page's support link) ——— */
@@ -601,11 +634,11 @@ import { api } from '../browserApi.js';
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin: 0 12px 12px;
-    padding: 9px 12px;
-    border-radius: 12px;
+    margin: 0 10px 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
     background: #ffffff;
-    color: #7b3fc9;
+    color: #772ce8;
     font-size: 13px;
     font-weight: 500;
     text-decoration: none;
@@ -613,11 +646,11 @@ import { api } from '../browserApi.js';
   }
 
   .kofi:hover {
-    background: #e9e9ef;
+    background: #efeff1;
   }
 
   .kofi-ico {
-    font-size: 20px;
+    font-size: 16px;
     line-height: 1;
   }
 
@@ -661,15 +694,15 @@ import { api } from '../browserApi.js';
   /* ——— Dark theme (follows Twitch, matching the config popup) ——— */
   :global(body):has(.app.dark),
   .app.dark {
-    background: #1c1c1e;
+    background: #0e0e10;
   }
 
   .app.dark .popup {
-    background: #1c1c1e;
+    background: #0e0e10;
   }
 
   .app.dark .card {
-    background: #2c2c2e;
+    background: #18181b;
   }
 
   .app.dark .card-header {
@@ -677,7 +710,7 @@ import { api } from '../browserApi.js';
   }
 
   .app.dark .card-header h1 {
-    color: #f2f2f7;
+    color: #efeff1;
   }
 
   .app.dark .state-header {
@@ -685,19 +718,19 @@ import { api } from '../browserApi.js';
   }
 
   .app.dark .icon-plate svg {
-    fill: #a970ff;
+    fill: #bf94ff;
   }
 
   .app.dark .state-title {
-    color: #f2f2f7;
+    color: #efeff1;
   }
 
   .app.dark .state-message {
-    color: #b0adb8;
+    color: #adadb8;
   }
 
   .app.dark .row:active {
-    background: #3a3a3c;
+    background: #26262c;
   }
 
   .app.dark .row:not(:last-child) {
@@ -705,48 +738,48 @@ import { api } from '../browserApi.js';
   }
 
   .app.dark .row-label {
-    color: #f2f2f7;
+    color: #efeff1;
   }
 
   .app.dark .row-sub {
-    color: #98989f;
+    color: #adadb8;
   }
 
   .app.dark .row-notice {
-    color: #98989f;
+    color: #adadb8;
   }
 
   .app.dark .row-link {
-    color: #a970ff;
+    color: #bf94ff;
   }
 
   .app.dark .sw .track {
-    background: #39393d;
+    background: #26262c;
   }
 
   .app.dark .seg {
-    background: #39393d;
+    background: #26262c;
   }
 
   .app.dark .seg .seg-thumb {
-    background: #636366;
+    background: #53535f;
   }
 
   .app.dark .seg button,
   .app.dark .sw .lbl-off {
-    color: #b0b0b8;
+    color: #adadb8;
   }
 
   .app.dark .seg button.on {
-    color: #f2f2f7;
+    color: #efeff1;
   }
 
   .app.dark .kofi {
-    background: #2c2c2e;
-    color: #a970ff;
+    background: #18181b;
+    color: #bf94ff;
   }
 
   .app.dark .kofi:hover {
-    background: #3a3a3c;
+    background: #26262c;
   }
 </style>

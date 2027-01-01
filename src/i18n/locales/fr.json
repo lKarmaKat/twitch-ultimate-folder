@@ -602,5 +602,10 @@
     "subListLayout": "Interdit avec une sous-liste « {layout} »",
     "noAutomaticContent": "Une liste « {layout} » ne peut pas se remplir automatiquement",
     "holdsAllOthers": "Retirez d’abord l’élément « Toutes les autres chaînes » de cette liste"
+  },
+  "configOutline": {
+    "title": "Sommaire",
+    "hint": "Cliquez sur une liste pour y aller",
+    "empty": "Ce sommaire permet de vous retrouver dans la structure de vos listes."
   }
 }

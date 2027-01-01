@@ -602,5 +602,10 @@
     "subListLayout": "Mit einer Unterliste „{layout}“ nicht erlaubt",
     "noAutomaticContent": "Eine Liste „{layout}“ kann sich nicht automatisch füllen",
     "holdsAllOthers": "Entfernen Sie zuerst das Element „Alle anderen Kanäle“ aus dieser Liste"
+  },
+  "configOutline": {
+    "title": "Übersicht",
+    "hint": "Klicke auf eine Liste, um dorthin zu springen",
+    "empty": "Diese Übersicht hilft dir, dich in der Struktur deiner Listen zurechtzufinden."
   }
 }

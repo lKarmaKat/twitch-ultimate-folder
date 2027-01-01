@@ -602,5 +602,10 @@
     "subListLayout": "Não permitido com uma sublista “{layout}”",
     "noAutomaticContent": "Uma lista “{layout}” não pode se preencher automaticamente",
     "holdsAllOthers": "Remova primeiro o elemento “Todos os outros canais” desta lista"
+  },
+  "configOutline": {
+    "title": "Sumário",
+    "hint": "Clique em uma lista para ir até ela",
+    "empty": "Este sumário ajuda você a se localizar na estrutura das suas listas."
   }
 }

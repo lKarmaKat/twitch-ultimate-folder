@@ -602,5 +602,10 @@
     "subListLayout": "Ikke tillatt med en «{layout}»-underliste",
     "noAutomaticContent": "En «{layout}»-liste kan ikke fylles automatisk",
     "holdsAllOthers": "Fjern først elementet «Alle andre kanaler» fra denne listen"
+  },
+  "configOutline": {
+    "title": "Oversikt",
+    "hint": "Klikk på en liste for å gå til den",
+    "empty": "Denne oversikten hjelper deg å finne frem i strukturen til listene dine."
   }
 }

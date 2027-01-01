@@ -677,6 +677,7 @@
 	}
 	.list-title {
 		min-width: 0;
+		font-weight: 600;
 		overflow: hidden;
 		white-space: nowrap;
 		text-overflow: ellipsis;
@@ -791,7 +792,7 @@
 	}
 	.list-header::after {
 		content: "";
-		border: 1px solid var(--header-separator, transparent);
+		border-top: 1px solid var(--header-separator, transparent);
 		width: 90%;
 		position: absolute;
 		bottom: 0%;
@@ -991,10 +992,10 @@
 	}
 	.separator-label {
 		flex: none;
-		font-size: 0.72em;
+		font-size: 0.79em;
 		font-weight: 600;
 		text-transform: uppercase;
-		letter-spacing: 0.12em;
+		letter-spacing: 0.08em;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -1012,18 +1013,19 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.2em;
+		gap: 0.4em;
 		flex: 1 1 auto;
 		min-width: 0;
 		/* Rows get this inset from the icon slot collapsing (.no-icon); tabs have
 		   no per-list icon to condition on, so it's hardcoded here instead. */
 		margin-left: 0.4em;
+		padding-top: 0.3em;
 	}
 	.tab {
 		position: relative;
 		flex: none;
 		width: 2em;
-		height: 1.8em;
+		height: 2em;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -1054,12 +1056,12 @@
 	}
 	.tab-pip {
 		position: absolute;
-		top: 0.1em;
-		right: 0.1em;
+		top: -0.15em;
+		right: -0.45em;
 		min-width: 1em;
-		font-size: 0.6em;
+		font-size: 0.72em;
 		font-weight: 700;
-		line-height: 1.4;
+		line-height: 1.3;
 		padding: 0 0.3em;
 		border-radius: 999px;
 		background: var(--bar-accent);
@@ -1068,8 +1070,7 @@
 	.tab-total {
 		margin-left: auto;
 		flex: none;
-		font-size: 0.75em;
-		opacity: 0.7;
+		font-size: 1em;
 		padding-right: 0.4em;
 	}
 
@@ -1092,13 +1093,13 @@
 		justify-content: center;
 		gap: 0.3em;
 		padding: 0.3em 0;
-		font-size: 0.75em;
+		font-size: 0.86em;
 		/* border-bottom: 1px solid var(--header-separator, transparent); */
 		position: relative;
 	}
 	.split-col-cap::after {
 		content: "";
-		border: 1px solid var(--header-separator, transparent);
+		border-top: 1px solid var(--header-separator, transparent);
 		width: 60%;
 		position: absolute;
 		bottom: 0%;

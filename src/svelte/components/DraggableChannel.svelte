@@ -71,9 +71,8 @@
         display: flex;
         align-items: center;
         gap: 0.3em;
-        font-size: 0.7em;
+        font-size: 0.86em;
         line-height: 1;
-        opacity: 0.85;
     }
     .split-viewers p {
         margin: 0;
@@ -90,7 +89,7 @@
         right: -0.3em;
         background: #eb0400;
         color: #fff;
-        font-size: 0.6em;
+        font-size: 0.72em;
         font-weight: 700;
         line-height: 1;
         padding: 0.25em 0.35em;
@@ -99,7 +98,7 @@
     .grid-name {
         width: 100%;
         margin: 0;
-        font-size: 0.72em;
+        font-size: 0.86em;
         line-height: 1.2;
         white-space: nowrap;
         overflow: hidden;

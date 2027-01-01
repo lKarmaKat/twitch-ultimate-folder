@@ -1,3 +1,5 @@
+const GAP_FROM_ROW = 14;
+
 /** Accepts a plain title, or {title, game} to add the category on a second line. */
 function normalize(params) {
 	if (typeof params === 'string') return { title: params, game: null };
@@ -56,9 +58,9 @@ export function tooltip(node, params) {
 		const showRight = x < window.innerWidth/2 ;
 		// const roomRight = window.innerWidth - (x + width);
 		if (showRight) {
-			pos.style.transform = "translate(" + (x + width + y2.width) +"px, " + (y + height/2 - y2.height/2) + "px)";
+			pos.style.transform = "translate(" + (x + width + y2.width + GAP_FROM_ROW) +"px, " + (y + height/2 - y2.height/2) + "px)";
 		} else {
-			pos.style.transform = "translate(" + x +"px, " + (y + height/2 - y2.height/2) + "px)";
+			pos.style.transform = "translate(" + (x - GAP_FROM_ROW) +"px, " + (y + height/2 - y2.height/2) + "px)";
 		}
         tt.setAttribute('tabindex', 0);
 

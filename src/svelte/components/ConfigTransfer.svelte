@@ -126,7 +126,6 @@
 <div class="transfer-actions">
   <button
     class="bottom-btn transfer-btn btn-tip"
-    class:dark={darkTheme}
     data-tooltip={$_('configPopup.importTooltip')}
     onclick={openImport}
   >
@@ -140,7 +139,6 @@
 
   <button
     class="bottom-btn transfer-btn btn-tip"
-    class:dark={darkTheme}
     data-tooltip={$_('configPopup.exportTooltip')}
     onclick={openExport}
   >
@@ -303,50 +301,52 @@
   .bottom-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
-    width: auto;
-    padding: 0.6em 1.5em;
-    font-weight: 600;
-    font-size: 0.95em;
-    font-family: inherit;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 14px;
+    font: 600 13px Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: #fff;
     border: none;
-    border-radius: 0.625em;
+    border-radius: 6px;
     cursor: pointer;
-    transition: box-shadow 0.15s ease, transform 0.1s ease;
-  }
-  .close-btn,
-  .save-btn {
-    background: linear-gradient(135deg, #772ce8, #5c16c5);
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
   .close-btn {
-    padding: 0.4em 0.8em;
-    margin: 0.5em .4em .5em 0;
+    width: 32px;
+    padding: 0;
+    margin: 0;
+    font-size: 15px;
+    background: transparent;
+    color: var(--btn-ghost-fg);
+  }
+  .close-btn:hover {
+    background: var(--btn-soft-hover);
+    color: var(--btn-text);
+  }
+  .save-btn {
+    background: #9147ff;
+  }
+  .save-btn:hover {
+    background: #772ce8;
   }
   .reset-btn {
-    background: linear-gradient(135deg, #75282d, #ee4242);
+    background: #bb1411;
   }
-  .bottom-btn:hover {
-    transform: translateY(-1px);
-  }
-  .bottom-btn:active {
-    transform: translateY(1px);
+  .reset-btn:hover {
+    background: #9e0f0d;
   }
   .bottom-btn svg {
-    width: 1.05em;
-    height: 1.05em;
+    width: 14px;
+    height: 14px;
   }
   .transfer-btn {
-    background: transparent;
-    border: 1.5px solid #7a3dff;
-    color: #5c16c5;
-  }
-  .transfer-btn.dark {
-    border-color: #a970ff;
-    color: #bf94ff;
+    background: var(--btn-soft);
+    color: var(--btn-text);
   }
   .transfer-btn:hover {
-    background: rgba(145, 71, 255, 0.14);
+    background: var(--btn-soft-hover);
   }
   .btn-tip {
     position: relative;
@@ -358,15 +358,15 @@
     left: 50%;
     transform: translateX(-50%) translateY(4px);
     width: max-content;
-    max-width: 220px;
-    padding: 0.4em 0.6em;
-    border-radius: 0.4em;
-    background: #1f1f23;
-    color: #efeff1;
-    font-size: 0.85em;
-    font-weight: 400;
-    line-height: 1.3;
-    text-align: center;
+    max-width: 260px;
+    padding: 8px 10px;
+    border: 1px solid var(--tip-border);
+    border-radius: 6px;
+    box-shadow: var(--tip-shadow);
+    background: var(--tip-bg);
+    color: var(--tip-fg);
+    font: 400 13px/18px Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    text-align: left;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.12s ease, transform 0.12s ease;
@@ -392,10 +392,10 @@
     padding: 0.5em 1.5em 1.4em;
     border-radius: 0.75em;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    font-family: sans-serif;
+    font-family: Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   .transfer-modal {
-    width: 34em;
+    width: 30em;
     max-width: 92%;
   }
   .confirm-modal-header {
@@ -453,15 +453,16 @@
     margin-bottom: 1.2em;
   }
   .code-wrap textarea {
+    box-sizing: border-box;
     width: 100%;
-    height: 8.5em;
+    height: 108px;
     resize: vertical;
     /* right gutter for the overlaid copy button */
-    padding: 0.7em 3.2em 0.7em 0.8em;
+    padding: 8px 44px 8px 10px;
     border-radius: 0.5em;
     font-family: Consolas, "SF Mono", Menlo, monospace;
-    font-size: 0.78em;
-    line-height: 1.45;
+    font-size: 12px;
+    line-height: 18px;
     word-break: break-all;
     background: #f7f7f8;
     color: rgb(14, 14, 16);
@@ -488,10 +489,13 @@
     border: none;
     border-radius: 0.45em;
     cursor: pointer;
-    background: linear-gradient(135deg, #772ce8, #5c16c5);
+    background: #9147ff;
     color: #fff;
     font-family: inherit;
     transition: transform 0.1s ease;
+  }
+  .copy-btn:hover {
+    background: #772ce8;
   }
   .copy-btn:active {
     transform: translateY(1px);
@@ -506,10 +510,10 @@
     display: block;
   }
   .copy-btn.done {
-    background: linear-gradient(135deg, #1f9d55, #26a65b);
+    background: #157a40;
   }
   .copy-btn.failed {
-    background: linear-gradient(135deg, #75282d, #ee4242);
+    background: #bb1411;
   }
 
   .transfer-error {
