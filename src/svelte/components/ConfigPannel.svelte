@@ -15,7 +15,7 @@
     import { refusalText } from '../refusalText.js';
 
     let { configManager } = $props();
-    let listeId;
+    let listeId = $derived(configChangeEvent.current);
     let listConfig = $state();
     let allOtherItem = $state();
     const sortOptions = CST.SORT_STRATEGY.filter(s => s.id !== CST.CUSTOM_SORT);
@@ -47,6 +47,7 @@
 
     function requestLayout(next) {
         const listId = listeId;
+        if (layoutRefusal(configManager.selectedConfig, listId, next)) return;
         const count = countDirectChannels(listConfig);
         if (!count || allowsDirectChannels({ ...listConfig, type: { ...listConfig.type, layout: next } })) {
             applyLayout(listConfig, next);
@@ -75,7 +76,6 @@
         )
     );
     $effect(() => {
-        listeId = configChangeEvent.current;
         if (listeId) {
             listConfig = configManager.selectedConfig[listeId];
             applyListDefaults(listConfig);

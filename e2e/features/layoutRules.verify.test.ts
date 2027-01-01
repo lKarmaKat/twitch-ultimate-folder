@@ -1,0 +1,87 @@
+import { expect, test, Page } from '@playwright/test';
+import { PopupPage } from '../pages/popup.page';
+import { config, channelsRef } from '../const';
+import * as CST from '../../src/constantes';
+
+let popupPage: PopupPage;
+const clone = (o: any) => JSON.parse(JSON.stringify(o));
+
+const chowh1 = { id: 'i1', channel_id: '117168642' };
+const bobRoss = { id: 'i2', channel_id: '105458682' };
+const sub = (id: number) => ({ id, type: CST.TYPE_LIST });
+
+function build(lists: Record<string, [number, any[]]>, rootItems: any[]) {
+	const c = clone(config);
+	for (const [id, [layout, items]] of Object.entries(lists)) {
+		c[id] = clone(c['10']);
+		Object.assign(c[id], { id: 'list ' + id, name: 'list ' + id, items: clone(items), behavior: { 0: true, 1: false, 2: true } });
+		c[id].type.layout = layout;
+	}
+	c.rootList.items = rootItems;
+	return { userId: 0, currentConfig: 'liste principale', configsList: [c] };
+}
+
+test.beforeEach(async ({ page }) => {
+	popupPage = new PopupPage(page);
+	await page.addInitScript(() => {
+		window.chrome = {
+			runtime: {
+				id: 'fake-extension-id',
+				getURL: (path: string) => `http://localhost:4173/${path}`,
+				onMessage: {
+					addListener: (callback: (msg: any) => void) => { (window as any).__messageListener = callback; },
+					removeListener: () => {},
+					hasListener: () => false
+				},
+				sendMessage: () => Promise.resolve(),
+				connect: (...args: any[]) => {
+					const info = args.length > 1 ? args[1] : args[0];
+					return {
+						onMessage: {
+							addListener: (callback: (msg: any) => void) => {
+								(window as any).__portCallbackMap ??= {};
+								(window as any).__portCallbackMap[info.name] = callback;
+							}
+						},
+						onDisconnect: { addListener: () => {} },
+						postMessage: () => {}
+					};
+				}
+			}
+		} as any;
+	});
+	await page.goto('assets/twitch-copy.html');
+	await page.addScriptTag({ url: 'http://localhost:4173/content_script.js' });
+	await page.waitForFunction(() => (window as any).__messageListener);
+	await page.evaluate(type => (window as any).__messageListener({ type }), CST.DISPLAY_POPUP);
+	await page.waitForSelector('#inner-iframe');
+});
+
+function popup(page: Page) {
+	return page.frameLocator('#iframe-rem iframe');
+}
+
+async function setup(page: Page, conf: any) {
+	await popupPage.sendDefaultConf(conf, channelsRef);
+	await popupPage.sendAuth(CST.AUTH_READY);
+	await popup(page).locator('#display-container.display-wrapper').waitFor();
+}
+
+test('the layout menu follows the selected list', async ({ page }) => {
+	await setup(page, build({
+		1: [CST.LIST_LAYOUT_SPLIT, [sub(2)]],
+		2: [CST.LIST_LAYOUT_STACK, []],
+		3: [CST.LIST_LAYOUT_STACK, []]
+	}, [sub(1), sub(3)]));
+
+	const select = (id: number) => popup(page).locator(`#config-list #list-${id} > .list-header .list-title`).click();
+	const grid = popup(page).locator('.pannel-container .row').filter({ hasText: 'Layout' })
+		.locator('.item', { hasText: 'Grid' });
+
+	await select(2);
+	await expect(grid).toBeDisabled();
+	await select(3);
+	await expect(grid).toBeEnabled();
+	await select(2);
+	await expect(grid).toBeDisabled();
+});
