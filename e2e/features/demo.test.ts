@@ -176,6 +176,7 @@ test.describe('with config', async () => {
 	test('popup configChannelList\'s elements should have a button to remove the element', async ({ page }) => {
 		expect(await popupPage.getConfigChannelListElementCount()).toBe(4)
 		await popupPage.clickRemoveList('list-10')
+		await popupPage.confirmDelete()
 		expect(await popupPage.countNumberDirectSubLists('list-rootList')).toBe(1);
 		expect(await popupPage.getConfigChannelListElementCount()).toBe(2)
 	});

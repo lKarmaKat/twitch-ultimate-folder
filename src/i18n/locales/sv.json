@@ -248,7 +248,9 @@
     "importPlaceholder": "Klistra in den exporterade konfigurationen här…",
     "importError": "Ogiltig eller oläsbar konfiguration.",
     "importErrorEmpty": "Klistra in en konfiguration först.",
-    "addSeparatorToRoot": "Lägg till en avdelare i rotelementet"
+    "addSeparatorToRoot": "Lägg till en avdelare i rotelementet",
+    "deleteListPrompt": "Ta bort listan ”{name}” och allt i den?",
+    "delete": "Ta bort"
   },
   "configPannel": {
     "listName": "Listnamn",

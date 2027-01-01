@@ -248,7 +248,9 @@
     "importPlaceholder": "Pega aquí la configuración exportada…",
     "importError": "Configuración no válida o ilegible.",
     "importErrorEmpty": "Pega antes una configuración.",
-    "addSeparatorToRoot": "Añadir un separador al elemento raíz"
+    "addSeparatorToRoot": "Añadir un separador al elemento raíz",
+    "deleteListPrompt": "¿Eliminar la lista «{name}» y todo su contenido?",
+    "delete": "Eliminar"
   },
   "configPannel": {
     "listName": "Nombre de la lista",

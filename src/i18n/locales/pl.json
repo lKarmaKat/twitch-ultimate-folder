@@ -248,7 +248,9 @@
     "importPlaceholder": "Wklej tutaj wyeksportowaną konfigurację…",
     "importError": "Nieprawidłowa lub nieczytelna konfiguracja.",
     "importErrorEmpty": "Najpierw wklej konfigurację.",
-    "addSeparatorToRoot": "Dodaj separator do elementu głównego"
+    "addSeparatorToRoot": "Dodaj separator do elementu głównego",
+    "deleteListPrompt": "Usunąć listę „{name}” wraz z całą zawartością?",
+    "delete": "Usuń"
   },
   "configPannel": {
     "listName": "Nazwa listy",

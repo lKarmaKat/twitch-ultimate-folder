@@ -248,7 +248,9 @@
     "importPlaceholder": "Fügen Sie hier die exportierte Konfiguration ein …",
     "importError": "Ungültige oder unlesbare Konfiguration.",
     "importErrorEmpty": "Fügen Sie zuerst eine Konfiguration ein.",
-    "addSeparatorToRoot": "Trenner zum Wurzelelement hinzufügen"
+    "addSeparatorToRoot": "Trenner zum Wurzelelement hinzufügen",
+    "deleteListPrompt": "Die Liste „{name}“ mit ihrem gesamten Inhalt löschen?",
+    "delete": "Löschen"
   },
   "configPannel": {
     "listName": "Listenname",

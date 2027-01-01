@@ -248,7 +248,9 @@
     "importPlaceholder": "Liitä viety kokoonpano tähän…",
     "importError": "Virheellinen tai lukukelvoton kokoonpano.",
     "importErrorEmpty": "Liitä ensin kokoonpano.",
-    "addSeparatorToRoot": "Lisää erotin juurielementtiin"
+    "addSeparatorToRoot": "Lisää erotin juurielementtiin",
+    "deleteListPrompt": "Poistetaanko lista ”{name}” ja koko sen sisältö?",
+    "delete": "Poista"
   },
   "configPannel": {
     "listName": "Listan nimi",

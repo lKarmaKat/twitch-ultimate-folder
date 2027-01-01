@@ -305,7 +305,9 @@
     "importPlaceholder": "Paste the exported configuration here…",
     "importError": "Invalid or unreadable configuration.",
     "importErrorEmpty": "Paste a configuration first.",
-    "addSeparatorToRoot": "Add a separator to root element"
+    "addSeparatorToRoot": "Add a separator to root element",
+    "deleteListPrompt": "Delete the list “{name}” and everything in it?",
+    "delete": "Delete"
   },
   "configPannel": {
     "listName": "List name",

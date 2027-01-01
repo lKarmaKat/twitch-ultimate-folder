@@ -305,7 +305,9 @@
     "importPlaceholder": "Collez ici la configuration exportée…",
     "importError": "Configuration invalide ou illisible.",
     "importErrorEmpty": "Collez d'abord une configuration.",
-    "addSeparatorToRoot": "Ajouter un séparateur à l'élément racine"
+    "addSeparatorToRoot": "Ajouter un séparateur à l'élément racine",
+    "deleteListPrompt": "Supprimer la liste « {name} » et tout son contenu ?",
+    "delete": "Supprimer"
   },
   "configPannel": {
     "listName": "Nom de la liste",

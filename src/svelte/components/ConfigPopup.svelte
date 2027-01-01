@@ -11,6 +11,7 @@
   import PortConnector from '../portConnector.svelte';
   import {  STARTUP_CONF } from '../../constantes.js'
 import { api } from '../../browserApi.js';
+  import { confirmRequest } from '../event.svelte.js';
   import { _ } from 'svelte-i18n';
   import { applyLocale } from '../../i18n/index.js';
   import { writable, derived, get } from 'svelte/store';
@@ -36,10 +37,13 @@ import { api } from '../../browserApi.js';
     api.tabs.create({ url });
   }
 
-  let showResetConfirm = $state(false);
-
   function promptResetConfig(param) {
-      showResetConfirm = true;
+    confirmRequest.current = {
+      id: 'reset-confirm',
+      message: $_('configPopup.resetPrompt'),
+      confirmLabel: $_('configPopup.reset'),
+      onConfirm: () => configManager.resetConfig()
+    };
 
     // let confName = configManager.selectedConfig[param].name;
     // let promptMsg = get(_)('configPopup.resetPrompt', { values: { name: confName } });
@@ -49,10 +53,14 @@ import { api } from '../../browserApi.js';
     //   configManager.resetConfig()
     // }
   }
-  function confirmReset() {
-  configManager.resetConfig();
-  showResetConfirm = false;
-}
+  function cancelConfirm() {
+    confirmRequest.current = null;
+  }
+  function acceptConfirm() {
+    const request = confirmRequest.current;
+    confirmRequest.current = null;
+    request.onConfirm();
+  }
   function saveConfig() {
     configManager.saveConfig(configManager.selectedConfig);
   }
@@ -128,38 +136,39 @@ import { api } from '../../browserApi.js';
       </div>
     </div>
     <div class="main">
-      {#if showResetConfirm}
+      {#if confirmRequest.current}
+        {@const request = confirmRequest.current}
         <div
           class="reset-confirm-overlay"
           role="presentation"
-          onclick={() => (showResetConfirm = false)}
-          onkeydown={(e) => e.key === 'Escape' && (showResetConfirm = false)}>
+          onclick={cancelConfirm}
+          onkeydown={(e) => e.key === 'Escape' && cancelConfirm()}>
           <div
             class="confirm-modal"
-            id="reset-confirm"
+            id={request.id}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="reset-confirm-title"
+            aria-labelledby="{request.id}-title"
             tabindex="-1"
             onclick={(e) => e.stopPropagation()}
             onkeydown={(e) => e.stopPropagation()}
           >
             <div class="confirm-modal-header">
               <button
-                id="reset-confirm-close"
+                id="{request.id}-close"
                 class="close-btn cross"
                 aria-label={$_('configPopup.cancel')}
-                onclick={() => (showResetConfirm = false)}
+                onclick={cancelConfirm}
               >X</button>
             </div>
 
-            <p id="reset-confirm-title" class="confirm-text">{$_('configPopup.resetPrompt')}</p>
+            <p id="{request.id}-title" class="confirm-text">{request.message}</p>
 
             <div class="confirm-actions">
-              <button id="reset-confirm-yes" class="reset-btn bottom-btn" onclick={confirmReset}>
-                {$_('configPopup.reset')}
+              <button id="{request.id}-yes" class="reset-btn bottom-btn" onclick={acceptConfirm}>
+                {request.confirmLabel}
               </button>
-              <button id="reset-confirm-no" class="save-btn bottom-btn" onclick={() => (showResetConfirm = false)}>
+              <button id="{request.id}-no" class="save-btn bottom-btn" onclick={cancelConfirm}>
                 {$_('configPopup.cancel')}
               </button>
             </div>
@@ -532,7 +541,8 @@ import { api } from '../../browserApi.js';
   }
   .confirm-modal {
     min-width: 300px;
-    max-width: 90%;
+    max-width: min(90%, 34em);
+    overflow-wrap: anywhere;
     padding: 0.5em 1.5em 1.4em;
     border-radius: 0.75em;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);

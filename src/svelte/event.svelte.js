@@ -14,6 +14,8 @@ export const contextLost = $state({ current: false });
 export const parentFinalizeEvent = $state({ current: false });
 export const configChangeEvent = $state({ current: null });
 export const allOthersChannelSelectedEvent = $state({ current: null });
+/** Pending confirmation dialog of the config popup: `{ id, message, confirmLabel, onConfirm }`. */
+export const confirmRequest = $state({ current: null });
 export const alignmentLeft = $state({ current: true });
 /** true = channel rows highlight on hover. Default false: today's look, unchanged. */
 export const skinModern = $state({ current: false });

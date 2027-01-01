@@ -1,6 +1,6 @@
 <script>
   	import DraggableChannel from './DraggableChannel.svelte'
-	import { parentFinalizeEvent, configChangeEvent, allOthersChannelSelectedEvent } from "../event.svelte.js";
+	import { parentFinalizeEvent, configChangeEvent, allOthersChannelSelectedEvent, confirmRequest } from "../event.svelte.js";
   	import * as CST from '../../constantes.js'
 	import { dndzone, SHADOW_ITEM_MARKER_PROPERTY_NAME } from 'svelte-dnd-action';
 	import { _ } from 'svelte-i18n';
@@ -142,6 +142,20 @@
 		}
 	}
 
+	function requestListDeletion() {
+		const list = configManager.selectedConfig[listId];
+		if (!list?.items?.length) {
+			requestDeleteToParent(listId);
+			return;
+		}
+		confirmRequest.current = {
+			id: 'delete-confirm',
+			message: $_('configPopup.deleteListPrompt', { values: { name: list.name } }),
+			confirmLabel: $_('configPopup.delete'),
+			onConfirm: () => requestDeleteToParent(listId)
+		};
+	}
+
 	function removeChannel(id) {
 		let indexToRemove = configManager.selectedConfig[listId].items.findIndex(e => e?.channel_id === id)
 		if (indexToRemove >= 0) {
@@ -182,7 +196,7 @@
 		<div class="list-side-menu">
 			<button id="add-list-{listId}" class="add-list" disabled={isSmartList} onclick={() => addNode()} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addList', { values: { listId } })}>+</button>
 			<button id="add-separator-{listId}" class="add-separator" disabled={isSmartList} onclick={(e)=>{ e.stopPropagation(); addSeparator()}} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addSeparator')}>—</button>
-			<button class="delete delete-list" onclick={(e)=>{  e.stopPropagation(); requestDeleteToParent(listId)}}>x</button>
+			<button class="delete delete-list" onclick={(e)=>{  e.stopPropagation(); requestListDeletion()}}>x</button>
 		</div>
 	</div>
 	{/if}

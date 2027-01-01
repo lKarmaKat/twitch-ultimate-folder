@@ -248,7 +248,9 @@
     "importPlaceholder": "Lim inn den eksporterte konfigurasjonen her…",
     "importError": "Ugyldig eller ulesbar konfigurasjon.",
     "importErrorEmpty": "Lim inn en konfigurasjon først.",
-    "addSeparatorToRoot": "Legg til et skille i rotelementet"
+    "addSeparatorToRoot": "Legg til et skille i rotelementet",
+    "deleteListPrompt": "Slette listen «{name}» og alt innholdet i den?",
+    "delete": "Slett"
   },
   "configPannel": {
     "listName": "Listenavn",

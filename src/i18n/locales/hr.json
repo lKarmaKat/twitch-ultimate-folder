@@ -248,7 +248,9 @@
     "importPlaceholder": "Zalijepite ovdje izvezenu konfiguraciju…",
     "importError": "Nevažeća ili nečitljiva konfiguracija.",
     "importErrorEmpty": "Najprije zalijepite konfiguraciju.",
-    "addSeparatorToRoot": "Dodaj razdjelnik u korijenski element"
+    "addSeparatorToRoot": "Dodaj razdjelnik u korijenski element",
+    "deleteListPrompt": "Izbrisati popis „{name}” i sav njegov sadržaj?",
+    "delete": "Izbriši"
   },
   "configPannel": {
     "listName": "Naziv popisa",

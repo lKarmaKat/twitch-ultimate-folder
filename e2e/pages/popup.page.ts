@@ -74,6 +74,10 @@ export class PopupPage {
         await listHeader.getByRole('button').getByText('x').click();
     }
 
+    async confirmDelete() {
+        await this.popupFrame.locator('#delete-confirm-yes').click();
+    }
+
     async clickResetConfig() {
         await this.popupFrame.locator('#reset-btn').click();
     }
