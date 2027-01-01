@@ -5,7 +5,8 @@
     import TwitchLanguageSelect from './TwitchLanguageSelect.svelte';
     import { TWITCH_LANGUAGE_FLAGS } from '../../i18n/twitchLanguageFlags.js';
     import { getSourceGames, mirrorLegacyGame } from '../smartList.js';
-    import { confirmRequest } from '../event.svelte.js';
+    import { confirmRequest, configChangeEvent } from '../event.svelte.js';
+    import { applyListDefaults } from '../configSnapshot.js';
 
     let { listConfig, configManager } = $props();
 
@@ -35,16 +36,21 @@
     }
 
     function requestKind(kind) {
-        const list = listConfig;
-        if (kind === CST.SOURCE_KIND_MANUAL || !list.items?.length) {
-            applyKind(list, kind);
+        const listId = configChangeEvent.current;
+        if (kind === CST.SOURCE_KIND_MANUAL || !listConfig.items?.length) {
+            applyKind(listConfig, kind);
             return;
         }
         confirmRequest.current = {
             id: 'clear-list-confirm',
-            message: $_('configPopup.clearListPrompt', { values: { name: list.name } }),
+            message: $_('configPopup.clearListPrompt', { values: { name: listConfig.name } }),
             confirmLabel: $_('configPopup.clearList'),
-            onConfirm: () => applyKind(list, kind)
+            onConfirm: () => {
+                const list = configManager.selectedConfig?.[listId];
+                if (!list) return;
+                applyListDefaults(list);
+                applyKind(list, kind);
+            }
         };
     }
 
