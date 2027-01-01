@@ -45,15 +45,12 @@ import BrawlhallaIcon from './BrawlhallaIcon.svelte';
 import ForHonorIcon from './ForHonorIcon.svelte';
 import TheDivision2Icon from './TheDivision2Icon.svelte';
 
+export { ICON_NONE, ICON_ANGLE, ICON_CROSS } from './ids';
+
 // Sentinel values stored in `type.iconType`. They have no component: NONE
 // renders nothing at all, EMPTY_PLACEHOLDER keeps the icon slot so the list
 // name stays aligned with the lists that do have an icon.
-export const ICON_NONE = 0;
 export const ICON_EMPTY_PLACEHOLDER = -1;
-
-// Already open indicators: they rotate on --icon-open, so they get no chevron.
-export const ICON_ANGLE = 3;
-export const ICON_CROSS = 4;
 
 export interface IconDef {
   id: number;

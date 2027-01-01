@@ -1,5 +1,6 @@
 import * as CST from '../constantes';
 import { effectiveLayout, showsDirectChannels, countDirectChannels } from './layoutRules';
+import { ICON_ANGLE, ICON_CROSS } from './components/icons/ids';
 
 const OPENERS = [CST.EXTENDED_ON_STARTUP, CST.EXTENDEDS_ON_HOVER, CST.EXTENDEDS_ON_CLICK];
 
@@ -10,6 +11,10 @@ export function opensOnClick(behavior: any): boolean {
 
 export function isLastOpener(behavior: any, id: number): boolean {
 	return OPENERS.includes(id) && !!behavior?.[id] && OPENERS.every(other => other === id || !behavior[other]);
+}
+
+export function hasOwnOpenIndicator(iconType: number | undefined): boolean {
+	return iconType === ICON_ANGLE || iconType === ICON_CROSS;
 }
 
 /** The Columns or Tabs list showing this one as a column or a tab, if any. */
@@ -64,7 +69,7 @@ export function getPanelVisibility(config: any, listId: string) {
 		height: hasHeader,
 		icon: !!parent || (hasHeader && layout !== CST.LIST_LAYOUT_TABS && !smallHeader),
 		badge: hasHeader,
-		chevron: hasHeader && layout !== CST.LIST_LAYOUT_TABS,
+		chevron: hasHeader && layout !== CST.LIST_LAYOUT_TABS && (smallHeader || !hasOwnOpenIndicator(list.type?.iconType)),
 		rounded: hasHeader,
 
 		bar: hasHeader,

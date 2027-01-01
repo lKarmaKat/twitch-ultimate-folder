@@ -1,5 +1,5 @@
 import * as CST from '../../../src/constantes';
-import { getPanelVisibility, isLastOpener, opensOnClick, shownInParent } from '../../../src/svelte/panelRules';
+import { getPanelVisibility, hasOwnOpenIndicator, isLastOpener, opensOnClick, shownInParent } from '../../../src/svelte/panelRules';
 
 const {
 	LIST_LAYOUT_STACK: ROWS, LIST_LAYOUT_FLYOUT: FLYOUT, LIST_LAYOUT_SPLIT: COLUMNS,
@@ -81,6 +81,14 @@ describe('options depending on the content', () => {
 
 	it('hides the icon of a small header', () => {
 		expect(shown(ROWS, { height: CST.HEADER_HEIGHT_SMALL })).not.toContain('icon');
+	});
+
+	it('hides the chevron next to the angle and cross icons, unless the header is too small to draw them', () => {
+		expect(shown(ROWS, { iconType: 3 })).not.toContain('chevron');
+		expect(shown(ROWS, { iconType: 4 })).not.toContain('chevron');
+		expect(shown(ROWS, { iconType: 1 })).toContain('chevron');
+		expect(shown(ROWS, { iconType: 3, height: CST.HEADER_HEIGHT_SMALL })).toContain('chevron');
+		expect(hasOwnOpenIndicator(undefined)).toBe(false);
 	});
 
 	it('follows the rendered layout of an automatic list saved as tabs', () => {

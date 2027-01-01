@@ -6,13 +6,13 @@
 	import Self from './Display.svelte'
     import IconPicker from './icons/IconPicker.svelte';
     import ChevronIcon from './icons/ChevronIcon.svelte';
-    import { ICON_NONE, ICON_ANGLE, ICON_CROSS } from './icons/index';
+    import { ICON_NONE } from './icons/index';
     import SortIndicatorIcon from './icons/SortIndicatorIcon.svelte';
     import CounterType from './CounterType.svelte';
 	import { hasVisibleContent } from '../listVisibility.js';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
 	import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from '../layoutRules';
-	import { opensOnClick } from '../panelRules';
+	import { opensOnClick, hasOwnOpenIndicator } from '../panelRules';
 	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
     let {
@@ -51,9 +51,7 @@
 
 	// Angle and cross already rotate on --icon-open: adding a chevron next to
 	// them would show two open indicators for the same list.
-	let chevronEnabled = $derived(
-		(type?.[CST.TYPE_CHEVRON] ?? false)
-	);
+	let chevronEnabled = $derived((type?.[CST.TYPE_CHEVRON] ?? false) && !hasOwnOpenIndicator(headerIconType));
 	let exclusive = $derived(type?.[CST.TYPE_EXCLUSIVE] ?? false);
 	let storedLayout = $derived(type?.layout ?? CST.LIST_LAYOUT_STACK);
 	let layout = $derived(effectiveLayout(configManager.selectedConfig[listId]));
