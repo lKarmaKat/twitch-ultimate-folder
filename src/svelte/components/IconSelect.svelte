@@ -1,4 +1,5 @@
 <script>
+    import { followTrigger } from '../followTrigger';
     import IconPicker from './icons/IconPicker.svelte';
     import { sortIconsByLabel, ICON_BY_ID, ICON_NONE, ICON_EMPTY_PLACEHOLDER } from './icons/index';
     import { _ } from 'svelte-i18n';
@@ -19,6 +20,10 @@
 
     function positionMenu(e) {
         if (e.newState !== 'open') return;
+        placeMenu();
+    }
+
+    function placeMenu() {
         const r = triggerEl.getBoundingClientRect();
         menuStyle = `top:${r.bottom + 2}px; left:${r.left}px; width:${r.width}px;`;
     }
@@ -33,7 +38,7 @@
         <span class="caret">▲</span>
     </button>
 
-    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu}>
+    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu} use:followTrigger={{ trigger: () => triggerEl, place: placeMenu }}>
         <li>
             <button type="button" class="item" class:active={value === ICON_NONE}
                 popovertarget="menu-{uid}" popovertargetaction="hide"

@@ -1,4 +1,5 @@
 <script>
+    import { followTrigger } from '../followTrigger';
     // Twitch broadcast-language dropdown for the smart-list source rule, modelled
     // on SortSelect.svelte (inherits its theme via the popup's .custom-select rules)
     // with LanguageSelect.svelte's flag rendering. flag is optional per option: many
@@ -18,6 +19,10 @@
 
     function positionMenu(e) {
         if (e.newState !== 'open') return;
+        placeMenu();
+    }
+
+    function placeMenu() {
         const margin = 4;
         const r = triggerEl.getBoundingClientRect();
         const spaceBelow = window.innerHeight - r.bottom - margin;
@@ -38,7 +43,7 @@
         <span class="caret">▲</span>
     </button>
 
-    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu}>
+    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu} use:followTrigger={{ trigger: () => triggerEl, place: placeMenu }}>
         <li>
             <button type="button" class="item" class:active={value === null}
                 popovertarget="menu-{uid}" popovertargetaction="hide"

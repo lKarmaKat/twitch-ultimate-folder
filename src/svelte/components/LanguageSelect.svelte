@@ -1,4 +1,5 @@
 <script>
+    import { followTrigger } from '../followTrigger';
     // Language dropdown, modelled on BarColorSelect.svelte.
     // value = language id ('en' | 'fr'), options = [{id, name, flag}], onchange = callback
     let { value = $bindable("en"), options = [], onchange, dark } = $props();
@@ -16,6 +17,10 @@
 
     function positionMenu(e) {
         if (e.newState !== 'open') return;
+        placeMenu();
+    }
+
+    function placeMenu() {
         const margin = 4;
         const r = triggerEl.getBoundingClientRect();
         const spaceBelow = window.innerHeight - r.bottom - margin;
@@ -36,7 +41,7 @@
         <span class="caret">▲</span>
     </button>
 
-    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu}>
+    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu} use:followTrigger={{ trigger: () => triggerEl, place: placeMenu }}>
         {#each options as opt}
             <li>
                 <button type="button" class="item" class:active={value === opt.id}

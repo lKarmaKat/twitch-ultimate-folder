@@ -1,4 +1,5 @@
 <script>
+    import { followTrigger } from '../followTrigger';
     import CounterType from './CounterType.svelte';
     import { _ } from 'svelte-i18n';
     import * as CST from '../../constantes.js'
@@ -16,6 +17,10 @@
 
     function positionMenu(e) {
         if (e.newState !== 'open') return;
+        placeMenu();
+    }
+
+    function placeMenu() {
         const r = triggerEl.getBoundingClientRect();
         menuStyle = `top:${r.bottom + 2}px; left:${r.left}px; width:${r.width}px;`;
     }
@@ -33,7 +38,7 @@
         <span class="caret">▲</span>
     </button>
 
-    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu}>
+    <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu} use:followTrigger={{ trigger: () => triggerEl, place: placeMenu }}>
         <li>
             <button type="button" class="item" class:active={value === ""}
                 popovertarget="menu-{uid}" popovertargetaction="hide"

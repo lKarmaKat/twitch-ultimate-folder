@@ -1,4 +1,5 @@
 <script>
+    import { followTrigger } from '../followTrigger';
     import { _ } from 'svelte-i18n';
     import * as CST from '../../constantes.js'
 
@@ -15,6 +16,10 @@
     function positionMenu(e) {
         if (e.newState !== 'open') return;
         hoveredName = "";
+        placeMenu();
+    }
+
+    function placeMenu() {
         const r = triggerEl.getBoundingClientRect();
         menuStyle = `top:${r.bottom + 2}px; left:${r.left}px; width:${r.width}px;`;
     }
@@ -27,7 +32,7 @@
         <span class="caret">▲</span>
     </button>
 
-    <div class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu}>
+    <div class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu} use:followTrigger={{ trigger: () => triggerEl, place: placeMenu }}>
         <div class="grid" role="group" aria-label={$_('configPannel.listHeaderBarColor')}
             onmouseleave={() => hoveredName = ""}>
             <button type="button" class="dot none" class:active={value === ""}
