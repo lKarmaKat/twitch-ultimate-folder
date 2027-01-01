@@ -584,7 +584,7 @@ import { api } from '../../browserApi.js';
   .reset-confirm-overlay {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 1001;
     display: flex;
     align-items: center;
     justify-content: center;
