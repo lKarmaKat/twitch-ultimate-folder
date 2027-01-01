@@ -103,7 +103,6 @@
       "layoutGridCaption": "Raspored u mreži.",
       "layoutDock": "Kanali se smanjuju na avatar, u vodoravnom redu koji kotačić miša pomiče kad se prelije. Odabir ovog rasporeda uključuje « {headless} », a napuštanje ga isključuje. Opcija « {halo} » crveno obrubljuje avatare uživo.",
       "layoutDockCaption": "Raspored u traci.",
-      "colorsTitle": "Boje",
       "colorsIntro": "Svaki popis može dobiti boju teme od trinaest boja čitljivih u tamnoj i svijetloj temi Twitcha. Primjenjuje se na četiri stvari odjednom: traku u boji, značku, ikonu i crtu uvlake.",
       "colorsDefault": "Ostavite li boju na « {none} », zadanoj, ništa se ne isključuje: traka u boji (ako je uključena) koristi ljubičastu proširenja, značka ostaje neutralna, ikona poprima boju teksta bočne trake, a crta uvlake ostaje nevidljiva.",
       "colorsShotCaption": "Odabir boje teme popisa.",

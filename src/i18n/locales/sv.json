@@ -103,7 +103,6 @@
       "layoutGridCaption": "Layouten Rutnät.",
       "layoutDock": "Kanalerna krymper till avatarer i en vågrätt rullande rad som mushjulet flyttar när den inte får plats. Layouten kryssar i « {headless} », och byter du bort den kryssas den ur. Alternativet « {halo} » ringar in live-avatarer i rött.",
       "layoutDockCaption": "Layouten Docka.",
-      "colorsTitle": "Färger",
       "colorsIntro": "Varje lista kan få en temafärg bland tretton som går att läsa i Twitchs mörka och ljusa tema. Den gäller fyra saker på en gång: rubrikens färgfält, badgen, ikonen och indragslinjen.",
       "colorsDefault": "Färgen « {none} », standardvärdet, stänger inte av något: färgfältet (om på) får tilläggets lila, badgen förblir neutral, ikonen får sidofältets textfärg och indragslinjen syns inte.",
       "colorsShotCaption": "Välja en listas temafärg.",

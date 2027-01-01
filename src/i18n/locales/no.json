@@ -103,7 +103,6 @@
       "layoutGridCaption": "Rutenettlayout.",
       "layoutDock": "Kanalene krymper til avatarer i en vannrett rullende rad som musehjulet flytter når den ikke får plass. Oppsettet krysser av « {headless} », og bytter du bort, fjernes krysset. Valget « {halo} » ringer inn live-avatarer i rødt.",
       "layoutDockCaption": "Dokklayout.",
-      "colorsTitle": "Farger",
       "colorsIntro": "Hver liste kan få en temafarge blant tretten som kan leses i Twitchs mørke og lyse tema. Den gjelder fire ting samtidig: overskriftens fargefelt, merket, ikonet og innrykkslinjen.",
       "colorsDefault": "Fargen « {none} », standardverdien, slår ikke av noe: fargefeltet (hvis på) får utvidelsens lilla, merket forblir nøytralt, ikonet får sidefeltets tekstfarge og innrykkslinjen er usynlig.",
       "colorsShotCaption": "Velge temafargen til en liste.",
@@ -490,8 +489,8 @@
       "tooltip": "Å åpne en underliste lukker de andre. Holder et fullt sidefelt til én åpen liste."
     },
     "headless": {
-      "label": "Uten topptekst",
-      "tooltip": "Skjuler listens topptekst – bare kanalene vises."
+      "label": "Uten overskrift",
+      "tooltip": "Skjuler listens overskrift – bare kanalene vises."
     }
   },
   "sort": {

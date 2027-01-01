@@ -103,7 +103,6 @@
       "layoutGridCaption": "Esquema em grelha.",
       "layoutDock": "Os canais reduzem-se ao avatar, numa fila com deslocamento horizontal que a roda do rato move quando transborda. Escolher este esquema assinala « {headless} », e sair dele retira a marca. A opção « {halo} » contorna a vermelho os avatares em direto.",
       "layoutDockCaption": "Esquema em barra.",
-      "colorsTitle": "Cores",
       "colorsIntro": "Cada lista pode ter uma cor de tema entre treze cores legíveis nos temas escuro e claro da Twitch. Aplica-se a quatro elementos de uma vez: barra de cor, emblema, ícone e linha de indentação.",
       "colorsDefault": "Deixar a cor em « {none} », a predefinição, não desativa nenhum: a barra de cor (se ativa) usa o roxo da extensão, o emblema fica neutro, o ícone usa a cor do texto da barra lateral e a linha de indentação fica invisível.",
       "colorsShotCaption": "Escolher a cor de tema de uma lista.",

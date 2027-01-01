@@ -103,7 +103,6 @@
       "layoutGridCaption": "Layout a griglia.",
       "layoutDock": "I canali si riducono all'avatar, in una riga a scorrimento orizzontale che la rotella muove quando trabocca. Scegliere questo layout attiva « {headless} », uscirne la disattiva. L'opzione « {halo} » cerchia di rosso gli avatar in diretta.",
       "layoutDockCaption": "Layout a barra.",
-      "colorsTitle": "Colori",
       "colorsIntro": "Ogni lista può avere un colore tema tra tredici colori leggibili sui temi scuro e chiaro di Twitch. Si applica a quattro elementi insieme: barra colorata, badge, icona e linea di rientro.",
       "colorsDefault": "Lasciare il colore su « {none} », il valore predefinito, non disattiva nulla: la barra colorata (se attiva) usa il viola dell'estensione, il badge resta neutro, l'icona prende il colore del testo della barra laterale e la linea di rientro resta invisibile.",
       "colorsShotCaption": "Scegliere il colore del tema di una lista.",

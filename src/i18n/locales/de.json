@@ -103,7 +103,6 @@
       "layoutGridCaption": "Layout „Raster“.",
       "layoutDock": "Kanäle schrumpfen zu Avataren in einer horizontal scrollenden Reihe, die das Mausrad bewegt, wenn sie überläuft. Die Wahl dieses Layouts aktiviert « {headless} », beim Verlassen wird es abgewählt. Die Option « {halo} » umrandet Live-Avatare rot.",
       "layoutDockCaption": "Layout „Leiste“.",
-      "colorsTitle": "Farben",
       "colorsIntro": "Jede Liste kann eine Themenfarbe aus dreizehn Farben erhalten, die im dunklen und hellen Twitch-Design lesbar sind. Sie gilt für vier Dinge zugleich: die Farbleiste der Kopfzeile, das Badge, das Symbol und die Einzugslinie.",
       "colorsDefault": "Bleibt die Farbe auf « {none} », dem Standard, wird nichts deaktiviert: die Farbleiste (falls aktiv) nutzt das Violett der Erweiterung, das Badge bleibt neutral, das Symbol nimmt die Textfarbe der Seitenleiste an und die Einzugslinie bleibt unsichtbar.",
       "colorsShotCaption": "Die Themenfarbe einer Liste auswählen.",

@@ -103,7 +103,6 @@
       "layoutGridCaption": "Grid layout.",
       "layoutDock": "Channels shrink down to their avatar only, in a horizontally scrolling row that the mouse wheel moves when it overflows. Choosing this layout ticks « {headless} », and leaving it unticks it. The « {halo} » option rings live avatars in red.",
       "layoutDockCaption": "Dock layout.",
-      "colorsTitle": "Colours",
       "colorsIntro": "Each list can be given a theme colour, chosen from a palette of thirteen colours picked to stay readable on both the dark and the light Twitch theme. It applies to four things at once: the header's color bar, its badge, its icon and the indent line.",
       "colorsDefault": "Leaving the colour on « {none} », the default, does not turn any of those off: the color bar (if enabled) falls back to the extension's own purple, the badge keeps its plain look, the icon matches your sidebar's text colour and the indent line stays invisible.",
       "colorsShotCaption": "Picking a list's theme colour.",

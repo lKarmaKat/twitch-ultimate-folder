@@ -103,7 +103,6 @@
       "layoutGridCaption": "Ruudukkoasettelu.",
       "layoutDock": "Kanavat kutistuvat avatareiksi vaakasuunnassa vieritettävälle riville, jota hiiren rulla siirtää, kun se ei mahdu. Tämän asettelun valinta valitsee « {headless} », ja siitä poistuminen poistaa valinnan. « {halo} » kehystää livenä olevat punaisella.",
       "layoutDockCaption": "Telakka-asettelu.",
-      "colorsTitle": "Värit",
       "colorsIntro": "Jokaiselle listalle voi antaa yhden kolmestatoista väristä, jotka näkyvät Twitchin tummassa ja vaaleassa teemassa. Se vaikuttaa neljään asiaan kerralla: otsikon väripalkkiin, merkkiin, kuvakkeeseen ja sisennysviivaan.",
       "colorsDefault": "Oletusväri « {none} » ei poista mitään käytöstä: väripalkki (jos päällä) saa laajennuksen violetin, merkki pysyy neutraalina, kuvake saa sivupalkin tekstivärin ja sisennysviiva ei näy.",
       "colorsShotCaption": "Listan teemavärin valinta.",

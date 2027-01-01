@@ -103,7 +103,6 @@
       "layoutGridCaption": "Disposition en grille.",
       "layoutDock": "Les chaînes se réduisent à leur seul avatar, sur une ligne défilant horizontalement, que la molette fait avancer quand elle déborde. Choisir cette disposition coche « {headless} », et la quitter le décoche. L'option « {halo} » entoure de rouge les avatars en direct.",
       "layoutDockCaption": "Disposition en dock.",
-      "colorsTitle": "Couleurs",
       "colorsIntro": "Chaque liste peut recevoir une couleur de thème, choisie parmi une palette de treize couleurs lisibles sur le thème sombre comme sur le thème clair de Twitch. Elle s'applique à quatre éléments à la fois : la barre de couleur de l'en-tête, sa pastille, son icône et le trait de retrait.",
       "colorsDefault": "Laisser la couleur sur « {none} », la valeur par défaut, ne désactive aucun de ces éléments : la barre de couleur (si elle est activée) prend le violet de l'extension, la pastille garde son aspect neutre, l'icône reprend la couleur du texte de la barre latérale et le trait de retrait reste invisible.",
       "colorsShotCaption": "Choix de la couleur de thème d'une liste.",

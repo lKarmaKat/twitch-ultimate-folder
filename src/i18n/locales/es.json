@@ -103,7 +103,6 @@
       "layoutGridCaption": "Diseño en cuadrícula.",
       "layoutDock": "Los canales se reducen a su avatar, en una fila de desplazamiento horizontal que la rueda del ratón mueve cuando desborda. Elegir esta disposición marca « {headless} » y salir de ella la desmarca. La opción « {halo} » rodea de rojo los avatares en directo.",
       "layoutDockCaption": "Diseño en barra.",
-      "colorsTitle": "Colores",
       "colorsIntro": "Cada lista puede tener un color de tema, elegido entre trece colores legibles en los temas oscuro y claro de Twitch. Se aplica a cuatro cosas a la vez: la barra de color del encabezado, su insignia, su icono y la línea de sangría.",
       "colorsDefault": "Dejar el color en « {none} », el valor por defecto, no desactiva ninguno: la barra de color (si está activada) usa el morado de la extensión, la insignia mantiene su aspecto neutro, el icono toma el color del texto de la barra lateral y la línea de sangría queda invisible.",
       "colorsShotCaption": "Elegir el color de tema de una lista.",

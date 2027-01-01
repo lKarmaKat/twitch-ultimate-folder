@@ -103,7 +103,6 @@
       "layoutGridCaption": "Layout em grade.",
       "layoutDock": "Os canais viram só o avatar, numa fileira com rolagem horizontal que a roda do mouse move quando transborda. Escolher este layout marca « {headless} », e sair dele desmarca. A opção « {halo} » contorna em vermelho os avatares ao vivo.",
       "layoutDockCaption": "Layout em barra.",
-      "colorsTitle": "Cores",
       "colorsIntro": "Cada lista pode ter uma cor de tema entre treze cores legíveis nos temas escuro e claro da Twitch. Ela vale para quatro itens de uma vez: barra colorida, selo, ícone e linha de recuo.",
       "colorsDefault": "Deixar a cor em « {none} », o padrão, não desativa nenhum: a barra colorida (se ativa) usa o roxo da extensão, o selo fica neutro, o ícone usa a cor do texto da barra lateral e a linha de recuo fica invisível.",
       "colorsShotCaption": "Escolher a cor de tema de uma lista.",

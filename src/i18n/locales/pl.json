@@ -103,7 +103,6 @@
       "layoutGridCaption": "Układ siatki.",
       "layoutDock": "Kanały kurczą się do awatarów w przewijanym poziomo rzędzie, który przesuwa kółko myszy, gdy się nie mieści. Wybór tego układu zaznacza « {headless} », a wyjście z niego odznacza. Opcja « {halo} » obrysowuje na czerwono nadających.",
       "layoutDockCaption": "Układ paska.",
-      "colorsTitle": "Kolory",
       "colorsIntro": "Każdej liście można nadać jeden z trzynastu kolorów czytelnych w ciemnym i jasnym motywie Twitcha. Dotyczy on czterech elementów naraz: kolorowego paska nagłówka, odznaki, ikony i linii wcięcia.",
       "colorsDefault": "Kolor « {none} », domyślny, niczego nie wyłącza: kolorowy pasek (jeśli włączony) przyjmuje fiolet rozszerzenia, odznaka pozostaje neutralna, ikona ma kolor tekstu paska bocznego, a linia wcięcia jest niewidoczna.",
       "colorsShotCaption": "Wybór koloru motywu listy.",
