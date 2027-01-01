@@ -85,7 +85,7 @@ input[type=checkbox] {
     width: 18px;
     height: 18px;
     margin: 0;
-    border: 2px solid #55555f;
+    border: 2px solid #74747f;
     border-radius: 4px;
     background: #18181b;
     cursor: pointer;
@@ -207,6 +207,7 @@ input[type=checkbox]:focus-visible {
 
 span.help-badge {
     background-color: #bf94ff;
+    color: #0e0e10;
 }
 
 .counter-select .badge{

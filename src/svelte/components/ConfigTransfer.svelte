@@ -317,7 +317,7 @@
   }
   .close-btn,
   .save-btn {
-    background: linear-gradient(135deg, #a970ff, #7a3dff);
+    background: linear-gradient(135deg, #772ce8, #5c16c5);
   }
   .close-btn {
     padding: 0.4em 0.8em;
@@ -488,7 +488,7 @@
     border: none;
     border-radius: 0.45em;
     cursor: pointer;
-    background: linear-gradient(135deg, #a970ff, #7a3dff);
+    background: linear-gradient(135deg, #772ce8, #5c16c5);
     color: #fff;
     font-family: inherit;
     transition: transform 0.1s ease;

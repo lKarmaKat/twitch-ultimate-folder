@@ -408,7 +408,7 @@ import { api } from '../browserApi.js';
 
   .row-sub {
     font-size: 12px;
-    color: #8e8e93;
+    color: #636368;
     margin-top: 2px;
   }
 
@@ -426,7 +426,7 @@ import { api } from '../browserApi.js';
   .row-notice {
     font-size: 13px;
     line-height: 1.4;
-    color: #8e8e93;
+    color: #636368;
     text-wrap: balance;
   }
 
@@ -464,7 +464,7 @@ import { api } from '../browserApi.js';
     transform: translateY(-50%);
     font-size: 10px;
     font-weight: 600;
-    color: #8e8e93;
+    color: #636368;
     letter-spacing: 0.03em;
     pointer-events: none;
     transition: opacity 0.2s;
@@ -478,7 +478,7 @@ import { api } from '../browserApi.js';
     transform: translateY(-50%);
     font-size: 10px;
     font-weight: 600;
-    color: #fff;
+    color: #0e0e10;
     letter-spacing: 0.03em;
     pointer-events: none;
     opacity: 0;
@@ -553,7 +553,7 @@ import { api } from '../browserApi.js';
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.03em;
-    color: #8e8e93;
+    color: #636368;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -733,8 +733,9 @@ import { api } from '../browserApi.js';
     background: #636366;
   }
 
-  .app.dark .seg button {
-    color: #98989f;
+  .app.dark .seg button,
+  .app.dark .sw .lbl-off {
+    color: #b0b0b8;
   }
 
   .app.dark .seg button.on {

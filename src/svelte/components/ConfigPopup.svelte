@@ -507,7 +507,7 @@ import { api } from '../../browserApi.js';
   .root-list-btn,
   .close-btn,
   .save-btn {
-    background: linear-gradient(135deg, #a970ff, #7a3dff);
+    background: linear-gradient(135deg, #772ce8, #5c16c5);
   }
   .close-btn {
     padding: 0.4em 0.8em;

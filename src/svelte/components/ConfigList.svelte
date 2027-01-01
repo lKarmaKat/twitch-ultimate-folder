@@ -487,7 +487,7 @@
 		border: none;
 		cursor: pointer;
 		transition: box-shadow 0.15s ease, transform 0.1s ease;
-		background: linear-gradient(135deg, #a970ff, #7a3dff);
+		background: linear-gradient(135deg, #772ce8, #5c16c5);
 	}
 	.add-separator {
 		padding: 0.6em 1em;
