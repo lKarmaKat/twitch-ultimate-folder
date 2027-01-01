@@ -1145,6 +1145,9 @@
 		gap: 0.4em;
 		padding: 0.3em;
 	}
+	.grid-items > .list-separator {
+		grid-column: 1 / -1;
+	}
 
 	/* ---- dockList ---- */
 	.dock-body > div {
@@ -1160,6 +1163,20 @@
 	}
 	.dock-body > div > .channel-overlay {
 		flex-shrink: 0;
+	}
+	.dock-body > div > .list-separator {
+		flex: none;
+		align-self: stretch;
+		padding: 0.2em 0;
+	}
+	.dock-body > div > .list-separator .separator-label {
+		display: none;
+	}
+	.dock-body > div > .list-separator .separator-line {
+		flex: none;
+		align-self: stretch;
+		width: 1px;
+		height: auto;
 	}
 	.dock-body > div::-webkit-scrollbar {
 		height: 4px;
