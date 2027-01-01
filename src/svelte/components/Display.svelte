@@ -511,8 +511,9 @@
 				<div class="list-body" class:extended={effectiveExtended} class:rail={indentRail} class:grid-body={effectiveVariant === 'grid'} class:dock-body={effectiveVariant === 'dock'} class:split-col-body={effectiveVariant === 'split'} style="--content-color:{content?.contentColor}; --grid-columns:{columns};">
 					<div
 						onwheel={effectiveVariant === 'dock' ? (e) => {
-							if (e.deltaY === 0) return;
-							e.currentTarget.scrollLeft += e.deltaY;
+							const strip = e.currentTarget;
+							if (e.deltaY === 0 || strip.scrollWidth <= strip.clientWidth) return;
+							strip.scrollLeft += e.deltaY;
 							e.preventDefault();
 						} : undefined}
 					>
