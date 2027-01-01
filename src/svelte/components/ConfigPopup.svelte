@@ -149,7 +149,7 @@ import { api } from '../../browserApi.js';
 </svelte:head>
 
 <div class="overlay-side">
-  <div class="popup">
+  <div class="popup" class:loading>
     <div class="header">
       <div class="left">{$_('configPopup.title')}</div>
       <div class="right">
@@ -386,10 +386,14 @@ import { api } from '../../browserApi.js';
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     /* background-color: rgb(57, 57, 65); */
     /* background-color: rgba(30, 41, 40, 1); */
-    width: min(100% - 24px, 1800px);
+    width: fit-content;
+    max-width: calc(100% - 24px);
     height: calc(100% - 24px);
     inset: 0;
     margin: auto;
+  }
+  div.popup.loading {
+    width: min(100% - 24px, 1548px);
   }
   .config-list-container {
     display: flex;
@@ -410,6 +414,9 @@ import { api } from '../../browserApi.js';
     min-height: 0;
     overflow-y: scroll;
     flex: 1 1 auto;
+  }
+  div.display-container > :global(#display-container) {
+    width: 24rem;
   }
   .col {
     display: flex;
@@ -438,6 +445,9 @@ import { api } from '../../browserApi.js';
     box-shadow: var(--panel-shadow);
     padding: 0.75em;
   }
+  div.display-container {
+    padding-inline: 0;
+  }
   .main {
     display: flex;
     flex-direction: column;
@@ -454,7 +464,12 @@ import { api } from '../../browserApi.js';
   }
   div.flex-container {
     display: grid;
-    grid-template-columns: minmax(200px, 1fr) minmax(220px, 1.15fr) minmax(260px, 1.5fr) 24rem;
+    --shared-width: calc(100vw - 334px);
+    grid-template-columns:
+      clamp(200px, var(--shared-width) * 0.274, 290px)
+      clamp(220px, var(--shared-width) * 0.315, 335px)
+      minmax(260px, 620px)
+      max-content;
     grid-template-rows: minmax(0, 1fr);
     gap: 0.75em;
     flex: 1 1 auto;
@@ -462,7 +477,11 @@ import { api } from '../../browserApi.js';
   }
   @media (max-width: 1000px) {
     div.flex-container {
-      grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.15fr) minmax(220px, 1.5fr) 22rem;
+      grid-template-columns:
+        clamp(150px, var(--shared-width) * 0.274, 290px)
+        clamp(180px, var(--shared-width) * 0.315, 335px)
+        minmax(220px, 620px)
+        max-content;
       overflow-x: auto;
     }
   }
