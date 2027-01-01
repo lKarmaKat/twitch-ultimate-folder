@@ -122,11 +122,17 @@ describe('column or tab of another list', () => {
 		expect(shownInParent(config, '5')).toBeNull();
 	});
 
+	it('still offers "one sub-list at a time" to a column or tab holding sub-lists', () => {
+		expect(getPanelVisibility(config, '3').exclusive).toBe(true);
+		expect(getPanelVisibility({ ...config, 4: list(ROWS, [sub(5)]) }, '4').exclusive).toBe(true);
+		expect(getPanelVisibility({ ...config, 3: list(COLUMNS, [sub(5)]) }, '3').exclusive).toBe(false);
+	});
+
 	it('only keeps the icon among the opening and header options', () => {
 		for (const id of ['3', '4']) {
 			const visibility = getPanelVisibility(config, id);
 			expect(visibility.icon).toBe(true);
-			for (const key of ['expansion', 'exclusive', 'alwaysShow', 'headless', 'height', 'badge', 'chevron', 'rounded', 'bar', 'autoRotate'] as const) {
+			for (const key of ['expansion', 'alwaysShow', 'headless', 'height', 'badge', 'chevron', 'rounded', 'bar', 'autoRotate'] as const) {
 				expect(visibility[key]).toBe(false);
 			}
 		}

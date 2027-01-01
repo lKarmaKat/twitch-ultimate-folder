@@ -62,7 +62,7 @@ export function getPanelVisibility(config: any, listId: string) {
 		autoRotate: hasHeader,
 
 		expansion: hasHeader && layout !== CST.LIST_LAYOUT_FLYOUT && layout !== CST.LIST_LAYOUT_TABS,
-		exclusive: !parent && !groupsSubLists && hasSubLists,
+		exclusive: !groupsSubLists && hasSubLists,
 		alwaysShow: hasHeader,
 
 		headless,
