@@ -129,7 +129,7 @@
 	});
 
 	let pillHeader = $derived(header?.[CST.STYLE_PILL_HEADER] ?? false);
-	let indentRail = $derived(content?.[CST.STYLE_INDENT_RAIL] ?? false);
+	let indentRail = $derived((content?.[CST.STYLE_INDENT_RAIL] ?? false) && !CST.LIST_LAYOUTS_WITHOUT_RAIL.includes(layout));
 	let hasBar = $derived(header?.[CST.STYLE_HAS_BAR] ?? false);
 	let dockLiveHalo = $derived(content?.[CST.STYLE_DOCK_LIVE_HALO] ?? false);
 
