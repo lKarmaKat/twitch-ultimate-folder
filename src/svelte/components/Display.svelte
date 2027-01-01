@@ -1071,6 +1071,7 @@
 	/* ---- tabList ---- */
 	.tab-row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.2em;
 		flex: 1 1 auto;
