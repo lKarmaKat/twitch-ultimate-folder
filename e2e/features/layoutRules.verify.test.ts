@@ -105,3 +105,24 @@ test('saved columns leave their channels to "All other channels" when there is o
 	await expect(columns(page).locator('.card', { hasText: 'BobRoss' })).toHaveCount(0);
 	await expect(popup(page).locator('#display-container.display-wrapper .card', { hasText: 'BobRoss' })).toHaveCount(1);
 });
+
+test('releasing over a zone that refuses the channel puts it back where it was', async ({ page }) => {
+	await setup(page, build({
+		1: [CST.LIST_LAYOUT_TABS, [sub(2)]],
+		2: [CST.LIST_LAYOUT_STACK, [bobRoss]]
+	}, [sub(1), chowh1]));
+
+	const rootEntries = popup(page).locator('#config-list #list-rootList > .list-body > section > div');
+	const channel = (await rootEntries.nth(1).locator('a').boundingBox())!;
+	const refusing = (await popup(page).locator('#config-list #list-2 > .list-header').boundingBox())!;
+
+	await page.mouse.move(channel.x + 40, channel.y + channel.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(refusing.x + 40, refusing.y + refusing.height / 2, { steps: 40 });
+	await expect(popup(page).locator('#config-list section.parked [data-is-dnd-shadow-item-internal]')).toHaveCSS('height', '0px');
+	await page.mouse.up();
+
+	await expect(rootEntries).toHaveCount(2);
+	await expect(rootEntries.nth(1).locator('a')).toBeVisible();
+	await expect(popup(page).locator('#config-list #list-1 div.channel a')).toHaveCount(1);
+});

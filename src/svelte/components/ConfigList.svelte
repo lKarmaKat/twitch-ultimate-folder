@@ -54,11 +54,14 @@
 	})
 
 	const flipDurationMs = 80;
+	let isParked = $state(false);
 	function handleDndConsider(e) {
 		const newItems = e.detail.items;
 		if (e.detail.info.trigger === TRIGGERS.DRAG_STARTED) {
 			draggedEntry.current = newItems.find(i => i.id === e.detail.info.id) ?? draggedEntry.current;
 		}
+		if (e.detail.info.trigger === TRIGGERS.DRAGGED_LEFT_ALL) isParked = true;
+		else if (e.detail.info.trigger !== TRIGGERS.DRAGGED_LEFT) isParked = false;
 		configManager.selectedConfig[listId].items = newItems;
 		duplicatedElementError = itemAlreadyInList(e);
 	}
@@ -75,6 +78,7 @@
 	function handleDndFinalize(e) {
 		duplicatedElementError = false;
 		draggedEntry.current = null;
+		isParked = false;
 		let id = e.detail.info.id;
 		const newItems = itemAlreadyInList(e) ? e.detail.items.filter(i => i.id !== id) : e.detail.items;
 		configManager.selectedConfig[listId].items = newItems;
@@ -231,7 +235,7 @@
 	{/if}
 	{#if configManager.selectedConfig[listId]?.hasOwnProperty("items")}
 	<div class="list-body" class:is-empty={showEmptyHint}>
-		<section class="dnd-zone-r"
+		<section class="dnd-zone-r" class:parked={isParked}
 		use:dndzone={{items:configManager.selectedConfig[listId].items, flipDurationMs, centreDraggedOnCursor: false, transformDraggedElement,
 			dropTargetClasses: ['increased-drop-margin'], dropFromOthersDisabled: refusesDrop
 		, morphDisabled: true, useCursorForDetection: true,
@@ -626,6 +630,11 @@
 		font-size: 0.95em;
 		line-height: 1.4;
 		color: var(--empty-hint-text, inherit);
+	}
+	section.parked > :global([data-is-dnd-shadow-item-internal]) {
+		height: 0;
+		overflow: hidden;
+		padding: 0;
 	}
 	:global(div.list-container section.increased-drop-margin) {
 		padding-bottom: 1.5em;
