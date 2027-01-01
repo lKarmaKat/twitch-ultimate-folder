@@ -31,6 +31,9 @@
 	};
 	let LayoutIcon = $derived(LAYOUT_ICONS[effectiveLayout(configManager.selectedConfig[listId])] ?? LayoutStackIcon);
 
+	let iconColor = $derived(CST.THEME_COLOR.find(c => c.id === configManager.selectedConfig[listId]?.style?.theme)?.color
+		?? 'var(--outline-accent)');
+
 	// Rule-driven content: dropping a channel here would just be discarded on
 	// the next kind change, so the zone refuses drops from other lists.
 	let isSmartList = $derived((configManager.selectedConfig[listId]?.source?.kind ?? CST.SOURCE_KIND_MANUAL) !== CST.SOURCE_KIND_MANUAL);
@@ -225,7 +228,7 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	 {#if listId !== 'rootList'}
 	<div class="list-header" onclick={selectConfig}>
-		<p class="list-title"><span class="layout-icon-slot"><LayoutIcon /></span><strong>{configManager.selectedConfig[listId]?.name}</strong></p>
+		<p class="list-title"><span class="layout-icon-slot" style:--icon-color={iconColor}><LayoutIcon /></span><strong>{configManager.selectedConfig[listId]?.name}</strong></p>
 		<div class="list-side-menu">
 			<button id="add-list-{listId}" class="add-list" disabled={addListLockedReason !== null} onclick={(e) => { e.stopPropagation(); addNode(); }} title={addListLockedReason ?? $_('configList.addList', { values: { listId } })}><ActionIcon name="plus" /></button>
 			<button id="add-separator-{listId}" class="add-separator" disabled={isSmartList} onclick={(e)=>{ e.stopPropagation(); addSeparator()}} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addSeparator')}><ActionIcon name="separator" /></button>
@@ -439,6 +442,9 @@
 		display: flex;
 		align-items: center;
 	}
+	.layout-icon-slot :global(.icon-container svg) {
+		fill: var(--icon-color);
+	}
 	.layout-icon-slot {
 		display: inline-flex;
 		align-items: center;
@@ -474,7 +480,6 @@
 	:global(#config-list:not(:has(.list-container.drop-target))) .list-container.selected > .list-header,
 	:global(#config-list) .list-container.drop-target > .list-header {
 		background-color: var(--selected-header-bg);
-		color: var(--selected-header-text);
 	}
 	.separator-item {
 		color: #fff;

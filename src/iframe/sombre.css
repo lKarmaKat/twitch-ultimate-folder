@@ -160,7 +160,7 @@ input[type=checkbox]:focus-visible {
 }
 
 #config-list .list-header {
-    color: #bf94ff;
+    color: var(--btn-text);
     /* color: rgb(239, 239, 241); */
 }
 
