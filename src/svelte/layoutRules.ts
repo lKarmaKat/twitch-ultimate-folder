@@ -94,13 +94,34 @@ export function sourceKindRefusal(list: any, kind: string): Refusal | null {
 	return { key: 'noAutomaticContent', layout: effectiveLayout(list) };
 }
 
-/** Channels actually shown by a list of the tree: the others belong to "All other channels". */
-export function getPlacedChannelIds(config: any, listId: string = 'rootList', ids = new Set<any>()): Set<any> {
+function hasAllOthersBlock(config: any, listId: string = 'rootList'): boolean {
 	const list = config[listId];
-	const holdsChannels = allowsDirectChannels(list);
-	for (const item of list?.items ?? []) {
+	const rendersItems = effectiveLayout(list) !== CST.LIST_LAYOUT_TABS;
+	return (list?.items ?? []).some((item: any) => item.type === CST.TYPE_LIST
+		? hasAllOthersBlock(config, item.id)
+		: rendersItems && isAllOthersItem(item));
+}
+
+/** Saved columns keep their channels while no "All other channels" block could take them in. */
+export function showsDirectChannels(config: any, list: any): boolean {
+	return allowsDirectChannels(list) || (effectiveLayout(list) === CST.LIST_LAYOUT_SPLIT && !hasAllOthersBlock(config));
+}
+
+/** Channel ids a list renders itself, the "All other channels" one included. */
+export function getShownChannelIds(config: any, listId: string): Set<any> {
+	const list = config[listId];
+	const showsChannels = showsDirectChannels(config, list);
+	const rendersBlock = effectiveLayout(list) !== CST.LIST_LAYOUT_TABS;
+	return new Set((list?.items ?? [])
+		.filter((item: any) => item.channel_id && (showsChannels || (rendersBlock && isAllOthersItem(item))))
+		.map((item: any) => item.channel_id));
+}
+
+/** Channels shown somewhere in the tree: the others belong to "All other channels". */
+export function getPlacedChannelIds(config: any, listId: string = 'rootList', ids = new Set<any>()): Set<any> {
+	getShownChannelIds(config, listId).forEach(id => ids.add(id));
+	for (const item of config[listId]?.items ?? []) {
 		if (item.type === CST.TYPE_LIST) getPlacedChannelIds(config, item.id, ids);
-		else if (item.channel_id && holdsChannels) ids.add(item.channel_id);
 	}
 	return ids;
 }

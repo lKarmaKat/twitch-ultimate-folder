@@ -85,3 +85,23 @@ test('the layout menu follows the selected list', async ({ page }) => {
 	await select(2);
 	await expect(grid).toBeDisabled();
 });
+
+const savedColumns = (rootExtra: any[]) => build({
+	1: [CST.LIST_LAYOUT_SPLIT, [sub(2)]],
+	2: [CST.LIST_LAYOUT_SPLIT, [sub(3), bobRoss]],
+	3: [CST.LIST_LAYOUT_STACK, [chowh1]]
+}, [sub(1), ...rootExtra]);
+
+const columns = (page: Page) => popup(page).locator('#display-container.display-wrapper .split-body').first();
+
+test('saved columns keep their channels without an "All other channels" element', async ({ page }) => {
+	await setup(page, savedColumns([]));
+	await expect(columns(page).locator('.card', { hasText: 'BobRoss' })).toBeVisible();
+	await expect(columns(page).locator('.split-col-count').first()).toHaveText('1');
+});
+
+test('saved columns leave their channels to "All other channels" when there is one', async ({ page }) => {
+	await setup(page, savedColumns([{ id: 'others', channel_id: CST.ALL_OTHER_CHANNELS }]));
+	await expect(columns(page).locator('.card', { hasText: 'BobRoss' })).toHaveCount(0);
+	await expect(popup(page).locator('#display-container.display-wrapper .card', { hasText: 'BobRoss' })).toHaveCount(1);
+});

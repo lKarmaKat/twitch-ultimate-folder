@@ -1,7 +1,8 @@
 import * as CST from '../../../src/constantes';
 import {
 	allowsDirectChannels, canDropInto, countDirectChannels, effectiveLayout, getPlacedChannelIds,
-	isSubLayoutAllowed, layoutRefusal, newSubListLayout, removeDirectChannels, sourceKindRefusal
+	isSubLayoutAllowed, layoutRefusal, newSubListLayout, removeDirectChannels, sourceKindRefusal,
+	getShownChannelIds, showsDirectChannels
 } from '../../../src/svelte/layoutRules';
 
 const {
@@ -47,15 +48,31 @@ describe('configs saved by earlier versions', () => {
 		expect(smart.type.layout).toBe(layout);
 	});
 
-	it('no longer counts direct channels of a columns or tabs list as placed, and deletes nothing', () => {
+	it('keeps showing the channels of saved columns when there is no "All other channels" element', () => {
+		const config = { rootList: list(ROWS, [sub(1)]), 1: list(COLUMNS, [channel(1)]) };
+		expect(showsDirectChannels(config, config[1])).toBe(true);
+		expect([...getShownChannelIds(config, '1')]).toEqual([1]);
+	});
+
+	it('does not rely on an "All other channels" element that tabs never render', () => {
+		const config = { rootList: list(ROWS, [sub(1), sub(2)]), 1: list(COLUMNS, [channel(1)]), 2: list(TABS, [channel(CST.ALL_OTHER_CHANNELS)]) };
+		expect(showsDirectChannels(config, config[1])).toBe(true);
+	});
+
+	it('never shows the direct channels of tabs', () => {
+		const config = { rootList: list(ROWS, [sub(1)]), 1: list(TABS, [channel(1)]) };
+		expect(getShownChannelIds(config, '1').size).toBe(0);
+	});
+
+	it('hands the direct channels of columns and tabs over to "All other channels", and deletes nothing', () => {
 		const config = {
-			rootList: list(ROWS, [channel(1), sub(1), sub(2)]),
+			rootList: list(ROWS, [channel(1), sub(1), sub(2), channel(CST.ALL_OTHER_CHANNELS)]),
 			1: list(TABS, [channel(2), sub(3)]),
 			2: list(COLUMNS, [channel(3)]),
 			3: list(ROWS, [channel(4), separator])
 		};
 		const stored = JSON.stringify(config);
-		expect([...getPlacedChannelIds(config)].sort()).toEqual([1, 4]);
+		expect([...getPlacedChannelIds(config)].filter(id => id > 0).sort()).toEqual([1, 4]);
 		expect(JSON.stringify(config)).toBe(stored);
 	});
 

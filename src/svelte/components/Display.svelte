@@ -11,7 +11,7 @@
     import CounterType from './CounterType.svelte';
 	import { hasVisibleContent } from '../listVisibility.js';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
-	import { effectiveLayout, allowsDirectChannels, getPlacedChannelIds } from '../layoutRules';
+	import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from '../layoutRules';
 	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
     let {
@@ -65,6 +65,8 @@
 	// Own headless setting applies to dockList, the classic row stack, grid and
 	// split; other layouts manage their header visibility differently.
 	let effectiveHeadless = $derived(headless || (CST.LIST_LAYOUTS_WITH_HEADLESS.includes(storedLayout) && (type?.[CST.TYPE_HEADLESS] ?? false)));
+
+	let showsOwnChannels = $derived(showsDirectChannels(configManager.selectedConfig, configManager.selectedConfig[listId]));
 
 	let source = $derived(configManager.selectedConfig[listId]?.source ?? { kind: CST.SOURCE_KIND_MANUAL });
 	let isSmartList = $derived(source.kind !== CST.SOURCE_KIND_MANUAL);
@@ -208,19 +210,6 @@
 		scheduleCloseFlyout(listId);
 	}
 
-	function getChannelsInConfigFor(id) {
-		let set = new Set();
-		let currentList = configManager.selectedConfig[id];
-		if (currentList?.items?.length && allowsDirectChannels(currentList)) {
-			for (let currentItem of currentList.items) {
-				if (currentItem.channel_id) {
-					set.add(currentItem.channel_id)
-				}
-			}
-		}
-		return set;
-	}
-
 	function hasAllOtherChannels(set) {
 		for (let current of set) {
 			if (current === CST.ALL_OTHER_CHANNELS) {
@@ -240,7 +229,7 @@
 			const matched = getSmartMatchedChannels(configManager, id, id === listId ? (activeCategory?.id ?? null) : null);
 			return { live: matched.filter(ch => ch.isLive).length, total: matched.length };
 		}
-		let set = getChannelsInConfigFor(id);
+		let set = getShownChannelIds(configManager.selectedConfig, id);
 		if (hasAllOtherChannels(set)) {
 			let item = CST.ALL_OTHER_CHANNELS_ELEMENT;
 			let s = getAllOtherChannels(configManager.channelsPickRef, item);
@@ -556,8 +545,7 @@
 								</div>
 							{/each}
 						</div>
-						<!-- The collector block stays in saved configs: hiding it would hide every unplaced channel. -->
-						{@render itemsList(renderedItems.filter(i => i.type === CST.TYPE_SEPARATOR || i.channel_id < 0), false)}
+						{@render itemsList(renderedItems.filter(i => i.type !== CST.TYPE_LIST && (showsOwnChannels || i.type === CST.TYPE_SEPARATOR || i.channel_id < 0)), false)}
 					</div>
 				</div>
 			{:else}
