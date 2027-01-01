@@ -255,7 +255,8 @@
     "clearList": "Remover conteúdo",
     "closePrompt": "Há alterações por guardar. Fechar sem guardar?",
     "closeWithoutSaving": "Fechar sem guardar",
-    "saved": "Guardado"
+    "saved": "Guardado",
+    "saveError": "Falha ao guardar. As alterações não foram guardadas."
   },
   "configPannel": {
     "listName": "Nome da lista",

@@ -428,11 +428,18 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
     if (msg.type === CST.SAVE_CHANNELS_LIST) {
       console.log("saving channels list bg", msg.data);
-      if (!configManager) return false;
+      if (!configManager) {
+        sendResponse({ ok: false });
+        return false;
+      }
       configManager.saveConfig(msg.data).then((currentConfig) => {
+        sendResponse({ ok: true });
         portManager.sendMessageToAllTabs(CST.GET_CURRENT_CONFIGURATION, currentConfig);
-      }).catch(err => logBackgroundError("background:saveConfig", err));
-      return false;
+      }).catch(err => {
+        logBackgroundError("background:saveConfig", err);
+        sendResponse({ ok: false });
+      });
+      return true;
     }
 
     if (msg.type === CST.RESET_CONFIG) {

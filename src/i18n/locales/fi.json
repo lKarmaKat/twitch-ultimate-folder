@@ -255,7 +255,8 @@
     "clearList": "Poista sisältö",
     "closePrompt": "Sinulla on tallentamattomia muutoksia. Suljetaanko tallentamatta?",
     "closeWithoutSaving": "Sulje tallentamatta",
-    "saved": "Tallennettu"
+    "saved": "Tallennettu",
+    "saveError": "Tallennus epäonnistui. Muutoksia ei ole tallennettu."
   },
   "configPannel": {
     "listName": "Listan nimi",

@@ -255,7 +255,8 @@
     "clearList": "Fjern innholdet",
     "closePrompt": "Du har ulagrede endringer. Lukke uten å lagre?",
     "closeWithoutSaving": "Lukk uten å lagre",
-    "saved": "Lagret"
+    "saved": "Lagret",
+    "saveError": "Lagringen mislyktes. Endringene er ikke lagret."
   },
   "configPannel": {
     "listName": "Listenavn",

@@ -255,7 +255,8 @@
     "clearList": "Usuń zawartość",
     "closePrompt": "Masz niezapisane zmiany. Zamknąć bez zapisywania?",
     "closeWithoutSaving": "Zamknij bez zapisywania",
-    "saved": "Zapisano"
+    "saved": "Zapisano",
+    "saveError": "Nie udało się zapisać. Zmiany nie zostały zapisane."
   },
   "configPannel": {
     "listName": "Nazwa listy",

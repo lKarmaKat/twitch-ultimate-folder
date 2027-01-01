@@ -255,7 +255,8 @@
     "clearList": "Remover conteúdo",
     "closePrompt": "Há alterações não salvas. Fechar sem salvar?",
     "closeWithoutSaving": "Fechar sem salvar",
-    "saved": "Salvo"
+    "saved": "Salvo",
+    "saveError": "Falha ao salvar. Suas alterações não foram salvas."
   },
   "configPannel": {
     "listName": "Nome da lista",

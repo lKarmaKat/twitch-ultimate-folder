@@ -312,7 +312,8 @@
     "clearList": "Remove content",
     "closePrompt": "You have unsaved changes. Close without saving them?",
     "closeWithoutSaving": "Close without saving",
-    "saved": "Saved"
+    "saved": "Saved",
+    "saveError": "Save failed. Your changes are not saved."
   },
   "configPannel": {
     "listName": "List name",

@@ -75,11 +75,15 @@ import { api } from '../../browserApi.js';
   }
   let justSaved = $state(false);
   let savedTimer;
+  let saveFailed = $state(false);
 
   async function saveConfig() {
-    if (!await configManager.saveConfig(configManager.selectedConfig)) return;
-    justSaved = true;
+    saveFailed = false;
+    const ok = await configManager.saveConfig(configManager.selectedConfig);
     clearTimeout(savedTimer);
+    justSaved = ok;
+    saveFailed = !ok;
+    if (!ok) return;
     savedTimer = setTimeout(() => (justSaved = false), 2000);
   }
 
@@ -273,6 +277,9 @@ import { api } from '../../browserApi.js';
           <div class="footer-bar">
             <ConfigTransfer configManager={configManager} darkTheme={darkTheme} />
             <div class="footer-right">
+            {#if saveFailed}
+              <span id="save-error" class="save-error" class:dark={darkTheme} role="alert">{$_('configPopup.saveError')}</span>
+            {/if}
             {#if unfollowedCount > 0}
             <button
               id="clean-config-btn"
@@ -507,6 +514,15 @@ import { api } from '../../browserApi.js';
   .close-btn {
     padding: 0.4em 0.8em;
     margin: 0.5em .4em .5em 0;
+  }
+  .save-error {
+    align-self: center;
+    margin-right: 1em;
+    color: #b02525;
+    font-size: 0.9em;
+  }
+  .save-error.dark {
+    color: #ff8b8b;
   }
   .save-btn.saved {
     background: #157a40;

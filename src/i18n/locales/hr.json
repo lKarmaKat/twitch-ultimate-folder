@@ -255,7 +255,8 @@
     "clearList": "Ukloni sadržaj",
     "closePrompt": "Imate nespremljene promjene. Zatvoriti bez spremanja?",
     "closeWithoutSaving": "Zatvori bez spremanja",
-    "saved": "Spremljeno"
+    "saved": "Spremljeno",
+    "saveError": "Spremanje nije uspjelo. Promjene nisu spremljene."
   },
   "configPannel": {
     "listName": "Naziv popisa",

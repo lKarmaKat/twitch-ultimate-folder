@@ -255,7 +255,8 @@
     "clearList": "Ta bort innehållet",
     "closePrompt": "Du har osparade ändringar. Stänga utan att spara?",
     "closeWithoutSaving": "Stäng utan att spara",
-    "saved": "Sparat"
+    "saved": "Sparat",
+    "saveError": "Det gick inte att spara. Dina ändringar är inte sparade."
   },
   "configPannel": {
     "listName": "Listnamn",

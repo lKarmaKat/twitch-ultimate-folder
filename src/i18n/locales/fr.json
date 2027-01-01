@@ -312,7 +312,8 @@
     "clearList": "Retirer le contenu",
     "closePrompt": "Des modifications ne sont pas enregistrées. Fermer sans les enregistrer ?",
     "closeWithoutSaving": "Fermer sans enregistrer",
-    "saved": "Enregistré"
+    "saved": "Enregistré",
+    "saveError": "Échec de l’enregistrement. Vos modifications ne sont pas enregistrées."
   },
   "configPannel": {
     "listName": "Nom de la liste",

@@ -255,7 +255,8 @@
     "clearList": "Inhalt entfernen",
     "closePrompt": "Es gibt nicht gespeicherte Änderungen. Ohne Speichern schließen?",
     "closeWithoutSaving": "Ohne Speichern schließen",
-    "saved": "Gespeichert"
+    "saved": "Gespeichert",
+    "saveError": "Speichern fehlgeschlagen. Ihre Änderungen sind nicht gespeichert."
   },
   "configPannel": {
     "listName": "Listenname",

@@ -173,7 +173,8 @@ class ConfigManager {
         let copy = this.cleanRecursively('rootList', JSON.parse(JSON.stringify(toSaveChannels)));
         const snapshot = snapshotConfig(copy);
         try {
-            await api.runtime.sendMessage({ type: CST.SAVE_CHANNELS_LIST, data: copy });
+            const answer: any = await api.runtime.sendMessage({ type: CST.SAVE_CHANNELS_LIST, data: copy });
+            if (!answer?.ok) return false;
         } catch (error) {
             console.error('configManager:saveConfig', error);
             return false;
