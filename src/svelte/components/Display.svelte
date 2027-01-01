@@ -51,7 +51,7 @@
 	let smallHeader = $derived(type?.height === CST.HEADER_HEIGHT_SMALL);
 	let headerIconType = $derived(smallHeader ? ICON_NONE : type?.iconType);
 
-	// Angle and cross already rotate on --icon-open: adding a chevron next to
+	// Angle, plus and X already rotate on --icon-open: adding a chevron next to
 	// them would show two open indicators for the same list.
 	let chevronEnabled = $derived((type?.[CST.TYPE_CHEVRON] ?? false) && !hasOwnOpenIndicator(headerIconType));
 	let exclusive = $derived(type?.[CST.TYPE_EXCLUSIVE] ?? false);
@@ -579,7 +579,7 @@
 		margin-left: 0.2em;
 		--icon-open: 0;
 	}
-	/* Open state as rendered, consumed by AngleIcon / CrossIcon: click state
+	/* Open state as rendered, consumed by AngleIcon / PlusIcon / XIcon: click state
 	   (.extended) or hover expansion — mirrors the .list-body rules below. */
 	.display-icon-container.extended,
 	.list-container.hover-enabled:has(> .list-header:hover) > .list-header .display-icon-container,

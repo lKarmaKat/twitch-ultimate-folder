@@ -1,6 +1,6 @@
 import * as CST from '../constantes';
 import { effectiveLayout, showsDirectChannels, countDirectChannels, allowsDirectChannels, isAutomaticList } from './layoutRules';
-import { ICON_ANGLE, ICON_CROSS } from './components/icons/ids';
+import { ICON_ANGLE, ICON_PLUS, ICON_X } from './components/icons/ids';
 
 const OPENERS = [CST.EXTENDED_ON_STARTUP, CST.EXTENDEDS_ON_HOVER, CST.EXTENDEDS_ON_CLICK];
 
@@ -27,7 +27,7 @@ export function isLastOpener(behavior: any, id: number): boolean {
 }
 
 export function hasOwnOpenIndicator(iconType: number | undefined): boolean {
-	return iconType === ICON_ANGLE || iconType === ICON_CROSS;
+	return iconType === ICON_ANGLE || iconType === ICON_PLUS || iconType === ICON_X;
 }
 
 /** The Columns or Tabs list showing this one as a column or a tab, if any. */

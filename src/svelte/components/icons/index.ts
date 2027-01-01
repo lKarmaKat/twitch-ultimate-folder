@@ -2,7 +2,10 @@ import type { Component } from 'svelte';
 import FolderIcon from './FolderIcon.svelte';
 import DotIcon from './DotIcon.svelte';
 import AngleIcon from './AngleIcon.svelte';
-import CrossIcon from './CrossIcon.svelte';
+import PlusIcon from './PlusIcon.svelte';
+import PlusStaticIcon from './PlusStaticIcon.svelte';
+import XIcon from './XIcon.svelte';
+import XStaticIcon from './XStaticIcon.svelte';
 import ValorantIcon from './ValorantIcon.svelte';
 import LOLIcon from './LOLIcon.svelte';
 import RocketLeague1Icon from './RocketLeague1Icon.svelte';
@@ -45,7 +48,7 @@ import BrawlhallaIcon from './BrawlhallaIcon.svelte';
 import ForHonorIcon from './ForHonorIcon.svelte';
 import TheDivision2Icon from './TheDivision2Icon.svelte';
 
-export { ICON_NONE, ICON_ANGLE, ICON_CROSS } from './ids';
+export { ICON_NONE, ICON_ANGLE, ICON_PLUS, ICON_X } from './ids';
 
 // Sentinel values stored in `type.iconType`. They have no component: NONE
 // renders nothing at all, EMPTY_PLACEHOLDER keeps the icon slot so the list
@@ -64,7 +67,7 @@ export const ICONS: IconDef[] = [
   { id: 1, key: 'icon.folder', component: FolderIcon },
   { id: 2, key: 'icon.dot', component: DotIcon },
   { id: 3, key: 'icon.angle', component: AngleIcon },
-  { id: 4, key: 'icon.cross', component: CrossIcon },
+  { id: 4, key: 'icon.plus', component: PlusIcon },
   { id: 5, key: 'icon.valorant', component: ValorantIcon },
   { id: 6, key: 'icon.lol', component: LOLIcon },
   { id: 7, key: 'icon.rocketLeague1', component: RocketLeague1Icon },
@@ -106,6 +109,9 @@ export const ICONS: IconDef[] = [
   { id: 43, key: 'icon.brawlhalla', component: BrawlhallaIcon },
   { id: 44, key: 'icon.forHonor', component: ForHonorIcon },
   { id: 45, key: 'icon.theDivision2', component: TheDivision2Icon },
+  { id: 46, key: 'icon.plusStatic', component: PlusStaticIcon },
+  { id: 47, key: 'icon.x', component: XIcon },
+  { id: 48, key: 'icon.xStatic', component: XStaticIcon },
 ];
 
 export const ICON_BY_ID = new Map<number, IconDef>(ICONS.map((i) => [i.id, i]));

@@ -1,7 +1,7 @@
 <script>
     import { followTrigger } from '../followTrigger';
     import IconPicker from './icons/IconPicker.svelte';
-    import { sortIconsByLabel, ICON_BY_ID, ICON_NONE, ICON_EMPTY_PLACEHOLDER } from './icons/index';
+    import { sortIconsByLabel, ICON_BY_ID, ICON_NONE, ICON_ANGLE, ICON_EMPTY_PLACEHOLDER } from './icons/index';
     import { _ } from 'svelte-i18n';
 
     let { value = $bindable(ICON_NONE) } = $props();
@@ -31,7 +31,7 @@
 
 <div class="custom-select icon-select">
     <button type="button" class="trigger" bind:this={triggerEl} popovertarget="menu-{uid}">
-        <span class="icon-slot">
+        <span class="icon-slot" class:at-rest={value !== ICON_ANGLE}>
             {#if selected}<IconPicker iconType={value} />{/if}
         </span>
         <span class="label" title={triggerLabel}>{triggerLabel}</span>
@@ -60,7 +60,7 @@
                 <button type="button" class="item" class:active={value === opt.id}
                     popovertarget="menu-{uid}" popovertargetaction="hide"
                     onclick={() => value = opt.id}>
-                    <span class="icon-slot"><IconPicker iconType={opt.id} /></span>
+                    <span class="icon-slot" class:at-rest={opt.id !== ICON_ANGLE}><IconPicker iconType={opt.id} /></span>
                     <span class="label">{$_(opt.key)}</span>
                 </button>
             </li>
@@ -131,6 +131,9 @@
         height: 1.25em;
         flex-shrink: 0;
         overflow: hidden;
+    }
+    .icon-slot.at-rest {
+        --icon-open: 0;
     }
     .icon-select .icon-slot :global(svg) {
         fill: var(--icon-select-fill, rgb(145, 71, 255));
