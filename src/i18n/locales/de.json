@@ -48,11 +48,11 @@
       "currentTitle": "2. Die aktuelle Konfiguration",
       "current": "Die Struktur, die Sie gerade aufbauen. Hier fügen Sie Listen hinzu, verschachteln sie und ordnen sie per Ziehen neu an. Ein Klick auf die Kopfzeile einer Liste wählt sie aus: Ihre Einstellungen, einschließlich des Namens, öffnen sich dann im Konfigurationsfeld.",
       "pannelTitle": "3. Das Konfigurationsfeld",
-      "pannel": "Die Einstellungen des ausgewählten Elements. Es bleibt leer, bis du auf die Kopfzeile einer Liste oder auf die Einstellungsschaltfläche eines Elements « Alle anderen Kanäle » klickst. Die Einstellungen werden unten in der Reihenfolge des Panels beschrieben.",
+      "pannel": "Die Einstellungen des ausgewählten Elements. Es bleibt leer, bis Sie auf die Kopfzeile einer Liste oder auf die Einstellungsschaltfläche eines Elements „Alle anderen Kanäle“ klicken. Die Einstellungen werden unten in der Reihenfolge des Panels beschrieben.",
       "previewTitle": "4. Die Vorschau",
       "preview": "Eine Live-Vorschau Ihrer Konfiguration, die sich genau so verhält, wie sie es nach dem Speichern in der Twitch-Seitenleiste tun wird.",
       "savingTitle": "Speichern",
-      "saving": "Klicke auf « {save} », um deine Änderungen zu behalten: eine kurze Meldung « {saved} » bestätigt es. Schließt du das Fenster mit ungespeicherten Änderungen, wirst du vorher um Bestätigung gebeten.",
+      "saving": "Klicken Sie auf „{save}“, um Ihre Änderungen zu behalten: Eine kurze Meldung „{saved}“ bestätigt es. Schließen Sie das Fenster mit ungespeicherten Änderungen, werden Sie vorher um Bestätigung gebeten.",
       "savingGroupTitle": "Konfiguration speichern, übertragen und bereinigen",
       "transferTitle": "Konfiguration exportieren und importieren",
       "transferIntro": "Nutzen Sie „{export}“, um Ihre aktuelle Konfiguration — einschließlich aller noch nicht gespeicherten Änderungen — in einen Textblock zu verwandeln, den Sie kopieren, sicher aufbewahren oder auf einen anderen Rechner übertragen können. Nutzen Sie „{import}“, um einen Block wieder zu laden: Er ersetzt die gerade bearbeitete Konfiguration, speichern Sie also zuerst Ihre eigene Arbeit, wenn Sie sie behalten möchten.",
@@ -69,10 +69,10 @@
       "openCaption": "Das Konfigurationsfenster über das Erweiterungs-Popup öffnen.",
       "sectionsCaption": "Detailansicht der Bereiche.",
       "addListTitle": "So erstellen Sie eine Liste und ändern Namen und Verhalten",
-      "addList": "Klicke im zweiten Bereich auf +, um eine Liste hinzuzufügen. Sie erscheint mit einem Standardnamen, bereits ausgewählt, umrahmt und sichtbar, sodass das Panel rechts ihre Einstellungen zeigt. Dort benennst du sie um und legst Aussehen und Verhalten in der Seitenleiste fest.",
+      "addList": "Klicken Sie im zweiten Bereich auf +, um eine Liste hinzuzufügen. Sie erscheint mit einem Standardnamen, bereits ausgewählt, umrahmt und sichtbar, sodass das Panel rechts ihre Einstellungen zeigt. Dort benennen Sie sie um und legen Aussehen und Verhalten in der Seitenleiste fest.",
       "addListCaption": "Eine neue Liste hinzufügen und ihr Verhalten ändern.",
       "removeTitle": "So löschen Sie einen Kanal / eine Liste",
-      "remove": "Jeder Kanal und jede Liste hat eine ✕-Schaltfläche. Ein Klick entfernt das Element aus der Konfiguration. Das Löschen einer Liste entfernt auch ihren Inhalt, nach Bestätigung, wenn sie nicht leer ist. Die Kanäle bleiben in deinen Twitch-Follows und sind nur wieder unplatziert.",
+      "remove": "Jeder Kanal und jede Liste hat eine ✕-Schaltfläche. Ein Klick entfernt das Element aus der Konfiguration. Das Löschen einer Liste entfernt auch ihren Inhalt, nach Bestätigung, wenn sie nicht leer ist. Die Kanäle bleiben in Ihren Twitch-Follows und sind nur wieder unplatziert.",
       "removeCaption": "So entfernen Sie einen Kanal / eine Liste.",
       "renameTitle": "So benennen Sie eine Liste um",
       "rename": "Wählen Sie die Liste durch Klicken auf ihre Kopfzeile aus und bearbeiten Sie dann das Feld „{field}“ im Konfigurationsfeld. Der Name wird in der Vorschau live aktualisiert.",
@@ -93,9 +93,9 @@
       "layoutIntro": "Die Option « {layout} » bestimmt, wie eine Liste ihren Inhalt anordnet. Die meisten Layouts ordnen die Kanäle der Liste an. « {split} » und « {tabs} » ordnen ihre Unterlisten an.",
       "layoutStack": "Die Kanäle werden untereinander unter der Kopfzeile gestapelt, einer pro Zeile — so, wie jede Liste aussah, bevor es Layouts gab.",
       "layoutStackCaption": "Layout „Zeilen“.",
-      "layoutSplit": "Jede Unterliste wird zu einer Spalte neben den anderen statt darunter. Über jeder Spalte zeigt eine kleine Beschriftung das Symbol der Unterliste und die Zahl der Live-Kanäle, aber nicht ihren Namen: gib jeder Unterliste ein Symbol, sonst sind die Spalten nicht zu unterscheiden.",
+      "layoutSplit": "Jede Unterliste wird zu einer Spalte neben den anderen statt darunter. Über jeder Spalte zeigt eine kleine Beschriftung das Symbol der Unterliste und die Zahl der Live-Kanäle, aber nicht ihren Namen: Geben Sie jeder Unterliste ein Symbol, sonst sind die Spalten nicht zu unterscheiden.",
       "layoutSplitCaption": "Layout „Spalten“.",
-      "layoutFlyout": "Die Kanäle werden nie unter der Kopfzeile gezeigt: beim Überfahren öffnen sie sich in einem Feld daneben, das sich schließt, sobald der Zeiger Kopfzeile und Feld verlässt. Ist niemand live, steht dort « {empty} ». Die Öffnungsseite wählst du im Erweiterungs-Popup unter « {flyoutSide} ». Praktisch für oft geprüfte Listen, die nicht dauerhaft Platz belegen sollen.",
+      "layoutFlyout": "Die Kanäle werden nie unter der Kopfzeile gezeigt: Beim Überfahren öffnen sie sich in einem Feld daneben, das sich schließt, sobald der Zeiger Kopfzeile und Feld verlässt. Ist niemand live, steht dort „{empty}“. Die Öffnungsseite wählen Sie im Erweiterungs-Popup unter „{flyoutSide}“. Praktisch für oft geprüfte Listen, die nicht dauerhaft Platz belegen sollen.",
       "layoutFlyoutCaption": "Layout „Ausklappfeld“.",
       "layoutTabs": "Wie « {split} » ordnet dieses Layout die Unterlisten an, sie teilen sich aber einen Platz: die Kopfzeile wird zu einer Reihe von Reitern, je Unterliste einer, und nur der gewählte wird gezeigt. Viele Reiter brechen in neue Zeilen um, die Summe bleibt sichtbar. Jeder Reiter zeigt das Symbol oder den Anfangsbuchstaben und die Live-Zahl. Die Liste ist immer offen, ein Reiter ohne Live-Kanal zeigt « {empty} ».",
       "layoutTabsCaption": "Layout „Reiter“.",
@@ -120,7 +120,7 @@
       "iconsShotCaption": "Die Auswahl des Symbols für die Listenkopfzeile.",
       "iconsShotAlt": "Die Symbolauswahl",
       "badgesTitle": "Badge",
-      "badgesIntro": "Das Badge einer Kopfzeile zeigt, wie viele ihrer Kanäle online sind, Unterlisten eingeschlossen, damit du weißt, ob sich das Öffnen lohnt.",
+      "badgesIntro": "Das Badge einer Kopfzeile zeigt, wie viele ihrer Kanäle online sind, Unterlisten eingeschlossen, damit Sie wissen, ob sich das Öffnen lohnt.",
       "badgesCount": "Fünf Stile stehen zur Verfügung:",
       "badgesBare": "die Zahl allein, ohne Verzierung.",
       "badgesBadge": "die Zahl mit « live » in einer gefüllten Pille.",
@@ -152,7 +152,7 @@
       "allOtherSortable": "eine anklickbare Kopfzeile erscheint. Ein Klick darauf wechselt die Sortierung zwischen alphabetisch und Zuschauerzahl, aber nur für die laufende Sitzung, ohne Ihre gespeicherte Konfiguration anzurühren.",
       "allOtherCaption": "Das Element „Alle anderen Kanäle“ ziehen und einrichten.",
       "contentCycle": "Eine Liste « {game} » kann mehrere Kategorien enthalten, zeigt aber immer nur eine. Deren Name ersetzt den Listennamen in der Kopfzeile, und zwei Pfeile um einen Zähler « 2/4 » wechseln zwischen ihnen. Das Badge zählt nur die Kanäle der angezeigten Kategorie.",
-      "contentCycleAuto": "Aktiviere « {autoRotate} », damit die Liste nach der gewählten Anzahl Sekunden von selbst weiterwechselt. Ein schmaler Balken unten in der Kopfzeile zeigt die verbleibende Zeit, und alles pausiert, solange der Mauszeiger über der Kopfzeile ist. Eine Kategorie ohne Live-Kanal bleibt im Wechsel und zeigt das an.",
+      "contentCycleAuto": "Aktivieren Sie „{autoRotate}“, damit die Liste nach der gewählten Anzahl Sekunden von selbst weiterwechselt. Ein schmaler Balken unten in der Kopfzeile zeigt die verbleibende Zeit, und alles pausiert, solange der Mauszeiger über der Kopfzeile ist. Eine Kategorie ohne Live-Kanal bleibt im Wechsel und zeigt das an.",
       "panelOrder": "Die Einstellungen haben immer dieselbe Reihenfolge: der Listenname, dann die fünf Gruppen unten. Nur Optionen mit Wirkung im aktuellen Layout werden angezeigt; eine ausgeblendete behält ihren Wert. Eine als Spalte oder Reiter gezeigte Unterliste hat keine Ausklappoptionen: sie behält « {alwaysShow} » und, falls sie Unterlisten enthält, « {exclusive} ». Von den Kopfzeileneinstellungen bleibt nur das Symbol.",
       "layoutNesting": "Nicht jedes Layout passt in ein anderes: {rows} nimmt Unterlisten jedes Layouts auf; {flyout} nimmt {rows}, {split}, {tabs}, {grid} und {dock} auf; {split} nimmt {rows} und {split}; {tabs} nimmt {rows}, {split}, {grid} und {dock}; {grid} nimmt {split}, {grid} und {dock}; {dock} nimmt keine. {split} und {tabs} enthalten nur Unterlisten, und automatische Listen können sie nicht verwenden. Ein verbotenes Ablegen wird abgelehnt, ein verbotenes Layout ist mit Begründung ausgegraut. Wird eine Liste mit Kanälen auf {split} oder {tabs} umgestellt, wird vor dem Entfernen gefragt.",
       "headerNoHeader": "blendet die Kopfzeile aus: nur der Inhalt ist sichtbar, immer offen. Verfügbar bei Zeilen, Spalten, Raster und Leiste.",
@@ -211,45 +211,45 @@
       },
       "steps": {
         "stack": [
-          "Klicke auf « + » neben « Konfiguration » und benenne die Liste.",
-          "Ziehe Kanäle hinein.",
-          "Behalte das Layout « Zeilen »: ein Kanal pro Zeile.",
-          "Klicke auf « Speichern »."
+          "Klicken Sie auf „+“ neben „Konfiguration“ und benennen Sie die Liste.",
+          "Ziehen Sie Kanäle hinein.",
+          "Behalten Sie das Layout „Zeilen“: ein Kanal pro Zeile.",
+          "Klicken Sie auf „Speichern“."
         ],
         "split": [
-          "Erstelle eine Liste.",
-          "Wähle Layout → « Spalten ».",
-          "Füge mit dem « + » in ihrer Kopfzeile zwei Unterlisten hinzu.",
-          "Ziehe Kanäle in jede Unterliste.",
-          "Klicke auf « Speichern »."
+          "Erstellen Sie eine Liste.",
+          "Wählen Sie Layout → „Spalten“.",
+          "Fügen Sie mit dem „+“ in ihrer Kopfzeile zwei Unterlisten hinzu.",
+          "Ziehen Sie Kanäle in jede Unterliste.",
+          "Klicken Sie auf „Speichern“."
         ],
         "flyout": [
-          "Erstelle eine Liste.",
-          "Wähle Layout → « Ausklappfeld ».",
-          "Ziehe Kanäle hinein.",
-          "Fahre in der Seitenleiste über ihre Kopfzeile: die Kanäle öffnen sich daneben.",
-          "Klicke auf « Speichern »."
+          "Erstellen Sie eine Liste.",
+          "Wählen Sie Layout → „Ausklappfeld“.",
+          "Ziehen Sie Kanäle hinein.",
+          "Fahren Sie in der Seitenleiste über ihre Kopfzeile: Die Kanäle öffnen sich daneben.",
+          "Klicken Sie auf „Speichern“."
         ],
         "tabs": [
-          "Erstelle eine Liste.",
-          "Wähle Layout → « Reiter ».",
-          "Füge mit dem « + » in ihrer Kopfzeile zwei Unterlisten hinzu.",
-          "Ziehe Kanäle in jede Unterliste.",
-          "Klicke auf « Speichern »."
+          "Erstellen Sie eine Liste.",
+          "Wählen Sie Layout → „Reiter“.",
+          "Fügen Sie mit dem „+“ in ihrer Kopfzeile zwei Unterlisten hinzu.",
+          "Ziehen Sie Kanäle in jede Unterliste.",
+          "Klicken Sie auf „Speichern“."
         ],
         "grid": [
-          "Erstelle eine Liste.",
-          "Wähle Layout → « Raster ».",
-          "Lege die Anzahl der « Spalten » fest.",
-          "Ziehe Kanäle hinein.",
-          "Klicke auf « Speichern »."
+          "Erstellen Sie eine Liste.",
+          "Wählen Sie Layout → „Raster“.",
+          "Legen Sie die Anzahl der „Spalten“ fest.",
+          "Ziehen Sie Kanäle hinein.",
+          "Klicken Sie auf „Speichern“."
         ],
         "dock": [
-          "Erstelle eine Liste.",
-          "Wähle Layout → « Leiste (nur Avatare) ».",
-          "Ziehe Kanäle hinein.",
+          "Erstellen Sie eine Liste.",
+          "Wählen Sie Layout → „Leiste (nur Avatare)“.",
+          "Ziehen Sie Kanäle hinein.",
           "Die Kanäle schrumpfen zu einer Reihe von Avataren.",
-          "Klicke auf « Speichern »."
+          "Klicken Sie auf „Speichern“."
         ]
       }
     }
@@ -257,12 +257,12 @@
   "actionPopup": {
     "preferences": "Einstellungen",
     "openConfig": "Konfigurationsfenster öffnen",
-    "notOnTwitch": "Öffne einen Twitch-Tab, um die Erweiterung zu nutzen",
-    "noSession": "Melde dich bei deinem Twitch-Konto an",
-    "seeSidebar": "Folge den Anweisungen in der Twitch-Seitenleiste",
-    "expandSideNav": "Klappe die Twitch-Seitenleiste aus, um die Erweiterung zu autorisieren",
+    "notOnTwitch": "Öffnen Sie einen Twitch-Tab, um die Erweiterung zu nutzen",
+    "noSession": "Melden Sie sich bei Ihrem Twitch-Konto an",
+    "seeSidebar": "Folgen Sie den Anweisungen in der Twitch-Seitenleiste",
+    "expandSideNav": "Klappen Sie die Twitch-Seitenleiste aus, um die Erweiterung zu autorisieren",
     "alignment": "Kanalausrichtung",
-    "alignmentSub": "Die Seite, auf der deine Twitch-Seitenleiste liegt",
+    "alignmentSub": "Die Seite, auf der Ihre Twitch-Seitenleiste liegt",
     "flyoutSide": "Seite des Ausklappfelds",
     "flyoutSideSub": "Auf welcher Seite Ausklappfelder sich öffnen",
     "flyoutSideAuto": "Auto",
@@ -280,7 +280,7 @@
     "off": "Aus"
   },
   "configPopup": {
-    "title": "Organisiere deine Listen",
+    "title": "Organisieren Sie Ihre Listen",
     "channelsList": "Kanalliste",
     "save": "Speichern",
     "resetPrompt": "Konfiguration zurücksetzen?",
@@ -302,7 +302,7 @@
     "import": "Importieren",
     "importTooltip": "Eine Konfiguration importieren",
     "importPrompt": "Fügen Sie die Konfiguration hier ein.",
-    "importWarning": "Nichts wird übernommen, bevor du speicherst.",
+    "importWarning": "Nichts wird übernommen, bevor Sie speichern.",
     "importPlaceholder": "Fügen Sie hier die exportierte Konfiguration ein …",
     "importError": "Ungültige oder unlesbare Konfiguration.",
     "importErrorEmpty": "Fügen Sie zuerst eine Konfiguration ein.",
@@ -322,7 +322,7 @@
     "listName": "Listenname",
     "listNamePlaceholder": "Listennamen eingeben",
     "behavior": "Verhalten",
-    "sortStrategy": "Benutzerdefiniert: deine eigene Reihenfolge. Alphabetisch und Zuschauer: Kanäle werden automatisch sortiert. Unterlisten rücken dann darunter und Trenner werden ausgeblendet.",
+    "sortStrategy": "Benutzerdefiniert: Ihre eigene Reihenfolge. Alphabetisch und Zuschauer: Kanäle werden automatisch sortiert. Unterlisten rücken dann darunter und Trenner werden ausgeblendet.",
     "sortMode": "Sortiermodus",
     "style": "Stil",
     "headerSize": "Kopfzeilengröße",
@@ -334,8 +334,8 @@
     "listIconHelp": "Symbol, das neben dem Listennamen angezeigt wird",
     "listHeaderBarColorHelp": "Färbt die Kopfzeilenleiste, das Badge, das Symbol und die Einzugslinie der Liste",
     "listCounterBadgeHelp": "Stil des Badges, das die Anzahl der Online-Kanäle anzeigt",
-    "selectListPrompt": "Klicke auf eine Listenkopfzeile, um sie anzupassen",
-    "emptyConfigPrompt": "Füge eine Liste oder das Element „Alle anderen Kanäle“ hinzu, um mit der Anpassung zu beginnen",
+    "selectListPrompt": "Klicken Sie auf eine Listenkopfzeile, um sie anzupassen",
+    "emptyConfigPrompt": "Fügen Sie eine Liste oder das Element „Alle anderen Kanäle“ hinzu, um mit der Anpassung zu beginnen",
     "headerMode": "Kopfzeile",
     "headerModeHelp": "Zeigt eine anklickbare Kopfzeile über „Alle anderen Kanäle“. Ein Klick wechselt die Sortierung (alphabetisch / Zuschauerzahl) für die laufende Sitzung, ohne die gespeicherte Konfiguration zu ändern.",
     "listLayout": "Layout",
@@ -374,14 +374,14 @@
     "addSeparator": "Trenner hinzufügen",
     "separatorPlaceholder": "Beschriftung des Trenners (optional)",
     "smartListLocked": "Smartlist: Der Inhalt stammt aus der Regel, von Hand lässt sich nichts hinzufügen",
-    "emptyAddList": "Klicke oben auf +, um eine neue Liste hinzuzufügen",
-    "emptyDragChannel": "Ziehe einen Kanal von links hierher, um ihn hinzuzufügen"
+    "emptyAddList": "Klicken Sie oben auf +, um eine neue Liste hinzuzufügen",
+    "emptyDragChannel": "Ziehen Sie einen Kanal von links hierher, um ihn hinzuzufügen"
   },
   "mainList": {
     "searchPlaceholder": "Kanäle durchsuchen",
     "clearSearch": "Suche löschen",
     "noChannels": "Keine Kanäle anzuzeigen",
-    "noResults": "Kein Kanal passt zu deiner Suche"
+    "noResults": "Kein Kanal passt zu Ihrer Suche"
   },
   "display": {
     "allOtherChannels": "Alle anderen Kanäle",
@@ -393,29 +393,29 @@
   },
   "channel": {
     "offline": "Nicht online",
-    "unfollowed": "Diesem Kanal folgst du nicht mehr"
+    "unfollowed": "Diesem Kanal folgen Sie nicht mehr"
   },
   "status": {
     "needConnect": "Autorisierung erforderlich",
-    "needConnectHint": "Die Erweiterung benötigt deine Autorisierung, um auf die Kanäle zuzugreifen, denen du folgst, und dein Erlebnis anzupassen.",
+    "needConnectHint": "Die Erweiterung benötigt Ihre Autorisierung, um auf die Kanäle zuzugreifen, denen Sie folgen, und Ihr Erlebnis anzupassen.",
     "authorize": "Erweiterung autorisieren",
     "authTitle": "Twitch-Verbindung erforderlich",
-    "authInstructionBefore": "Gehe zu",
-    "authInstructionAfter": "und gib diesen Code ein oder klicke auf den Code unten:",
+    "authInstructionBefore": "Gehen Sie zu",
+    "authInstructionAfter": "und geben Sie diesen Code ein oder klicken Sie auf den Code unten:",
     "authWaiting": "Warte auf Autorisierung…",
     "noLiveChannels": "Keine Kanäle live",
-    "noLiveChannelsHint": "Keiner der Kanäle in deinen Listen ist gerade online.",
+    "noLiveChannelsHint": "Keiner der Kanäle in Ihren Listen ist gerade online.",
     "emptyConfig": "Noch keine Listen eingerichtet",
-    "emptyConfigHint": "Sortiere die Kanäle, denen du folgst, in Listen, um sie hier zu finden.",
+    "emptyConfigHint": "Sortieren Sie die Kanäle, denen Sie folgen, in Listen, um sie hier zu finden.",
     "openConfig": "Konfigurationsfenster öffnen",
     "howToCreateConfig": "So erstelle ich meine Konfiguration",
     "portDisconnected": "Verbindung unterbrochen",
     "reconnectIn": "Neuer Versuch in {seconds} s",
     "reconnecting": "Verbinde erneut…",
     "contextLost": "Erweiterung aktualisiert",
-    "contextLostHint": "Lade die Seite neu, um deine Listen zurückzubekommen.",
-    "waitingConfig": "Deine Listen werden geladen",
-    "waitingConfigHint": "Wir holen deine Konfiguration und die Kanäle, denen du folgst."
+    "contextLostHint": "Laden Sie die Seite neu, um Ihre Listen zurückzubekommen.",
+    "waitingConfig": "Ihre Listen werden geladen",
+    "waitingConfigHint": "Wir holen Ihre Konfiguration und die Kanäle, denen Sie folgen."
   },
   "sortSelect": {
     "placeholder": "Sortierung auswählen"
@@ -598,6 +598,6 @@
     "notInParent": "In einer Liste „{layout}“ nicht erlaubt",
     "subListLayout": "Mit einer Unterliste „{layout}“ nicht erlaubt",
     "noAutomaticContent": "Eine Liste „{layout}“ kann sich nicht automatisch füllen",
-    "holdsAllOthers": "Entferne zuerst das Element „Alle anderen Kanäle“ aus dieser Liste"
+    "holdsAllOthers": "Entfernen Sie zuerst das Element „Alle anderen Kanäle“ aus dieser Liste"
   }
 }
