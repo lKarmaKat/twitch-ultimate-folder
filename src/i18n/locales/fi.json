@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Erottimen nimi (valinnainen)",
     "smartListLocked": "Smartlist: sen sisältö tulee säännöstä, käsin ei voi lisätä mitään",
     "emptyAddList": "Napsauta ylhäältä +-painiketta lisätäksesi uuden listan",
-    "emptyDragChannel": "Vedä kanava vasemmalta lisätäksesi sen tähän"
+    "emptyDragChannel": "Vedä kanava vasemmalta lisätäksesi sen tähän",
+    "allOthersSettings": "”Kaikki muut kanavat” -asetukset"
   },
   "mainList": {
     "searchPlaceholder": "Hae kanavista",

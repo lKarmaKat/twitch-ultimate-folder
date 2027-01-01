@@ -150,7 +150,7 @@ export class PopupPage {
     }
 
     async openAllOthersSettings() {
-        await this.popupFrame.locator('#config-list .other-channels-side-menu .svg-container').click();
+        await this.popupFrame.locator('#config-list .other-channels-side-menu .all-others-settings').click();
     }
 
     async renameSelectedList(name: string) {

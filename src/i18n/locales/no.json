@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Merkelapp for skillet (valgfritt)",
     "smartListLocked": "Smartlist: innholdet kommer fra regelen, ingenting kan legges til for hånd",
     "emptyAddList": "Klikk på + over for å legge til en ny liste",
-    "emptyDragChannel": "Dra en kanal fra venstre for å legge den til her"
+    "emptyDragChannel": "Dra en kanal fra venstre for å legge den til her",
+    "allOthersSettings": "Innstillinger for «Alle andre kanaler»"
   },
   "mainList": {
     "searchPlaceholder": "Søk blant kanaler",

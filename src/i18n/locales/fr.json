@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Libellé du séparateur (facultatif)",
     "smartListLocked": "Smartlist : son contenu vient de sa règle, on ne peut rien y ajouter à la main",
     "emptyAddList": "Cliquez sur + ci-dessus pour ajouter une nouvelle liste",
-    "emptyDragChannel": "Glissez une chaîne depuis la gauche pour l'ajouter ici"
+    "emptyDragChannel": "Glissez une chaîne depuis la gauche pour l'ajouter ici",
+    "allOthersSettings": "Réglages de « Toutes les autres chaînes »"
   },
   "mainList": {
     "searchPlaceholder": "Rechercher parmi les chaînes",

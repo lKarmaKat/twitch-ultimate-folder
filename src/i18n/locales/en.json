@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Separator label (optional)",
     "smartListLocked": "Smartlist: its content comes from its rule, nothing can be added by hand",
     "emptyAddList": "Click + above to add a new list",
-    "emptyDragChannel": "Drag a channel from the left to add it here"
+    "emptyDragChannel": "Drag a channel from the left to add it here",
+    "allOthersSettings": "“All other channels” settings"
   },
   "mainList": {
     "searchPlaceholder": "Search through channels",

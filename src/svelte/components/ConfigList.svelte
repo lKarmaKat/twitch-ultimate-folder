@@ -7,7 +7,6 @@
 	import { get } from 'svelte/store';
 	import { tick } from 'svelte';
 	import Self from './ConfigList.svelte'
-    import CogBtn from './CogBtn.svelte';
     import ActionIcon from './ActionIcon.svelte';
     import { effectiveLayout, canDropInto, newSubListLayout } from '../layoutRules';
     import LayoutStackIcon from './icons/LayoutStackIcon.svelte';
@@ -255,7 +254,7 @@
 			{:else if item.type === CST.TYPE_SEPARATOR}
 				<div class="channel separator-item" onmousedowncapture={() => draggedEntry.current = item} ontouchstartcapture={() => draggedEntry.current = item}>
 					<div class="channel-side-menu">
-						<button class="delete" id="remove-{item.id}" onclick={()=>{removeChild(item.id)}}>x</button>
+						<button class="delete" id="remove-{item.id}" title={$_('configPopup.delete')} aria-label={$_('configPopup.delete')} onclick={()=>{removeChild(item.id)}}><ActionIcon name="trash" /></button>
 					</div>
 					<div class="separator-row">
 						<span class="separator-dash" aria-hidden="true"></span>
@@ -271,8 +270,8 @@
 			{:else if item.channel_id === CST.ALL_OTHER_CHANNELS}
 				<div class="channel" onmousedowncapture={() => draggedEntry.current = item} ontouchstartcapture={() => draggedEntry.current = item}>
 					<div class="other-channels-side-menu">
-						<CogBtn onclick={selectAllOtherChannels} />
-						<button class="delete" id="remove-{item?.channel_id}" onclick={()=>{removeChannel(item?.channel_id)}}>x</button>
+						<button class="all-others-settings" title={$_('configList.allOthersSettings')} aria-label={$_('configList.allOthersSettings')} onclick={selectAllOtherChannels}><ActionIcon name="settings" /></button>
+						<button class="delete" id="remove-{item?.channel_id}" title={$_('configPopup.delete')} aria-label={$_('configPopup.delete')} onclick={()=>{removeChannel(item?.channel_id)}}><ActionIcon name="trash" /></button>
 					</div>
 					<DraggableChannel
 						channelId={CST.ALL_OTHER_CHANNELS_ELEMENT.channel_id}
@@ -292,7 +291,7 @@
 				     suppression, au lieu de disparaitre sans pouvoir etre retiree. -->
 					<div class="channel" onmousedowncapture={() => draggedEntry.current = item} ontouchstartcapture={() => draggedEntry.current = item}>
 						<div class="channel-side-menu">
-							<button class="delete" id="remove-{item.channel_id}" onclick={()=>{removeChannel(item.channel_id)}}>x</button>
+							<button class="delete" id="remove-{item.channel_id}" title={$_('configPopup.delete')} aria-label={$_('configPopup.delete')} onclick={()=>{removeChannel(item.channel_id)}}><ActionIcon name="trash" /></button>
 						</div>
 						<DraggableChannel
 							channelId={item.channel_id}
@@ -360,12 +359,8 @@
 		min-height: 24px;
 		padding-block: 2px;
 	}
-	/* floating menus right of a channel, over the DraggableChannel card */
 	.channel-side-menu,
 	.other-channels-side-menu {
-		/* natural width of the .delete button (a UA-font "x" plus its padding),
-		   inherited by CogBtn so its plate matches instead of hugging its svg */
-		--side-menu-btn-width: 22px;
 		position: absolute;
 		top: 0;
 		right: 0;
@@ -373,11 +368,15 @@
 		width: auto;
 		display: flex;
 		flex-direction: row;
-		align-items: stretch;
-		gap: 0.2em;
+		align-items: center;
+		gap: 4px;
+		padding: 0 4px;
 		z-index: 999;
 		opacity: 0;
 		transition: opacity 0.2s linear;
+	}
+	:global(#config-list .channel:hover .viewer-count-container) {
+		visibility: hidden;
 	}
 	section {
 		position: relative;
@@ -396,7 +395,6 @@
 		margin: 0em 0;
 	}
 	.list-side-menu {
-		--side-menu-btn-width: 22px;
 		display: flex;
 		flex-direction: row;
 		align-items: center;
@@ -409,22 +407,6 @@
 		max-height: 100%;
 		opacity: 0;
 		transition: opacity 0.2s linear;
-	}
-	/* children (CogBtn's root <div> included) stay items of the row */
-	.list-side-menu > :global(*),
-	.other-channels-side-menu > :global(*),
-	.channel-side-menu > :global(*) {
-		display: flex;
-		align-items: center;
-		flex: 0 0 auto;
-		width: auto;
-	}
-	/* CogBtn's plate keeps the button width, not its svg's: this beats the
-	   width: auto above on specificity, whatever order the sheets land in */
-	.list-side-menu > :global(.svg-container),
-	.other-channels-side-menu > :global(.svg-container),
-	.channel-side-menu > :global(.svg-container) {
-		width: var(--side-menu-btn-width);
 	}
 	.list-header:hover .list-side-menu,
 	.list-side-menu:hover,
@@ -494,12 +476,6 @@
 		background-color: var(--selected-header-bg);
 		color: var(--selected-header-text);
 	}
-	.delete {
-		border: 1px solid rgba(216, 57, 57, 0.685);
-		color: white;
-		background-color: rgba(216, 57, 57, 0.685);
-		min-width: var(--side-menu-btn-width);
-	}
 	.separator-item {
 		color: #fff;
 	}
@@ -533,7 +509,9 @@
 		outline: none;
 		font-style: normal;
 	}
-	.list-side-menu button {
+	.list-side-menu button,
+	.channel-side-menu button,
+	.other-channels-side-menu button {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -546,7 +524,9 @@
 		color: var(--btn-ghost-fg);
 		cursor: pointer;
 	}
-	.list-side-menu button:hover {
+	.list-side-menu button:hover,
+	.channel-side-menu button:hover,
+	.other-channels-side-menu button:hover {
 		background: var(--btn-soft-hover);
 		color: var(--btn-text);
 	}
@@ -555,7 +535,9 @@
 		opacity: 0.35;
 		cursor: not-allowed;
 	}
-	.list-side-menu .delete-list:hover {
+	.list-side-menu .delete-list:hover,
+	.channel-side-menu .delete:hover,
+	.other-channels-side-menu .delete:hover {
 		background: #bb1411;
 		color: #fff;
 	}

@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Avdelarens etikett (valfritt)",
     "smartListLocked": "Smartlist: innehållet kommer från regeln, inget kan läggas till för hand",
     "emptyAddList": "Klicka på + ovan för att lägga till en ny lista",
-    "emptyDragChannel": "Dra en kanal från vänster för att lägga till den här"
+    "emptyDragChannel": "Dra en kanal från vänster för att lägga till den här",
+    "allOthersSettings": "Inställningar för ”Alla andra kanaler”"
   },
   "mainList": {
     "searchPlaceholder": "Sök bland kanaler",

@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Etiqueta del separador (opcional)",
     "smartListLocked": "Smartlist: su contenido proviene de su regla, no se puede añadir nada a mano",
     "emptyAddList": "Haz clic en + arriba para añadir una nueva lista",
-    "emptyDragChannel": "Arrastra un canal desde la izquierda para añadirlo aquí"
+    "emptyDragChannel": "Arrastra un canal desde la izquierda para añadirlo aquí",
+    "allOthersSettings": "Ajustes de «Todos los demás canales»"
   },
   "mainList": {
     "searchPlaceholder": "Buscar entre los canales",

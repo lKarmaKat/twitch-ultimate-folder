@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Oznaka razdjelnika (neobavezno)",
     "smartListLocked": "Smartlist: sadržaj dolazi iz pravila, ništa se ne može dodati ručno",
     "emptyAddList": "Kliknite + iznad da dodate novi popis",
-    "emptyDragChannel": "Povucite kanal s lijeve strane da ga dodate ovdje"
+    "emptyDragChannel": "Povucite kanal s lijeve strane da ga dodate ovdje",
+    "allOthersSettings": "Postavke za „Svi ostali kanali”"
   },
   "mainList": {
     "searchPlaceholder": "Pretraži kanale",

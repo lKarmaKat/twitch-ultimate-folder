@@ -376,7 +376,8 @@
     "separatorPlaceholder": "Beschriftung des Trenners (optional)",
     "smartListLocked": "Smartlist: Der Inhalt stammt aus der Regel, von Hand lässt sich nichts hinzufügen",
     "emptyAddList": "Klicken Sie oben auf +, um eine neue Liste hinzuzufügen",
-    "emptyDragChannel": "Ziehen Sie einen Kanal von links hierher, um ihn hinzuzufügen"
+    "emptyDragChannel": "Ziehen Sie einen Kanal von links hierher, um ihn hinzuzufügen",
+    "allOthersSettings": "Einstellungen für „Alle anderen Kanäle“"
   },
   "mainList": {
     "searchPlaceholder": "Kanäle durchsuchen",
