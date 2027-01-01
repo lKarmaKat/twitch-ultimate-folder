@@ -307,7 +307,9 @@
     "importErrorEmpty": "Paste a configuration first.",
     "addSeparatorToRoot": "Add a separator to root element",
     "deleteListPrompt": "Delete the list “{name}” and everything in it?",
-    "delete": "Delete"
+    "delete": "Delete",
+    "clearListPrompt": "An automatic rule fills the list by itself: every channel, sub-list and separator in “{name}” will be removed. Continue?",
+    "clearList": "Remove content"
   },
   "configPannel": {
     "listName": "List name",

@@ -250,7 +250,9 @@
     "importErrorEmpty": "Najprije zalijepite konfiguraciju.",
     "addSeparatorToRoot": "Dodaj razdjelnik u korijenski element",
     "deleteListPrompt": "Izbrisati popis „{name}” i sav njegov sadržaj?",
-    "delete": "Izbriši"
+    "delete": "Izbriši",
+    "clearListPrompt": "Automatsko pravilo samo popunjava popis: kanali, podpopisi i razdjelnici s popisa „{name}” bit će uklonjeni. Nastaviti?",
+    "clearList": "Ukloni sadržaj"
   },
   "configPannel": {
     "listName": "Naziv popisa",

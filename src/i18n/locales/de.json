@@ -250,7 +250,9 @@
     "importErrorEmpty": "Fügen Sie zuerst eine Konfiguration ein.",
     "addSeparatorToRoot": "Trenner zum Wurzelelement hinzufügen",
     "deleteListPrompt": "Die Liste „{name}“ mit ihrem gesamten Inhalt löschen?",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "clearListPrompt": "Eine automatische Regel füllt die Liste selbst: Alle Kanäle, Unterlisten und Trennlinien in „{name}“ werden entfernt. Fortfahren?",
+    "clearList": "Inhalt entfernen"
   },
   "configPannel": {
     "listName": "Listenname",

@@ -250,7 +250,9 @@
     "importErrorEmpty": "Klistra in en konfiguration först.",
     "addSeparatorToRoot": "Lägg till en avdelare i rotelementet",
     "deleteListPrompt": "Ta bort listan ”{name}” och allt i den?",
-    "delete": "Ta bort"
+    "delete": "Ta bort",
+    "clearListPrompt": "En automatisk regel fyller listan själv: kanaler, underlistor och avdelare i ”{name}” tas bort. Fortsätta?",
+    "clearList": "Ta bort innehållet"
   },
   "configPannel": {
     "listName": "Listnamn",

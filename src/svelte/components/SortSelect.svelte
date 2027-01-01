@@ -2,7 +2,8 @@
     import { _ } from 'svelte-i18n';
 
     // value = sort strategy id, options = [{id, type, name}], onchange = callback
-    let { value = $bindable(), options = [], onchange } = $props();
+    // onselect, when given, replaces the assignment: the caller decides whether value changes.
+    let { value = $bindable(), options = [], onchange, onselect } = $props();
 
     const uid = $props.id();
     let selected = $derived(options.find(o => o.id === value));
@@ -12,6 +13,7 @@
 
     function choose(id) {
         if (value === id) return;
+        if (onselect) return onselect(id);
         value = id;
         onchange?.();
     }

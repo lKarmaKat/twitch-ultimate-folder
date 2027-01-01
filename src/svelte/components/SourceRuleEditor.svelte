@@ -5,6 +5,7 @@
     import TwitchLanguageSelect from './TwitchLanguageSelect.svelte';
     import { TWITCH_LANGUAGE_FLAGS } from '../../i18n/twitchLanguageFlags.js';
     import { getSourceGames, mirrorLegacyGame } from '../smartList.js';
+    import { confirmRequest } from '../event.svelte.js';
 
     let { listConfig, configManager } = $props();
 
@@ -26,10 +27,25 @@
         && (listConfig.type?.[CST.TYPE_HEADLESS] ?? false)
     );
 
-    function onKindChange() {
-        if (listConfig.source.kind === CST.SOURCE_KIND_MANUAL) return;
-        listConfig.items = [];
-        if (listConfig.sort === CST.CUSTOM_SORT) listConfig.sort = CST.VIEWER_SORT;
+    function applyKind(list, kind) {
+        list.source.kind = kind;
+        if (kind === CST.SOURCE_KIND_MANUAL) return;
+        list.items = [];
+        if (list.sort === CST.CUSTOM_SORT) list.sort = CST.VIEWER_SORT;
+    }
+
+    function requestKind(kind) {
+        const list = listConfig;
+        if (kind === CST.SOURCE_KIND_MANUAL || !list.items?.length) {
+            applyKind(list, kind);
+            return;
+        }
+        confirmRequest.current = {
+            id: 'clear-list-confirm',
+            message: $_('configPopup.clearListPrompt', { values: { name: list.name } }),
+            confirmLabel: $_('configPopup.clearList'),
+            onConfirm: () => applyKind(list, kind)
+        };
     }
 
     // Group 1: categories already live among followed channels, zero network call.
@@ -98,9 +114,9 @@
         <p>{$_('configPannel.sourceContent')}</p>
         <span class="help-badge" data-tooltip={$_('configPannel.sourceContentHelp')}>?</span>
         <SortSelect
-            bind:value={listConfig.source.kind}
+            value={listConfig.source.kind}
             options={kindOptions}
-            onchange={onKindChange}/>
+            onselect={requestKind}/>
     </div>
 
     {#if listConfig.source.kind === CST.SOURCE_KIND_GAME}

@@ -250,7 +250,9 @@
     "importErrorEmpty": "Lim inn en konfigurasjon først.",
     "addSeparatorToRoot": "Legg til et skille i rotelementet",
     "deleteListPrompt": "Slette listen «{name}» og alt innholdet i den?",
-    "delete": "Slett"
+    "delete": "Slett",
+    "clearListPrompt": "En automatisk regel fyller listen selv: kanaler, underlister og skillelinjer i «{name}» blir fjernet. Fortsette?",
+    "clearList": "Fjern innholdet"
   },
   "configPannel": {
     "listName": "Listenavn",

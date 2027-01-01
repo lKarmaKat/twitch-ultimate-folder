@@ -307,7 +307,9 @@
     "importErrorEmpty": "Collez d'abord une configuration.",
     "addSeparatorToRoot": "Ajouter un séparateur à l'élément racine",
     "deleteListPrompt": "Supprimer la liste « {name} » et tout son contenu ?",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "clearListPrompt": "Une règle automatique remplit la liste toute seule : les chaînes, sous-listes et séparateurs de « {name} » seront retirés. Continuer ?",
+    "clearList": "Retirer le contenu"
   },
   "configPannel": {
     "listName": "Nom de la liste",

@@ -250,7 +250,9 @@
     "importErrorEmpty": "Liitä ensin kokoonpano.",
     "addSeparatorToRoot": "Lisää erotin juurielementtiin",
     "deleteListPrompt": "Poistetaanko lista ”{name}” ja koko sen sisältö?",
-    "delete": "Poista"
+    "delete": "Poista",
+    "clearListPrompt": "Automaattinen sääntö täyttää listan itse: listan ”{name}” kanavat, alilistat ja erottimet poistetaan. Jatketaanko?",
+    "clearList": "Poista sisältö"
   },
   "configPannel": {
     "listName": "Listan nimi",
