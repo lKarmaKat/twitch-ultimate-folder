@@ -120,13 +120,15 @@
       "iconsShotAlt": "Birač ikona",
       "badgesTitle": "Oznaka",
       "badgesIntro": "Značka zaglavlja pokazuje koliko je kanala na mreži, uključujući podpopise, pa znate isplati li se otvoriti.",
-      "badgesCount": "Dostupno je pet stilova:",
+      "badgesCount": "Dostupno je sedam stilova:",
       "badgesBare": "sam broj, bez ukrasa.",
       "badgesBadge": "broj iza kojeg slijedi « live » u ispunjenoj piluli.",
       "badgesNaked": "ista pilula samo s brojem.",
       "badgesTotal": "koliko ih je uživo od ukupnog broja koji popis sadrži.",
       "badgesLiveIcon": "isto, uz ikonu koja prikazuje stanje uživo.",
-      "badgesOutro": "Svi prenose istu informaciju; razlikuju se po tome koliko zauzimaju prostora i koliko upadaju u oči. Odaberite kompaktne za bočnu traku s mnogo popisa, a detaljne kada ih imate samo nekoliko.",
+      "badgesViewers": "ukupan broj gledatelja koji gledaju kanale uživo s popisa.",
+      "badgesAvatars": "slike prvih triju kanala uživo, redoslijedom s popisa, a zatim broj kanala uživo.",
+      "badgesOutro": "Prvih pet pokazuje koliko je kanala na mreži; razlikuju se po prostoru koji zauzimaju. Posljednja dva dodatno pokazuju tko privlači gledatelje ili koliko ih je. Odaberite kompaktne za bočnu traku s mnogo popisa, a detaljne kada ih imate samo nekoliko.",
       "badgesShotCaption": "Pet stilova oznake, jedan pored drugoga.",
       "badgesShotAlt": "Pet stilova oznake jedan pored drugoga",
       "contentIntro": "Prema zadanome, kanali popisa oni su koje u njega ručno stavite. Popis umjesto toga može postati smartlist: automatski se popunjava prema pravilu, koje se neprekidno preispituje dok kanali odlaze uživo ili izvan mreže. Odaberite pravilo u opciji «{source}» u ploči za konfiguraciju.",
@@ -526,7 +528,9 @@
     "badge": "Oznaka „5 live”",
     "nakedBadge": "Oznaka „5”",
     "withTotalCount": "S ukupnim brojem kanala",
-    "withLiveIcon": "S ukupnim brojem kanala i ikonom uživo/izvan mreže"
+    "withLiveIcon": "S ukupnim brojem kanala i ikonom uživo/izvan mreže",
+    "totalViewers": "Ukupan broj gledatelja",
+    "avatars": "Avatari prvih kanala uživo"
   },
   "icon": {
     "noIcon": "Bez ikone",

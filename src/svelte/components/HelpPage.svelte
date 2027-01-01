@@ -541,6 +541,8 @@ import { api } from '../../browserApi.js';
           <li><b>{$_('counterType.nakedBadge')}</b> — {$_('help.createConfig.badgesNaked')}</li>
           <li><b>{$_('counterType.withTotalCount')}</b> — {$_('help.createConfig.badgesTotal')}</li>
           <li><b>{$_('counterType.withLiveIcon')}</b> — {$_('help.createConfig.badgesLiveIcon')}</li>
+          <li><b>{$_('counterType.totalViewers')}</b> — {$_('help.createConfig.badgesViewers')}</li>
+          <li><b>{$_('counterType.avatars')}</b> — {$_('help.createConfig.badgesAvatars')}</li>
         </ul>
         <p>{$_('help.createConfig.badgesOutro')}</p>
         {@render screenshot($_('help.createConfig.badgesShotAlt'), $_('help.createConfig.badgesShotCaption'), '/assets/screenshots/list-header-badges.png')}

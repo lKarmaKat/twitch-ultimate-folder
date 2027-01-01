@@ -120,13 +120,15 @@
       "iconsShotAlt": "The icon picker",
       "badgesTitle": "Badge",
       "badgesIntro": "The badge on a list header tells you how many of its channels are online, sub-lists included, so you know whether it is worth opening before you open it.",
-      "badgesCount": "Five styles are available:",
+      "badgesCount": "Seven styles are available:",
       "badgesBare": "the number on its own, no decoration.",
       "badgesBadge": "the number followed by « live » in a filled pill.",
       "badgesNaked": "the same pill with the number only.",
       "badgesTotal": "how many are live out of how many the list contains.",
       "badgesLiveIcon": "the same, plus an icon showing the live state.",
-      "badgesOutro": "They all report the same information; what changes is how much room it takes and how loud it looks. Pick the compact ones for a sidebar with many lists, and the detailed ones when you only have a few.",
+      "badgesViewers": "the total number of viewers watching the live channels of the list.",
+      "badgesAvatars": "the pictures of the first three live channels, in the order of the list, followed by the number of live channels.",
+      "badgesOutro": "The first five tell you how many channels are online; what changes is how much room they take. The last two add who is drawing viewers, or how many. Pick the compact ones for a sidebar with many lists, and the detailed ones when you only have a few.",
       "badgesShotCaption": "The five badge styles, side by side.",
       "badgesShotAlt": "The five badge styles side by side",
       "contentIntro": "By default, a list's channels are whatever you place in it by hand. A list can instead become a smartlist: it fills itself automatically from a rule, re-evaluated continuously as channels go live or offline. Pick the rule from the « {source} » option in the configuration panel.",
@@ -526,7 +528,9 @@
     "badge": "Badge “5 live”",
     "nakedBadge": "Badge “5”",
     "withTotalCount": "With total channel count",
-    "withLiveIcon": "With total channel count and live/offline icon"
+    "withLiveIcon": "With total channel count and live/offline icon",
+    "totalViewers": "Total viewers",
+    "avatars": "Avatars of the first live channels"
   },
   "icon": {
     "noIcon": "No icon",

@@ -120,13 +120,15 @@
       "iconsShotAlt": "Wybór ikon",
       "badgesTitle": "Odznaka",
       "badgesIntro": "Odznaka w nagłówku pokazuje, ile kanałów jest online, łącznie z podlistami, więc wiesz, czy warto otwierać.",
-      "badgesCount": "Dostępnych jest pięć stylów:",
+      "badgesCount": "Dostępnych jest siedem stylów:",
       "badgesBare": "sama liczba, bez ozdób.",
       "badgesBadge": "liczba i słowo « live » w wypełnionej pigułce.",
       "badgesNaked": "ta sama pigułka z samą liczbą.",
       "badgesTotal": "ile jest na żywo z całkowitej liczby, którą lista zawiera.",
       "badgesLiveIcon": "to samo plus ikona pokazująca stan na żywo.",
-      "badgesOutro": "Wszystkie podają tę samą informację; różnią się tym, ile zajmują miejsca i jak bardzo rzucają się w oczy. Wybieraj zwarte przy pasku bocznym z wieloma listami, a szczegółowe, gdy masz ich tylko kilka.",
+      "badgesViewers": "łączna liczba widzów oglądających kanały na żywo z listy.",
+      "badgesAvatars": "zdjęcia trzech pierwszych kanałów na żywo w kolejności z listy, a za nimi liczba kanałów na żywo.",
+      "badgesOutro": "Pierwsze pięć pokazuje, ile kanałów jest online; różnią się zajmowanym miejscem. Dwa ostatnie pokazują dodatkowo, kto przyciąga widzów lub ilu ich jest. Wybierz zwarte, gdy na pasku bocznym masz wiele list, a szczegółowe, gdy masz ich tylko kilka.",
       "badgesShotCaption": "Pięć stylów odznaki obok siebie.",
       "badgesShotAlt": "Pięć stylów odznaki obok siebie",
       "contentIntro": "Domyślnie kanały listy to te, które umieszczasz w niej ręcznie. Lista może zamiast tego stać się smartlist: wypełnia się automatycznie według reguły, przeliczanej na bieżąco w miarę jak kanały wchodzą na żywo lub kończą. Wybierz regułę w opcji «{source}» w panelu konfiguracji.",
@@ -526,7 +528,9 @@
     "badge": "Odznaka „5 live”",
     "nakedBadge": "Odznaka „5”",
     "withTotalCount": "Z łączną liczbą kanałów",
-    "withLiveIcon": "Z łączną liczbą kanałów oraz ikoną na żywo/offline"
+    "withLiveIcon": "Z łączną liczbą kanałów oraz ikoną na żywo/offline",
+    "totalViewers": "Łączna liczba widzów",
+    "avatars": "Awatary pierwszych kanałów na żywo"
   },
   "icon": {
     "noIcon": "Bez ikony",

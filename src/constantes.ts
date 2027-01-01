@@ -324,6 +324,12 @@ export const COUNTER_TYPE = [
   }, {
     id: 5,
     name: 'counterType.withLiveIcon'
+  }, {
+    id: 6,
+    name: 'counterType.totalViewers'
+  }, {
+    id: 7,
+    name: 'counterType.avatars'
   }
 ]
 

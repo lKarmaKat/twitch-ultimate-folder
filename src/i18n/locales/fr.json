@@ -120,13 +120,15 @@
       "iconsShotAlt": "Le sélecteur d'icône et le choix de couleur de la barre",
       "badgesTitle": "En savoir plus sur les pastilles d'en-tête",
       "badgesIntro": "La pastille d'un en-tête de liste indique combien de ses chaînes sont en ligne, sous-listes comprises, ce qui vous dit s'il vaut la peine de l'ouvrir avant de l'ouvrir.",
-      "badgesCount": "Cinq styles sont disponibles :",
+      "badgesCount": "Sept styles sont disponibles :",
       "badgesBare": "le nombre seul, sans décoration.",
       "badgesBadge": "le nombre suivi de « live » dans une pastille pleine.",
       "badgesNaked": "la même pastille avec le nombre seul.",
       "badgesTotal": "combien sont en direct sur le total que contient la liste.",
       "badgesLiveIcon": "le même affichage, plus une icône indiquant l'état en direct.",
-      "badgesOutro": "Tous donnent la même information ; ce qui change, c'est la place occupée et la discrétion. Prenez les plus compactes si votre barre latérale compte beaucoup de listes, les plus détaillées si vous n'en avez que quelques-unes.",
+      "badgesViewers": "le nombre total de spectateurs qui regardent les chaînes en direct de la liste.",
+      "badgesAvatars": "la photo des trois premières chaînes en direct, dans l’ordre de la liste, suivie du nombre de chaînes en direct.",
+      "badgesOutro": "Les cinq premiers indiquent combien de chaînes sont en ligne ; ce qui change, c'est la place occupée. Les deux derniers montrent en plus qui attire les spectateurs, ou combien ils sont. Prenez les plus compactes si votre barre latérale compte beaucoup de listes, les plus détaillées si vous n'en avez que quelques-unes.",
       "badgesShotCaption": "Les cinq styles de pastille, côte à côte.",
       "badgesShotAlt": "Les cinq styles de pastille côte à côte",
       "contentIntro": "Par défaut, les chaînes d'une liste sont celles que vous y placez à la main. Une liste peut à la place devenir une smartlist : elle se remplit automatiquement à partir d'une règle, réévaluée en continu à mesure que les chaînes passent en direct ou hors ligne. Choisissez la règle depuis l'option « {source} » du panneau de configuration.",
@@ -526,7 +528,9 @@
     "badge": "Pastille « 5 live »",
     "nakedBadge": "Pastille « 5 »",
     "withTotalCount": "Avec compteur total de chaînes",
-    "withLiveIcon": "Avec compteur total de chaînes et icône live/non live"
+    "withLiveIcon": "Avec compteur total de chaînes et icône live/non live",
+    "totalViewers": "Nombre total de spectateurs",
+    "avatars": "Avatars des premières chaînes en direct"
   },
   "icon": {
     "noIcon": "Aucune icône",

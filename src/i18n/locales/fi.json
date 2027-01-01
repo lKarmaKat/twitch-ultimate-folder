@@ -120,13 +120,15 @@
       "iconsShotAlt": "Kuvakevalitsin",
       "badgesTitle": "Merkki",
       "badgesIntro": "Otsikon merkki kertoo, montako kanavaa on verkossa alilistat mukaan lukien, joten tiedät, kannattaako lista avata.",
-      "badgesCount": "Viisi tyyliä on käytettävissä:",
+      "badgesCount": "Tyylejä on seitsemän:",
       "badgesBare": "pelkkä luku ilman koristeita.",
       "badgesBadge": "luku ja sana « live » täytetyssä pillerissä.",
       "badgesNaked": "sama pilleri pelkällä luvulla.",
       "badgesTotal": "kuinka moni on livenä listan kaikista kanavista.",
       "badgesLiveIcon": "sama, lisäksi live-tilaa osoittava kuvake.",
-      "badgesOutro": "Kaikki kertovat saman tiedon; eroa on siinä, kuinka paljon tilaa se vie ja kuinka voimakkaasti se näkyy. Valitse tiiviit, kun sivupalkissa on paljon listoja, ja yksityiskohtaiset, kun niitä on vain muutama.",
+      "badgesViewers": "listan live-kanavia katsovien katsojien kokonaismäärä.",
+      "badgesAvatars": "kolmen ensimmäisen live-kanavan kuvat listan järjestyksessä ja niiden perässä live-kanavien määrä.",
+      "badgesOutro": "Viisi ensimmäistä kertovat, montako kanavaa on linjoilla; ne eroavat viemänsä tilan suhteen. Kaksi viimeistä näyttävät lisäksi, kuka vetää katsojia tai montako heitä on. Valitse tiiviit, jos sivupalkissa on paljon listoja, ja yksityiskohtaiset, jos niitä on vain muutama.",
       "badgesShotCaption": "Viisi merkkityyliä vierekkäin.",
       "badgesShotAlt": "Viisi merkkityyliä vierekkäin",
       "contentIntro": "Oletuksena listan kanavat ovat ne, jotka asetat siihen käsin. Listasta voi sen sijaan tulla smartlist: se täyttyy automaattisesti säännön perusteella, jota arvioidaan jatkuvasti uudelleen kanavien mennessä liveen tai poistuessa. Valitse sääntö asetuspaneelin kohdasta ”{source}”.",
@@ -526,7 +528,9 @@
     "badge": "Merkki ”5 live”",
     "nakedBadge": "Merkki ”5”",
     "withTotalCount": "Kanavien kokonaismäärällä",
-    "withLiveIcon": "Kanavien kokonaismäärällä sekä live/offline-kuvakkeella"
+    "withLiveIcon": "Kanavien kokonaismäärällä sekä live/offline-kuvakkeella",
+    "totalViewers": "Katsojia yhteensä",
+    "avatars": "Ensimmäisten live-kanavien avatarit"
   },
   "icon": {
     "noIcon": "Ei kuvaketta",

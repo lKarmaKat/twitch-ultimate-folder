@@ -9,7 +9,7 @@
     import { ICON_NONE } from './icons/index';
     import SortIndicatorIcon from './icons/SortIndicatorIcon.svelte';
     import CounterType from './CounterType.svelte';
-	import { hasVisibleContent, hasShownContent, countChannels } from '../listVisibility.js';
+	import { hasVisibleContent, hasShownContent, countChannels, getLiveChannels } from '../listVisibility.js';
 	import EmptyPanel from './EmptyPanel.svelte';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
 	import { effectiveLayout, showsDirectChannels, getPlacedChannelIds } from '../layoutRules';
@@ -218,6 +218,7 @@
 	let channelsCounters = $derived(countsFor(listId));
 	let liveChannelsCounter = $derived(channelsCounters.live);
 	let totalChannelsCount = $derived(channelsCounters.total);
+	let liveChannels = $derived(getLiveChannels(configManager, listId, activeCategory?.id ?? null));
 
 	let childListIds = $derived(
 		(configManager.selectedConfig[listId]?.items ?? [])
@@ -438,7 +439,7 @@
 						</button>
 					{/each}
 					<span class="tab-total">
-						<CounterType counter={liveChannelsCounter} totalChannels={totalChannelsCount} viewerCountType={type.viewerCountType} />
+						<CounterType counter={liveChannelsCounter} totalChannels={totalChannelsCount} {liveChannels} viewerCountType={type.viewerCountType} />
 					</span>
 				</div>
 			{:else}
@@ -467,7 +468,7 @@
 							</button>
 						</span>
 					{/if}
-					<CounterType counter={liveChannelsCounter} totalChannels={totalChannelsCount} viewerCountType={type.viewerCountType} />
+					<CounterType counter={liveChannelsCounter} totalChannels={totalChannelsCount} {liveChannels} viewerCountType={type.viewerCountType} />
 				</div>
 			{/if}
 			{#if autoRotate}
@@ -829,6 +830,9 @@
 		gap: 0.3em;
 		width: auto;
 		padding-right: 4px;
+	}
+	.right:has(:global(.with-avatars)) {
+		margin-block: -0.25em;
 	}
 	/* Chevrons and rank welded into one pill: no gaps to pay for, and the
 	   negative block margin borrows the header padding so narrow buttons keep

@@ -120,13 +120,15 @@
       "iconsShotAlt": "Ikonvelgeren",
       "badgesTitle": "Merke",
       "badgesIntro": "Merket i en overskrift viser hvor mange kanaler som er tilkoblet, underlister medregnet, så du vet om den er verdt å åpne.",
-      "badgesCount": "Fem stiler er tilgjengelige:",
+      "badgesCount": "Sju stiler er tilgjengelige:",
       "badgesBare": "tallet alene, uten pynt.",
       "badgesBadge": "antallet fulgt av « live » i en fylt pille.",
       "badgesNaked": "den samme pillen med bare antallet.",
       "badgesTotal": "hvor mange som er direkte av hvor mange listen inneholder.",
       "badgesLiveIcon": "det samme, pluss et ikon som viser direktestatusen.",
-      "badgesOutro": "Alle gir samme informasjon; det som endrer seg, er hvor mye plass det tar og hvor mye det skiller seg ut. Velg de kompakte for et sidefelt med mange lister, og de detaljerte når du bare har noen få.",
+      "badgesViewers": "det totale antallet seere på livekanalene i listen.",
+      "badgesAvatars": "bildene til de tre første livekanalene, i listens rekkefølge, etterfulgt av antall livekanaler.",
+      "badgesOutro": "De fem første viser hvor mange kanaler som er pålogget; forskjellen er hvor mye plass de tar. De to siste viser i tillegg hvem som trekker seere, eller hvor mange de er. Velg de kompakte for et sidefelt med mange lister, og de detaljerte når du bare har noen få.",
       "badgesShotCaption": "De fem merkestilene side om side.",
       "badgesShotAlt": "De fem merkestilene side om side",
       "contentIntro": "Som standard er kanalene i en liste de du plasserer der for hånd. En liste kan i stedet bli en smartlist: den fylles automatisk fra en regel, som vurderes på nytt fortløpende etter hvert som kanaler går direkte eller frakoblet. Velg regelen fra alternativet «{source}» i konfigurasjonspanelet.",
@@ -526,7 +528,9 @@
     "badge": "Merke «5 live»",
     "nakedBadge": "Merke «5»",
     "withTotalCount": "Med totalt antall kanaler",
-    "withLiveIcon": "Med totalt antall kanaler og direkte/offline-ikon"
+    "withLiveIcon": "Med totalt antall kanaler og direkte/offline-ikon",
+    "totalViewers": "Totalt antall seere",
+    "avatars": "Avatarer for de første livekanalene"
   },
   "icon": {
     "noIcon": "Ingen ikon",

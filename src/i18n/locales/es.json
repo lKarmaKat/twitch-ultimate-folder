@@ -120,13 +120,15 @@
       "iconsShotAlt": "El selector de iconos",
       "badgesTitle": "Insignia",
       "badgesIntro": "La insignia de un encabezado indica cuántos de sus canales están en línea, incluidas las sublistas, para saber si merece la pena abrirla.",
-      "badgesCount": "Hay cinco estilos disponibles:",
+      "badgesCount": "Hay siete estilos disponibles:",
       "badgesBare": "el número solo, sin adorno.",
       "badgesBadge": "el número seguido de « live » en una pastilla rellena.",
       "badgesNaked": "la misma pastilla solo con el número.",
       "badgesTotal": "cuántos están en directo del total que contiene la lista.",
       "badgesLiveIcon": "lo mismo, más un icono que indica el estado en directo.",
-      "badgesOutro": "Todos dan la misma información; lo que cambia es el espacio que ocupan y lo llamativos que resultan. Elige los compactos para una barra lateral con muchas listas, y los detallados cuando solo tengas unas pocas.",
+      "badgesViewers": "el número total de espectadores que ven los canales en directo de la lista.",
+      "badgesAvatars": "las fotos de los tres primeros canales en directo, en el orden de la lista, seguidas del número de canales en directo.",
+      "badgesOutro": "Los cinco primeros indican cuántos canales están en línea; lo que cambia es el espacio que ocupan. Los dos últimos muestran además quién atrae espectadores, o cuántos son. Elige los compactos si tu barra lateral tiene muchas listas, y los detallados si solo tienes unas pocas.",
       "badgesShotCaption": "Los cinco estilos de insignia, uno junto a otro.",
       "badgesShotAlt": "Los cinco estilos de insignia uno junto a otro",
       "contentIntro": "Por defecto, los canales de una lista son los que colocas en ella a mano. Una lista puede, en cambio, convertirse en una smartlist: se rellena automáticamente a partir de una regla, reevaluada continuamente a medida que los canales se conectan o desconectan. Elige la regla en la opción «{source}» del panel de configuración.",
@@ -526,7 +528,9 @@
     "badge": "Insignia «5 live»",
     "nakedBadge": "Insignia «5»",
     "withTotalCount": "Con el total de canales",
-    "withLiveIcon": "Con el total de canales e icono de en directo/desconectado"
+    "withLiveIcon": "Con el total de canales e icono de en directo/desconectado",
+    "totalViewers": "Total de espectadores",
+    "avatars": "Avatares de los primeros canales en directo"
   },
   "icon": {
     "noIcon": "Sin icono",

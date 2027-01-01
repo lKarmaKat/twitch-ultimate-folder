@@ -1,5 +1,5 @@
 import * as CST from '../../../src/constantes';
-import { countChannels, hasAlwaysShownList, hasShownContent } from '../../../src/svelte/listVisibility';
+import { countChannels, getLiveChannels, hasAlwaysShownList, hasShownContent } from '../../../src/svelte/listVisibility';
 
 const channel = (id: number) => ({ id: `item${id}`, channel_id: id });
 const sub = (id: number) => ({ id, type: CST.TYPE_LIST });
@@ -31,6 +31,31 @@ describe('countChannels', () => {
 	it('adds "All other channels" to the channels of the list holding it', () => {
 		const config = { rootList: list([sub(1)]), 1: list([channel(1), channel(CST.ALL_OTHER_CHANNELS)]) };
 		expect(countChannels(manager(config, [1, 2]), '1')).toEqual({ live: 2, total: 5 });
+	});
+});
+
+describe('getLiveChannels', () => {
+	it('gathers the live channels of sub-lists, each one once', () => {
+		const config = { rootList: list([sub(1)]), 1: list([channel(1), sub(2)]), 2: list([channel(1), channel(2), channel(3)]) };
+		const found = getLiveChannels(manager(config, [1, 2]), '1');
+		expect(found.map(ch => ch.channel_id).sort()).toEqual([1, 2]);
+	});
+});
+
+describe('getLiveChannels order', () => {
+	const viewers: Record<number, number> = { 1: 10, 2: 30, 3: 20 };
+	const names: Record<number, string> = { 1: 'b', 2: 'c', 3: 'a' };
+	const order = (sort: number) => {
+		const config = { rootList: list([sub(1)]), 1: { ...list([channel(1), channel(2), channel(3)]), sort } };
+		const base = manager(config, [1, 2, 3]);
+		base.channelsPickRef.forEach((ch: any) => Object.assign(ch, { viewer_count: viewers[ch.channel_id], channel_name: names[ch.channel_id] }));
+		return getLiveChannels(base, '1').map(ch => ch.channel_id);
+	};
+
+	it('follows the sort of the list', () => {
+		expect(order(CST.CUSTOM_SORT)).toEqual([1, 2, 3]);
+		expect(order(CST.VIEWER_SORT)).toEqual([2, 3, 1]);
+		expect(order(CST.ALPHA_SORT)).toEqual([3, 1, 2]);
 	});
 });
 

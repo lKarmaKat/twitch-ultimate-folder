@@ -120,13 +120,15 @@
       "iconsShotAlt": "Ikonväljaren",
       "badgesTitle": "Badge",
       "badgesIntro": "Badgen i en rubrik visar hur många kanaler som är online, underlistor inräknade, så du vet om den är värd att öppna.",
-      "badgesCount": "Fem stilar finns:",
+      "badgesCount": "Sju stilar finns att välja på:",
       "badgesBare": "enbart siffran, utan utsmyckning.",
       "badgesBadge": "antalet följt av « live » i en fylld pill.",
       "badgesNaked": "samma pill med bara antalet.",
       "badgesTotal": "hur många som är live av hur många listan innehåller.",
       "badgesLiveIcon": "samma sak, plus en ikon som visar livestatusen.",
-      "badgesOutro": "Alla ger samma information; det som skiljer är hur mycket plats den tar och hur mycket den syns. Välj de kompakta för ett sidofält med många listor, och de detaljerade när du bara har några få.",
+      "badgesViewers": "det totala antalet tittare på listans livekanaler.",
+      "badgesAvatars": "bilderna för de tre första livekanalerna, i listans ordning, följda av antalet livekanaler.",
+      "badgesOutro": "De fem första visar hur många kanaler som är online; det som skiljer är hur mycket plats de tar. De två sista visar dessutom vem som lockar tittare, eller hur många de är. Välj de kompakta för ett sidofält med många listor och de detaljerade när du bara har några få.",
       "badgesShotCaption": "De fem badge-stilarna sida vid sida.",
       "badgesShotAlt": "De fem badge-stilarna sida vid sida",
       "contentIntro": "Som standard är en listas kanaler de du placerar i den för hand. En lista kan i stället bli en smartlist: den fyller sig själv utifrån en regel, som räknas om löpande allteftersom kanaler går live eller slutar sända. Välj regeln i alternativet ”{source}” i konfigurationspanelen.",
@@ -526,7 +528,9 @@
     "badge": "Badge ”5 live”",
     "nakedBadge": "Badge ”5”",
     "withTotalCount": "Med totalt antal kanaler",
-    "withLiveIcon": "Med totalt antal kanaler och live/offline-ikon"
+    "withLiveIcon": "Med totalt antal kanaler och live/offline-ikon",
+    "totalViewers": "Totalt antal tittare",
+    "avatars": "Avatarer för de första livekanalerna"
   },
   "icon": {
     "noIcon": "Ingen ikon",

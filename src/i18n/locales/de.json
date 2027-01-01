@@ -120,13 +120,15 @@
       "iconsShotAlt": "Die Symbolauswahl",
       "badgesTitle": "Badge",
       "badgesIntro": "Das Badge einer Kopfzeile zeigt, wie viele ihrer Kanäle online sind, Unterlisten eingeschlossen, damit Sie wissen, ob sich das Öffnen lohnt.",
-      "badgesCount": "Fünf Stile stehen zur Verfügung:",
+      "badgesCount": "Sieben Stile stehen zur Auswahl:",
       "badgesBare": "die Zahl allein, ohne Verzierung.",
       "badgesBadge": "die Zahl mit « live » in einer gefüllten Pille.",
       "badgesNaked": "dieselbe Pille nur mit der Zahl.",
       "badgesTotal": "wie viele live sind, von wie vielen die Liste enthält.",
       "badgesLiveIcon": "dasselbe, plus ein Symbol, das den Live-Status anzeigt.",
-      "badgesOutro": "Alle geben dieselbe Information wieder; was sich ändert, ist der benötigte Platz und wie auffällig sie wirken. Nehmen Sie die kompakten für eine Seitenleiste mit vielen Listen und die ausführlichen, wenn Sie nur wenige haben.",
+      "badgesViewers": "die Gesamtzahl der Zuschauer der Live-Kanäle in der Liste.",
+      "badgesAvatars": "die Bilder der ersten drei Live-Kanäle in der Reihenfolge der Liste, gefolgt von der Anzahl der Live-Kanäle.",
+      "badgesOutro": "Die ersten fünf zeigen, wie viele Kanäle online sind; sie unterscheiden sich im Platzbedarf. Die letzten beiden zeigen außerdem, wer Zuschauer anzieht oder wie viele es sind. Wähle die kompakten für eine Seitenleiste mit vielen Listen und die ausführlichen, wenn du nur wenige hast.",
       "badgesShotCaption": "Die fünf Badge-Stile nebeneinander.",
       "badgesShotAlt": "Die fünf Badge-Stile nebeneinander",
       "contentIntro": "Standardmäßig sind die Kanäle einer Liste genau die, die Sie von Hand hineinlegen. Eine Liste kann stattdessen zur Smartlist werden: Sie füllt sich automatisch anhand einer Regel, die fortlaufend neu ausgewertet wird, während Kanäle live oder offline gehen. Wählen Sie die Regel über die Option „{source}“ im Konfigurationsfeld.",
@@ -526,7 +528,9 @@
     "badge": "Badge „5 live“",
     "nakedBadge": "Badge „5“",
     "withTotalCount": "Mit Gesamtzahl der Kanäle",
-    "withLiveIcon": "Mit Gesamtzahl der Kanäle und Live/Offline-Symbol"
+    "withLiveIcon": "Mit Gesamtzahl der Kanäle und Live/Offline-Symbol",
+    "totalViewers": "Gesamtzahl der Zuschauer",
+    "avatars": "Avatare der ersten Live-Kanäle"
   },
   "icon": {
     "noIcon": "Kein Symbol",

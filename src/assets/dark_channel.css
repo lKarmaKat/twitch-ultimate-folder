@@ -53,6 +53,13 @@
     background: rgba(173, 173, 184, 0.16);
     color: rgb(173, 173, 184);
 }
+#display-container.dark .list-header .avatar {
+    box-shadow: 0 0 0 1.5px #26262c;
+}
+
+#display-container.dark .list-header:hover .avatar {
+    box-shadow: 0 0 0 1.5px #46464f;
+}
 #display-container.dark .nolive-icon svg {
     fill: rgb(173, 173, 184);
 }
@@ -178,6 +185,13 @@
 #display-container.light .list-header .badge.no-live {
     background: rgba(83, 83, 95, 0.13);
     color: rgb(83, 83, 95);
+}
+#display-container.light .list-header .avatar {
+    box-shadow: 0 0 0 1.5px #efeff1;
+}
+
+#display-container.light .list-header:hover .avatar {
+    box-shadow: 0 0 0 1.5px #dcdcde;
 }
 #display-container.light .nolive-icon svg {
     fill: rgb(83, 83, 95);

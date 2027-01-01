@@ -120,13 +120,15 @@
       "iconsShotAlt": "Il selettore di icone",
       "badgesTitle": "Badge",
       "badgesIntro": "Il badge di un'intestazione indica quanti canali sono online, sottoliste comprese, così sai se vale la pena aprirla.",
-      "badgesCount": "Sono disponibili cinque stili:",
+      "badgesCount": "Sono disponibili sette stili:",
       "badgesBare": "il numero da solo, senza decorazioni.",
       "badgesBadge": "il numero seguito da « live » in una pillola piena.",
       "badgesNaked": "la stessa pillola con il solo numero.",
       "badgesTotal": "quanti sono in diretta sul totale che la lista contiene.",
       "badgesLiveIcon": "lo stesso, più un'icona che indica lo stato in diretta.",
-      "badgesOutro": "Tutti danno la stessa informazione; ciò che cambia è lo spazio occupato e quanto si fanno notare. Scegli quelli compatti per una barra laterale con molte liste, e quelli dettagliati quando ne hai solo poche.",
+      "badgesViewers": "il numero totale di spettatori che guardano i canali live della lista.",
+      "badgesAvatars": "le immagini dei primi tre canali live, nell’ordine della lista, seguite dal numero di canali live.",
+      "badgesOutro": "I primi cinque indicano quanti canali sono online; cambia lo spazio che occupano. Gli ultimi due mostrano anche chi attira spettatori, o quanti sono. Scegli quelli compatti per una barra laterale con molte liste e quelli dettagliati se ne hai poche.",
       "badgesShotCaption": "I cinque stili di badge, affiancati.",
       "badgesShotAlt": "I cinque stili di badge affiancati",
       "contentIntro": "Per impostazione predefinita, i canali di una lista sono quelli che ci metti a mano. Una lista può invece diventare una smartlist: si riempie automaticamente in base a una regola, rivalutata di continuo mentre i canali vanno in diretta o si scollegano. Scegli la regola dall'opzione «{source}» nel pannello di configurazione.",
@@ -526,7 +528,9 @@
     "badge": "Badge «5 live»",
     "nakedBadge": "Badge «5»",
     "withTotalCount": "Con conteggio totale dei canali",
-    "withLiveIcon": "Con conteggio totale dei canali e icona live/offline"
+    "withLiveIcon": "Con conteggio totale dei canali e icona live/offline",
+    "totalViewers": "Spettatori totali",
+    "avatars": "Avatar dei primi canali live"
   },
   "icon": {
     "noIcon": "Nessuna icona",

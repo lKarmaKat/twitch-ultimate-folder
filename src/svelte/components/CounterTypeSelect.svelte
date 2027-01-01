@@ -8,6 +8,12 @@
 
     const LIVE_CHANNELS_IN_LIST = 16; // dummy value for the preview
     const TOTAL_CHANNELS_IN_LIST = 42;
+    const previewAvatar = color => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="${color}"/><g fill="#fff"><circle cx="12" cy="9" r="4.5"/><ellipse cx="12" cy="23" rx="8.5" ry="8"/></g></svg>`)}`;
+    const LIVE_CHANNELS_PREVIEW = [
+        { channel_id: 1, channel_name: '', viewer_count: 9800, profile_image_url: previewAvatar('#e2574c') },
+        { channel_id: 2, channel_name: '', viewer_count: 2600, profile_image_url: previewAvatar('#3d8bd4') },
+        { channel_id: 3, channel_name: '', viewer_count: 900, profile_image_url: previewAvatar('#4caf50') }
+    ];
 
     const uid = $props.id();
     let selected = $derived(CST.COUNTER_TYPE.find(o => o.id === value));
@@ -32,6 +38,7 @@
             {#if value !== ""}<CounterType
                                 counter={LIVE_CHANNELS_IN_LIST}
                                 totalChannels={TOTAL_CHANNELS_IN_LIST}
+                                liveChannels={LIVE_CHANNELS_PREVIEW}
                                 viewerCountType={value} />{/if}
         </span>
         <span class="label">{selected ? $_(selected.name) : $_('common.none')}</span>
@@ -55,6 +62,7 @@
                     <span class="preview"><CounterType
                                             counter={LIVE_CHANNELS_IN_LIST}
                                             totalChannels={TOTAL_CHANNELS_IN_LIST}
+                                            liveChannels={LIVE_CHANNELS_PREVIEW}
                                             viewerCountType={opt.id} /></span>
                     <span class="label">{$_(opt.name)}</span>
                 </button>

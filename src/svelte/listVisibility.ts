@@ -24,37 +24,85 @@ export function hasAnyChannel(configManager: any, listId: string): boolean {
 	return false;
 }
 
-export function countChannels(configManager: any, listId: string, categoryId: string | null = null): { live: number, total: number } {
+function getOwnChannelIds(configManager: any, listId: string, categoryId: string | null = null): Set<any> {
 	const config = configManager.selectedConfig;
 	const list = config[listId];
+
+	if (list?.source && list.source.kind !== CST.SOURCE_KIND_MANUAL) {
+		return new Set(getSmartMatchedChannels(configManager, listId, categoryId).map(ch => ch.channel_id));
+	}
+
+	const ids = getShownChannelIds(config, listId);
+	if (ids.delete(CST.ALL_OTHER_CHANNELS)) {
+		const placed = getPlacedChannelIds(config);
+		for (const ch of configManager.channelsPickRef) {
+			if (!placed.has(ch.channel_id)) ids.add(ch.channel_id);
+		}
+	}
+	return ids;
+}
+
+function getSubListIds(configManager: any, listId: string): string[] {
+	return (configManager.selectedConfig[listId]?.items ?? [])
+		.filter((item: any) => item.type === CST.TYPE_LIST)
+		.map((item: any) => item.id);
+}
+
+export function countChannels(configManager: any, listId: string, categoryId: string | null = null): { live: number, total: number } {
 	let live = 0;
 	let total = 0;
 
-	if (list?.source && list.source.kind !== CST.SOURCE_KIND_MANUAL) {
-		const matched = getSmartMatchedChannels(configManager, listId, categoryId);
-		live = matched.filter(ch => ch.isLive).length;
-		total = matched.length;
-	} else {
-		const ids = getShownChannelIds(config, listId);
-		if (ids.delete(CST.ALL_OTHER_CHANNELS)) {
-			const placed = getPlacedChannelIds(config);
-			for (const ch of configManager.channelsPickRef) {
-				if (!placed.has(ch.channel_id)) ids.add(ch.channel_id);
-			}
-		}
-		for (const id of ids) {
-			if (configManager.getChannel(id)) total++;
-			if (configManager.getLiveChannel(id)) live++;
-		}
+	for (const id of getOwnChannelIds(configManager, listId, categoryId)) {
+		if (configManager.getChannel(id)) total++;
+		if (configManager.getLiveChannel(id)) live++;
 	}
 
-	for (const item of list?.items ?? []) {
-		if (item.type !== CST.TYPE_LIST) continue;
-		const sub = countChannels(configManager, item.id);
+	for (const subListId of getSubListIds(configManager, listId)) {
+		const sub = countChannels(configManager, subListId);
 		live += sub.live;
 		total += sub.total;
 	}
 	return { live, total };
+}
+
+function sortLikeRows(channels: any[], sort: number): any[] {
+	if (sort === CST.VIEWER_SORT) return [...channels].sort((a, b) => b.viewer_count - a.viewer_count);
+	if (sort === CST.ALPHA_SORT) return [...channels].sort((a, b) => ('' + a.channel_name).localeCompare(b.channel_name));
+	return channels;
+}
+
+/** Live channels of a list and its sub-lists, each one once, in the order its rows show them. */
+export function getLiveChannels(configManager: any, listId: string, categoryId: string | null = null, found = new Map<any, any>()): any[] {
+	const config = configManager.selectedConfig;
+	const list = config[listId];
+	const automatic = !!list?.source && list.source.kind !== CST.SOURCE_KIND_MANUAL;
+	const storedSort = list?.sort ?? CST.CUSTOM_SORT;
+	const sort = automatic && storedSort === CST.CUSTOM_SORT ? CST.VIEWER_SORT : storedSort;
+
+	const toLive = (ids: any[]) => ids.map(id => configManager.getLiveChannel(id)).filter(Boolean);
+	const add = (channels: any[]) => channels.forEach(channel => found.set(channel.channel_id, channel));
+
+	const ownIds = [...getOwnChannelIds(configManager, listId, categoryId)];
+	if (automatic || sort !== CST.CUSTOM_SORT) {
+		const direct = new Set((list?.items ?? []).map((item: any) => item.channel_id));
+		add(sortLikeRows(toLive(automatic ? ownIds : ownIds.filter(id => direct.has(id))), sort));
+	}
+
+	const shown = new Set(ownIds);
+	for (const item of list?.items ?? []) {
+		if (item.type === CST.TYPE_LIST) {
+			getLiveChannels(configManager, item.id, null, found);
+		} else if (automatic) {
+			continue;
+		} else if (item.channel_id < 0) {
+			const placed = getPlacedChannelIds(config);
+			const others = configManager.channelsPickRef.filter((ch: any) => ch.isLive && !placed.has(ch.channel_id));
+			add(sortLikeRows(others, item.sort ?? CST.VIEWER_SORT));
+		} else if (sort === CST.CUSTOM_SORT && shown.has(item.channel_id)) {
+			add(toLive([item.channel_id]));
+		}
+	}
+	return [...found.values()];
 }
 
 /** An empty list still has a header to show when it is flagged "show even if offline". */
