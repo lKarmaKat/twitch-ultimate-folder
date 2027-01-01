@@ -58,6 +58,13 @@ export function canDropInto(config: any, targetId: string, item: any): boolean {
 	return allowsDirectChannels(target);
 }
 
+export function applyLayout(list: any, next: number): void {
+	const previous = list.type.layout;
+	list.type.layout = next;
+	if (next === CST.LIST_LAYOUT_DOCK) list.type[CST.TYPE_HEADLESS] = true;
+	else if (previous === CST.LIST_LAYOUT_DOCK) list.type[CST.TYPE_HEADLESS] = false;
+}
+
 /** Layout given to a sub-list created inside `parent`, or null when it can hold none. */
 export function newSubListLayout(parent: any): number | null {
 	const parentLayout = effectiveLayout(parent);

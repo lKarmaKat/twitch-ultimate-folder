@@ -2,7 +2,7 @@ import * as CST from '../../../src/constantes';
 import {
 	allowsDirectChannels, canDropInto, countDirectChannels, effectiveLayout, getPlacedChannelIds,
 	isSubLayoutAllowed, layoutRefusal, newSubListLayout, removeDirectChannels, sourceKindRefusal,
-	getShownChannelIds, showsDirectChannels, switchToManualContent
+	getShownChannelIds, showsDirectChannels, switchToManualContent, applyLayout
 } from '../../../src/svelte/layoutRules';
 
 const {
@@ -207,5 +207,24 @@ describe('switching an automatic list back to manual', () => {
 		const config = { rootList: list(ROWS, [sub(1)]), 1: list(DOCK, [sub(2)]), 2: smart(GRID) };
 		switchToManualContent(config, '2');
 		expect(config[2].type.layout).toBe(GRID);
+	});
+});
+
+describe('changing layout', () => {
+	const headlessAfter = (from: number, to: number, headless: boolean) => {
+		const target: any = { type: { layout: from, headless, maxItems: 4 } };
+		applyLayout(target, to);
+		expect(target.type.maxItems).toBe(4);
+		return target.type.headless;
+	};
+
+	it('removes the header on entering Dock and restores it on leaving', () => {
+		expect(headlessAfter(ROWS, DOCK, false)).toBe(true);
+		for (const next of [ROWS, GRID, COLUMNS, FLYOUT, TABS]) expect(headlessAfter(DOCK, next, true)).toBe(false);
+	});
+
+	it('keeps "No header" between other layouts', () => {
+		expect(headlessAfter(GRID, ROWS, true)).toBe(true);
+		expect(headlessAfter(ROWS, GRID, false)).toBe(false);
 	});
 });

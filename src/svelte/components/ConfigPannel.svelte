@@ -11,7 +11,7 @@
     import SourceRuleEditor from "./SourceRuleEditor.svelte";
     import { applyListDefaults } from '../configSnapshot.js';
     import { confirmRequest } from '../event.svelte.js';
-    import { effectiveLayout, layoutRefusal, allowsDirectChannels, countDirectChannels, removeDirectChannels } from '../layoutRules';
+    import { effectiveLayout, layoutRefusal, allowsDirectChannels, countDirectChannels, removeDirectChannels, applyLayout } from '../layoutRules';
     import { refusalText } from '../refusalText.js';
 
     let { configManager } = $props();
@@ -39,12 +39,6 @@
             || listConfig?.type.layout === CST.LIST_LAYOUT_SPLIT)
         && listConfig?.type[CST.TYPE_HEADLESS]
     );
-    function applyLayout(list, next) {
-        list.type.layout = next;
-        if (next === CST.LIST_LAYOUT_DOCK) list.type[CST.TYPE_HEADLESS] = true;
-        else if (next === CST.LIST_LAYOUT_STACK) list.type[CST.TYPE_HEADLESS] = false;
-    }
-
     function requestLayout(next) {
         const listId = listeId;
         if (layoutRefusal(configManager.selectedConfig, listId, next)) return;
