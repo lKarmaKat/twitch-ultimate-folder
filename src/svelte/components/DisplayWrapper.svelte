@@ -7,7 +7,7 @@
   import EmptyConfig from './EmptyConfig.svelte';
   import NeedToConnect from './NeedToConnect.svelte';
   import { alignmentLeft, skinModern, flyoutSide, portConnected } from '../event.svelte.js';
-  import { hasAnyChannel, hasVisibleContent } from '../listVisibility.js';
+  import { hasAnyChannel, hasVisibleContent, hasAlwaysShownList } from '../listVisibility.js';
   import PortDisconnected from './PortDisconnected.svelte';
   import { applyLocale } from '../../i18n/index.js';
   import { readTwitchDark, watchTwitchTheme } from '../twitchTheme.js';
@@ -98,10 +98,10 @@
   let localePort = new PortConnector(localeCb, 'locale');
 
 
-  // No channel anywhere in the tree: the user configured nothing.
+  // No channel anywhere in the tree and no header to show: the user configured nothing.
   let configEmpty = $derived.by(() => {
     if (!configManager?.selectedConfig) return false;
-    return !hasAnyChannel(configManager, 'rootList');
+    return !hasAnyChannel(configManager, 'rootList') && !hasAlwaysShownList(configManager, 'rootList');
   })
 
   let noLiveChannels = $derived.by(() => {

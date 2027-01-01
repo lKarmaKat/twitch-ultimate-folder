@@ -1,5 +1,5 @@
 import * as CST from '../../../src/constantes';
-import { countChannels } from '../../../src/svelte/listVisibility';
+import { countChannels, hasAlwaysShownList } from '../../../src/svelte/listVisibility';
 
 const channel = (id: number) => ({ id: `item${id}`, channel_id: id });
 const sub = (id: number) => ({ id, type: CST.TYPE_LIST });
@@ -31,5 +31,20 @@ describe('countChannels', () => {
 	it('adds "All other channels" to the channels of the list holding it', () => {
 		const config = { rootList: list([sub(1)]), 1: list([channel(1), channel(CST.ALL_OTHER_CHANNELS)]) };
 		expect(countChannels(manager(config, [1, 2]), '1')).toEqual({ live: 2, total: 5 });
+	});
+});
+
+describe('hasAlwaysShownList', () => {
+	const flagged = { [CST.SHOW_EVEN_IF_NO_LIVE]: true };
+
+	it('finds an empty list flagged "always show", at any depth', () => {
+		const config = { rootList: list([sub(1)]), 1: list([sub(2)]), 2: list([], CST.LIST_LAYOUT_STACK, flagged) };
+		expect(hasAlwaysShownList(manager(config, []), 'rootList')).toBe(true);
+	});
+
+	it('ignores the root list and lists that have no header to show', () => {
+		const hidden = { items: [], behavior: flagged, type: { layout: CST.LIST_LAYOUT_STACK, [CST.TYPE_HEADLESS]: true } };
+		const config = { rootList: list([sub(1), sub(2)], CST.LIST_LAYOUT_STACK, flagged), 1: list(), 2: hidden };
+		expect(hasAlwaysShownList(manager(config, []), 'rootList')).toBe(false);
 	});
 });

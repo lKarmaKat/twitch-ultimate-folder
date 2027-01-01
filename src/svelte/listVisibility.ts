@@ -1,6 +1,7 @@
 import * as CST from '../constantes';
 import { getSmartMatchedChannels } from './smartList';
 import { showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from './layoutRules';
+import { isHeadless } from './panelRules';
 
 /**
  * Does the config hold at least one channel anywhere in the tree? Tells
@@ -54,6 +55,17 @@ export function countChannels(configManager: any, listId: string, categoryId: st
 		total += sub.total;
 	}
 	return { live, total };
+}
+
+/** An empty list still has a header to show when it is flagged "show even if offline". */
+export function hasAlwaysShownList(configManager: any, listId: string): boolean {
+	const config = configManager?.selectedConfig;
+	return (config?.[listId]?.items ?? []).some((item: any) => {
+		if (item.type !== CST.TYPE_LIST) return false;
+		const child = config[item.id];
+		return (!!child?.behavior?.[CST.SHOW_EVEN_IF_NO_LIVE] && !isHeadless(child))
+			|| hasAlwaysShownList(configManager, item.id);
+	});
 }
 
 /**
