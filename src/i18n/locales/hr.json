@@ -252,7 +252,10 @@
     "deleteListPrompt": "Izbrisati popis „{name}” i sav njegov sadržaj?",
     "delete": "Izbriši",
     "clearListPrompt": "Automatsko pravilo samo popunjava popis: kanali, podpopisi i razdjelnici s popisa „{name}” bit će uklonjeni. Nastaviti?",
-    "clearList": "Ukloni sadržaj"
+    "clearList": "Ukloni sadržaj",
+    "closePrompt": "Imate nespremljene promjene. Zatvoriti bez spremanja?",
+    "closeWithoutSaving": "Zatvori bez spremanja",
+    "saved": "Spremljeno"
   },
   "configPannel": {
     "listName": "Naziv popisa",

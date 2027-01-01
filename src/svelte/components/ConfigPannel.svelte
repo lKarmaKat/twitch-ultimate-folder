@@ -9,7 +9,7 @@
     import CounterTypeSelect from "./CounterTypeSelect.svelte";
     import SortSelect from "./SortSelect.svelte";
     import SourceRuleEditor from "./SourceRuleEditor.svelte";
-    import { ICON_NONE } from './icons/index.js';
+    import { applyListDefaults } from '../configSnapshot.js';
 
     let { configManager } = $props();
     let listeId;
@@ -47,27 +47,8 @@
         listeId = configChangeEvent.current;
         if (listeId) {
             listConfig = configManager.selectedConfig[listeId];
-            // Configs saved before these options existed have no key to bind on
-            for (const opt of CST.STYLE_OPTIONS) {
-                let group = listConfig?.style?.[opt.group];
-                if (group && group[opt.key] === undefined) group[opt.key] = false;
-            }
-            if (listConfig?.type && listConfig.type.height === undefined) listConfig.type.height = CST.HEADER_HEIGHT_MEDIUM;
-            for (const opt of CST.TYPE_OPTIONS) {
-                if (listConfig?.type && listConfig.type[opt.key] === undefined) listConfig.type[opt.key] = false;
-            }
-            if (listConfig?.type) {
-                if (listConfig.type.layout === undefined) listConfig.type.layout = CST.LIST_LAYOUT_STACK;
-                if (listConfig.type.columns === undefined) listConfig.type.columns = 2;
-                if (listConfig.type.maxItems === undefined) listConfig.type.maxItems = 0;
-            }
-            if (listConfig && listConfig.source === undefined) listConfig.source = CST.createDefaultSource();
-            let item = listConfig?.items?.find(i => i.channel_id === CST.ALL_OTHER_CHANNELS);
-            if (item && item.sort === undefined) item.sort = CST.ALPHA_SORT;
-            if (item && item.type === undefined) item.type = CST.ALL_OTHER_HEADER_NONE;
-            if (item && item.height === undefined) item.height = CST.HEADER_HEIGHT_MEDIUM;
-            if (item && item.iconType === undefined) item.iconType = ICON_NONE;
-            allOtherItem = item;
+            applyListDefaults(listConfig);
+            allOtherItem = listConfig?.items?.find(i => i.channel_id === CST.ALL_OTHER_CHANNELS);
         } else {
             listConfig = null;
             allOtherItem = null;

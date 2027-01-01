@@ -252,7 +252,10 @@
     "deleteListPrompt": "Die Liste „{name}“ mit ihrem gesamten Inhalt löschen?",
     "delete": "Löschen",
     "clearListPrompt": "Eine automatische Regel füllt die Liste selbst: Alle Kanäle, Unterlisten und Trennlinien in „{name}“ werden entfernt. Fortfahren?",
-    "clearList": "Inhalt entfernen"
+    "clearList": "Inhalt entfernen",
+    "closePrompt": "Es gibt nicht gespeicherte Änderungen. Ohne Speichern schließen?",
+    "closeWithoutSaving": "Ohne Speichern schließen",
+    "saved": "Gespeichert"
   },
   "configPannel": {
     "listName": "Listenname",

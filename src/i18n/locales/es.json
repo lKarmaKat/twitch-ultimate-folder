@@ -252,7 +252,10 @@
     "deleteListPrompt": "¿Eliminar la lista «{name}» y todo su contenido?",
     "delete": "Eliminar",
     "clearListPrompt": "Una regla automática rellena la lista por sí sola: se quitarán los canales, sublistas y separadores de «{name}». ¿Continuar?",
-    "clearList": "Quitar contenido"
+    "clearList": "Quitar contenido",
+    "closePrompt": "Hay cambios sin guardar. ¿Cerrar sin guardarlos?",
+    "closeWithoutSaving": "Cerrar sin guardar",
+    "saved": "Guardado"
   },
   "configPannel": {
     "listName": "Nombre de la lista",

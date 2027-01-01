@@ -252,7 +252,10 @@
     "deleteListPrompt": "Ta bort listan ”{name}” och allt i den?",
     "delete": "Ta bort",
     "clearListPrompt": "En automatisk regel fyller listan själv: kanaler, underlistor och avdelare i ”{name}” tas bort. Fortsätta?",
-    "clearList": "Ta bort innehållet"
+    "clearList": "Ta bort innehållet",
+    "closePrompt": "Du har osparade ändringar. Stänga utan att spara?",
+    "closeWithoutSaving": "Stäng utan att spara",
+    "saved": "Sparat"
   },
   "configPannel": {
     "listName": "Listnamn",

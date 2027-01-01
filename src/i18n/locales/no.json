@@ -252,7 +252,10 @@
     "deleteListPrompt": "Slette listen «{name}» og alt innholdet i den?",
     "delete": "Slett",
     "clearListPrompt": "En automatisk regel fyller listen selv: kanaler, underlister og skillelinjer i «{name}» blir fjernet. Fortsette?",
-    "clearList": "Fjern innholdet"
+    "clearList": "Fjern innholdet",
+    "closePrompt": "Du har ulagrede endringer. Lukke uten å lagre?",
+    "closeWithoutSaving": "Lukk uten å lagre",
+    "saved": "Lagret"
   },
   "configPannel": {
     "listName": "Listenavn",

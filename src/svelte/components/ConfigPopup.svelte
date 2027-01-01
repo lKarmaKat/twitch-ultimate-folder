@@ -26,8 +26,20 @@ import { api } from '../../browserApi.js';
   function showDisplayConf() {
     console.log("display", configManager.channelsConfigList);
   }
-  function closePopup() {
+  function hidePopup() {
     api.runtime.sendMessage({type: 'HIDE_POPUP'});
+  }
+  function closePopup() {
+    if (!configManager.hasUnsavedChanges) {
+      hidePopup();
+      return;
+    }
+    confirmRequest.current = {
+      id: 'close-confirm',
+      message: $_('configPopup.closePrompt'),
+      confirmLabel: $_('configPopup.closeWithoutSaving'),
+      onConfirm: hidePopup
+    };
   }
 
   // Extension page opened in its own tab: no need for web_accessible_resources,
@@ -61,8 +73,14 @@ import { api } from '../../browserApi.js';
     confirmRequest.current = null;
     request.onConfirm();
   }
-  function saveConfig() {
-    configManager.saveConfig(configManager.selectedConfig);
+  let justSaved = $state(false);
+  let savedTimer;
+
+  async function saveConfig() {
+    if (!await configManager.saveConfig(configManager.selectedConfig)) return;
+    justSaved = true;
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(() => (justSaved = false), 2000);
   }
 
   // Les chaines unfollow ne figurent plus dans aucune reponse Twitch : leur nom
@@ -278,12 +296,16 @@ import { api } from '../../browserApi.js';
               </svg>
               {$_('configPopup.reset')}
             </button>
-            <button class="save-btn bottom-btn" onclick={() => saveConfig()}>
+            <button id="save-btn" class="save-btn bottom-btn" class:saved={justSaved} onclick={() => saveConfig()}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                <path d="M17 21v-8H7v8M7 3v5h8"/>
+                {#if justSaved}
+                  <polyline points="20 6 9 17 4 12"/>
+                {:else}
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <path d="M17 21v-8H7v8M7 3v5h8"/>
+                {/if}
               </svg>
-              {$_('configPopup.save')}
+              <span aria-live="polite">{justSaved ? $_('configPopup.saved') : $_('configPopup.save')}</span>
             </button>
             </div>
           </div>
@@ -485,6 +507,9 @@ import { api } from '../../browserApi.js';
   .close-btn {
     padding: 0.4em 0.8em;
     margin: 0.5em .4em .5em 0;
+  }
+  .save-btn.saved {
+    background: #157a40;
   }
   .reset-btn {
     background: linear-gradient(135deg, #75282d, #ee4242);;

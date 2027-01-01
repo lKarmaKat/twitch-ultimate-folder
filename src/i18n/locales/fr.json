@@ -309,7 +309,10 @@
     "deleteListPrompt": "Supprimer la liste « {name} » et tout son contenu ?",
     "delete": "Supprimer",
     "clearListPrompt": "Une règle automatique remplit la liste toute seule : les chaînes, sous-listes et séparateurs de « {name} » seront retirés. Continuer ?",
-    "clearList": "Retirer le contenu"
+    "clearList": "Retirer le contenu",
+    "closePrompt": "Des modifications ne sont pas enregistrées. Fermer sans les enregistrer ?",
+    "closeWithoutSaving": "Fermer sans enregistrer",
+    "saved": "Enregistré"
   },
   "configPannel": {
     "listName": "Nom de la liste",

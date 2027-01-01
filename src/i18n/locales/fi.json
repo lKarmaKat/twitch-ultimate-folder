@@ -252,7 +252,10 @@
     "deleteListPrompt": "Poistetaanko lista ”{name}” ja koko sen sisältö?",
     "delete": "Poista",
     "clearListPrompt": "Automaattinen sääntö täyttää listan itse: listan ”{name}” kanavat, alilistat ja erottimet poistetaan. Jatketaanko?",
-    "clearList": "Poista sisältö"
+    "clearList": "Poista sisältö",
+    "closePrompt": "Sinulla on tallentamattomia muutoksia. Suljetaanko tallentamatta?",
+    "closeWithoutSaving": "Sulje tallentamatta",
+    "saved": "Tallennettu"
   },
   "configPannel": {
     "listName": "Listan nimi",

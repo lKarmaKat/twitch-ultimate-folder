@@ -252,7 +252,10 @@
     "deleteListPrompt": "Usunąć listę „{name}” wraz z całą zawartością?",
     "delete": "Usuń",
     "clearListPrompt": "Reguła automatyczna sama wypełnia listę: kanały, podlisty i separatory z listy „{name}” zostaną usunięte. Kontynuować?",
-    "clearList": "Usuń zawartość"
+    "clearList": "Usuń zawartość",
+    "closePrompt": "Masz niezapisane zmiany. Zamknąć bez zapisywania?",
+    "closeWithoutSaving": "Zamknij bez zapisywania",
+    "saved": "Zapisano"
   },
   "configPannel": {
     "listName": "Nazwa listy",

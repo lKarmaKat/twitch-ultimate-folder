@@ -5,6 +5,7 @@ import { api } from '../browserApi'
 import { readTwitchDark } from './twitchTheme.js';
 import type { UserConfigs, I_CONFIG } from '../service_worker/models/userStructure.js';
 import { SvelteMap } from 'svelte/reactivity';
+import { snapshotConfig } from './configSnapshot.js';
 
 class ConfigManager {
     initComplete: boolean = false;
@@ -36,6 +37,9 @@ class ConfigManager {
 	channelsConfigList = $state<UserConfigs>();
     currentConfigName = $state<string>('');
     selectedConfig = $state<I_CONFIG | undefined>(undefined);
+    private savedSnapshot = $state('');
+    hasUnsavedChanges = $derived.by(() =>
+        this.savedSnapshot !== '' && snapshotConfig(this.selectedConfig) !== this.savedSnapshot);
     constructor() {
         this.startPort();
     }
@@ -52,6 +56,7 @@ class ConfigManager {
                         foundConf = this.channelsConfigList.configsList.find(conf => conf.rootList.name === this.currentConfigName);
                     }
                     this.selectedConfig = foundConf;
+                    this.savedSnapshot = snapshotConfig(foundConf);
                 }
             } else if (msg.type === CST.GET_STREAMS_REF) {
                 this.channelsPickRefMap.clear();
@@ -164,9 +169,17 @@ class ConfigManager {
     }
 
 
-    saveConfig(toSaveChannels: I_CONFIG) {
+    async saveConfig(toSaveChannels: I_CONFIG): Promise<boolean> {
         let copy = this.cleanRecursively('rootList', JSON.parse(JSON.stringify(toSaveChannels)));
-        api.runtime.sendMessage({ type: CST.SAVE_CHANNELS_LIST, data: copy });
+        const snapshot = snapshotConfig(copy);
+        try {
+            await api.runtime.sendMessage({ type: CST.SAVE_CHANNELS_LIST, data: copy });
+        } catch (error) {
+            console.error('configManager:saveConfig', error);
+            return false;
+        }
+        this.savedSnapshot = snapshot;
+        return true;
     }
 
     cleanRecursively(listId: string, toSaveChannels: I_CONFIG) {

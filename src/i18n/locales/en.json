@@ -309,7 +309,10 @@
     "deleteListPrompt": "Delete the list “{name}” and everything in it?",
     "delete": "Delete",
     "clearListPrompt": "An automatic rule fills the list by itself: every channel, sub-list and separator in “{name}” will be removed. Continue?",
-    "clearList": "Remove content"
+    "clearList": "Remove content",
+    "closePrompt": "You have unsaved changes. Close without saving them?",
+    "closeWithoutSaving": "Close without saving",
+    "saved": "Saved"
   },
   "configPannel": {
     "listName": "List name",
