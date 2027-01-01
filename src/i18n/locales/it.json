@@ -156,7 +156,9 @@
       "allOther2": "Ha una configurazione tutta sua, raggiungibile dal suo pulsante delle impostazioni e non cliccando su un'intestazione. Scegli il suo ordinamento e se mostra un'intestazione — e, in tal caso, la dimensione e l'icona di quell'intestazione:",
       "allOtherNone": "i canali vengono mostrati direttamente, senza intestazione sopra.",
       "allOtherSortable": "compare un'intestazione cliccabile. Cliccandola, l'ordinamento passa da alfabetico a numero di spettatori solo per la sessione in corso, senza toccare la configurazione salvata.",
-      "allOtherCaption": "Trascinare l'elemento «Tutti gli altri canali» e configurarlo."
+      "allOtherCaption": "Trascinare l'elemento «Tutti gli altri canali» e configurarlo.",
+      "contentCycle": "Una lista « {game} » può contenere più categorie, ma ne mostra una sola alla volta. Il suo nome sostituisce quello della lista nell'intestazione, e due frecce attorno a un contatore « 2/4 » permettono di cambiarla. Il badge conta solo i canali della categoria mostrata.",
+      "contentCycleAuto": "Spunta « {autoRotate} » per far passare la lista alla categoria successiva dopo i secondi scelti. Una barra sottile in fondo all'intestazione mostra il tempo rimasto, e tutto si ferma mentre il puntatore è sull'intestazione. Una categoria senza nessuno in diretta resta nel ciclo e lo segnala."
     },
     "actionPopup": {
       "title": "Maggiori dettagli sul popup dell'estensione",
@@ -194,6 +196,61 @@
       "hint": "Clicca per ingrandire",
       "replay": "Riproduci di nuovo",
       "close": "Chiudi"
+    },
+    "tldr": {
+      "title": "In breve: tipi di lista",
+      "watch": "Guarda il video",
+      "tabs": {
+        "stack": "Righe",
+        "split": "Colonne",
+        "flyout": "Pannello a comparsa",
+        "tabs": "Schede",
+        "grid": "Griglia",
+        "dock": "Barra"
+      },
+      "steps": {
+        "stack": [
+          "Clicca su « + » accanto a « Configurazione » e dai un nome alla lista.",
+          "Trascinaci dei canali.",
+          "Mantieni il layout « Righe »: un canale per riga.",
+          "Clicca su « Salva »."
+        ],
+        "split": [
+          "Crea una lista.",
+          "Scegli Layout → « Colonne ».",
+          "Aggiungi due sottoliste con il « + » sulla sua intestazione.",
+          "Trascina dei canali in ogni sottolista.",
+          "Clicca su « Salva »."
+        ],
+        "flyout": [
+          "Crea una lista.",
+          "Scegli Layout → « Pannello a comparsa ».",
+          "Trascinaci dei canali.",
+          "Passa sopra la sua intestazione nella barra laterale: i canali si aprono di lato.",
+          "Clicca su « Salva »."
+        ],
+        "tabs": [
+          "Crea una lista.",
+          "Scegli Layout → « Schede ».",
+          "Aggiungi due sottoliste con il « + » sulla sua intestazione.",
+          "Trascina dei canali in ogni sottolista.",
+          "Clicca su « Salva »."
+        ],
+        "grid": [
+          "Crea una lista.",
+          "Scegli Layout → « Griglia ».",
+          "Imposta il numero di « Colonne ».",
+          "Trascinaci dei canali.",
+          "Clicca su « Salva »."
+        ],
+        "dock": [
+          "Crea una lista.",
+          "Scegli Layout → « Barra (solo avatar) ».",
+          "Trascinaci dei canali.",
+          "I canali si riducono a una fila di avatar.",
+          "Clicca su « Salva »."
+        ]
+      }
     }
   },
   "actionPopup": {
@@ -296,6 +353,12 @@
     "sourceLanguagePlaceholder": "Seleziona una lingua",
     "sourceFreshMinutes": "Iniziato da meno di (minuti)",
     "sourceFreshMinutesHelp": "Mostra solo i canali che hanno iniziato lo streaming da meno di questo numero di minuti.",
+    "sourceGameCycleGroup": "Nel ciclo",
+    "sourceMoveUp": "Sposta su nel ciclo",
+    "sourceMoveDown": "Sposta giù nel ciclo",
+    "sourceAutoRotate": "Scorrimento automatico",
+    "sourceAutoRotateHelp": "Passa da sola alla categoria successiva. Si ferma mentre il puntatore è sull'intestazione.",
+    "sourceRotateSeconds": "Ogni (secondi)",
     "groupLayout": "Disposizione",
     "groupContent": "Contenuto",
     "groupOpening": "Apertura e visibilità",
@@ -322,7 +385,10 @@
   "display": {
     "allOtherChannels": "Tutti gli altri canali",
     "overflowMore": "+{count} altri",
-    "overflowLess": "Mostra meno"
+    "overflowLess": "Mostra meno",
+    "noLiveInCategory": "Nessuno in diretta in {category}",
+    "previousCategory": "Categoria precedente",
+    "nextCategory": "Categoria successiva"
   },
   "channel": {
     "offline": "Non in linea",

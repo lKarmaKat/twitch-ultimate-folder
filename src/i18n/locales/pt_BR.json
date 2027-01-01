@@ -156,7 +156,9 @@
       "allOther2": "Ele tem configuração própria, acessada pelo seu botão de opções e não clicando em um cabeçalho. Você escolhe a ordenação dele e se ele mostra um cabeçalho — e, nesse caso, o tamanho e o ícone desse cabeçalho:",
       "allOtherNone": "os canais são exibidos diretamente, sem cabeçalho acima deles.",
       "allOtherSortable": "aparece um cabeçalho clicável. Clicar nele alterna a ordenação entre alfabética e número de espectadores apenas na sessão atual, sem mexer na configuração salva.",
-      "allOtherCaption": "Arrastar o elemento «Todos os outros canais» e configurá-lo."
+      "allOtherCaption": "Arrastar o elemento «Todos os outros canais» e configurá-lo.",
+      "contentCycle": "Uma lista « {game} » pode conter várias categorias, mas mostra apenas uma por vez. O nome dela substitui o da lista no cabeçalho, e duas setas ao redor de um contador « 2/4 » permitem alternar. O selo conta somente os canais da categoria exibida.",
+      "contentCycleAuto": "Marque « {autoRotate} » para a lista passar sozinha para a próxima depois do número de segundos escolhido. Uma barra fina na base do cabeçalho mostra o tempo restante, e tudo pausa enquanto o ponteiro está sobre o cabeçalho. Uma categoria sem ninguém ao vivo continua no ciclo e informa isso."
     },
     "actionPopup": {
       "title": "Mais detalhes sobre o popup da extensão",
@@ -194,6 +196,61 @@
       "hint": "Clique para ampliar",
       "replay": "Reproduzir de novo",
       "close": "Fechar"
+    },
+    "tldr": {
+      "title": "Resumo: tipos de lista",
+      "watch": "Ver em vídeo",
+      "tabs": {
+        "stack": "Linhas",
+        "split": "Colunas",
+        "flyout": "Painel flutuante",
+        "tabs": "Abas",
+        "grid": "Grade",
+        "dock": "Barra"
+      },
+      "steps": {
+        "stack": [
+          "Clique em « + » ao lado de « Configuração » e dê um nome à lista.",
+          "Arraste canais para ela.",
+          "Mantenha o layout « Linhas »: um canal por linha.",
+          "Clique em « Salvar »."
+        ],
+        "split": [
+          "Crie uma lista.",
+          "Escolha Layout → « Colunas ».",
+          "Adicione duas sublistas com o « + » no cabeçalho dela.",
+          "Arraste canais para cada sublista.",
+          "Clique em « Salvar »."
+        ],
+        "flyout": [
+          "Crie uma lista.",
+          "Escolha Layout → « Painel flutuante ».",
+          "Arraste canais para ela.",
+          "Passe o mouse sobre o cabeçalho dela na barra lateral: os canais abrem ao lado.",
+          "Clique em « Salvar »."
+        ],
+        "tabs": [
+          "Crie uma lista.",
+          "Escolha Layout → « Abas ».",
+          "Adicione duas sublistas com o « + » no cabeçalho dela.",
+          "Arraste canais para cada sublista.",
+          "Clique em « Salvar »."
+        ],
+        "grid": [
+          "Crie uma lista.",
+          "Escolha Layout → « Grade ».",
+          "Defina o número de « Colunas ».",
+          "Arraste canais para ela.",
+          "Clique em « Salvar »."
+        ],
+        "dock": [
+          "Crie uma lista.",
+          "Escolha Layout → « Barra (somente avatares) ».",
+          "Arraste canais para ela.",
+          "Os canais se reduzem a uma fileira de avatares.",
+          "Clique em « Salvar »."
+        ]
+      }
     }
   },
   "actionPopup": {
@@ -296,6 +353,12 @@
     "sourceLanguagePlaceholder": "Selecione um idioma",
     "sourceFreshMinutes": "Iniciado há menos de (minutos)",
     "sourceFreshMinutesHelp": "Mostra apenas os canais que começaram a transmitir há menos desse número de minutos.",
+    "sourceGameCycleGroup": "No ciclo",
+    "sourceMoveUp": "Subir no ciclo",
+    "sourceMoveDown": "Descer no ciclo",
+    "sourceAutoRotate": "Alternar automaticamente",
+    "sourceAutoRotateHelp": "Passa sozinha para a próxima categoria. Pausa enquanto o ponteiro está sobre o cabeçalho.",
+    "sourceRotateSeconds": "A cada (segundos)",
     "groupLayout": "Layout",
     "groupContent": "Conteúdo",
     "groupOpening": "Abertura e visibilidade",
@@ -322,7 +385,10 @@
   "display": {
     "allOtherChannels": "Todos os outros canais",
     "overflowMore": "+{count} mais",
-    "overflowLess": "Mostrar menos"
+    "overflowLess": "Mostrar menos",
+    "noLiveInCategory": "Ninguém ao vivo em {category}",
+    "previousCategory": "Categoria anterior",
+    "nextCategory": "Próxima categoria"
   },
   "channel": {
     "offline": "Desconectado",

@@ -156,7 +156,9 @@
       "allOther2": "Es hat eine eigene Konfiguration, die Sie über seine Einstellungsschaltfläche erreichen und nicht durch Klicken auf eine Kopfzeile. Sie wählen seine Sortierung und ob es eine Kopfzeile zeigt – und wenn ja, deren Größe und Symbol:",
       "allOtherNone": "die Kanäle werden direkt angezeigt, ohne Kopfzeile darüber.",
       "allOtherSortable": "eine anklickbare Kopfzeile erscheint. Ein Klick darauf wechselt die Sortierung zwischen alphabetisch und Zuschauerzahl, aber nur für die laufende Sitzung, ohne Ihre gespeicherte Konfiguration anzurühren.",
-      "allOtherCaption": "Das Element „Alle anderen Kanäle“ ziehen und einrichten."
+      "allOtherCaption": "Das Element „Alle anderen Kanäle“ ziehen und einrichten.",
+      "contentCycle": "Eine Liste « {game} » kann mehrere Kategorien enthalten, zeigt aber immer nur eine. Deren Name ersetzt den Listennamen in der Kopfzeile, und zwei Pfeile um einen Zähler « 2/4 » wechseln zwischen ihnen. Das Badge zählt nur die Kanäle der angezeigten Kategorie.",
+      "contentCycleAuto": "Aktiviere « {autoRotate} », damit die Liste nach der gewählten Anzahl Sekunden von selbst weiterwechselt. Ein schmaler Balken unten in der Kopfzeile zeigt die verbleibende Zeit, und alles pausiert, solange der Mauszeiger über der Kopfzeile ist. Eine Kategorie ohne Live-Kanal bleibt im Wechsel und zeigt das an."
     },
     "actionPopup": {
       "title": "Mehr Details zum Erweiterungs-Popup",
@@ -194,6 +196,61 @@
       "hint": "Zum Vergrößern klicken",
       "replay": "Erneut abspielen",
       "close": "Schließen"
+    },
+    "tldr": {
+      "title": "Kurz gesagt: Listentypen",
+      "watch": "Im Video ansehen",
+      "tabs": {
+        "stack": "Zeilen",
+        "split": "Spalten",
+        "flyout": "Ausklappfeld",
+        "tabs": "Reiter",
+        "grid": "Raster",
+        "dock": "Leiste"
+      },
+      "steps": {
+        "stack": [
+          "Klicke auf « + » neben « Konfiguration » und benenne die Liste.",
+          "Ziehe Kanäle hinein.",
+          "Behalte das Layout « Zeilen »: ein Kanal pro Zeile.",
+          "Klicke auf « Speichern »."
+        ],
+        "split": [
+          "Erstelle eine Liste.",
+          "Wähle Layout → « Spalten ».",
+          "Füge mit dem « + » in ihrer Kopfzeile zwei Unterlisten hinzu.",
+          "Ziehe Kanäle in jede Unterliste.",
+          "Klicke auf « Speichern »."
+        ],
+        "flyout": [
+          "Erstelle eine Liste.",
+          "Wähle Layout → « Ausklappfeld ».",
+          "Ziehe Kanäle hinein.",
+          "Fahre in der Seitenleiste über ihre Kopfzeile: die Kanäle öffnen sich daneben.",
+          "Klicke auf « Speichern »."
+        ],
+        "tabs": [
+          "Erstelle eine Liste.",
+          "Wähle Layout → « Reiter ».",
+          "Füge mit dem « + » in ihrer Kopfzeile zwei Unterlisten hinzu.",
+          "Ziehe Kanäle in jede Unterliste.",
+          "Klicke auf « Speichern »."
+        ],
+        "grid": [
+          "Erstelle eine Liste.",
+          "Wähle Layout → « Raster ».",
+          "Lege die Anzahl der « Spalten » fest.",
+          "Ziehe Kanäle hinein.",
+          "Klicke auf « Speichern »."
+        ],
+        "dock": [
+          "Erstelle eine Liste.",
+          "Wähle Layout → « Leiste (nur Avatare) ».",
+          "Ziehe Kanäle hinein.",
+          "Die Kanäle schrumpfen zu einer Reihe von Avataren.",
+          "Klicke auf « Speichern »."
+        ]
+      }
     }
   },
   "actionPopup": {
@@ -296,6 +353,12 @@
     "sourceLanguagePlaceholder": "Sprache auswählen",
     "sourceFreshMinutes": "Gestartet vor weniger als (Minuten)",
     "sourceFreshMinutesHelp": "Zeigt nur Kanäle, deren Stream vor weniger als dieser Anzahl Minuten begonnen hat.",
+    "sourceGameCycleGroup": "Im Wechsel",
+    "sourceMoveUp": "Im Wechsel nach oben",
+    "sourceMoveDown": "Im Wechsel nach unten",
+    "sourceAutoRotate": "Automatisch wechseln",
+    "sourceAutoRotateHelp": "Wechselt von selbst zur nächsten Kategorie. Pausiert, solange der Mauszeiger über der Kopfzeile ist.",
+    "sourceRotateSeconds": "Alle (Sekunden)",
     "groupLayout": "Anordnung",
     "groupContent": "Inhalt",
     "groupOpening": "Öffnen und Sichtbarkeit",
@@ -322,7 +385,10 @@
   "display": {
     "allOtherChannels": "Alle anderen Kanäle",
     "overflowMore": "+{count} weitere",
-    "overflowLess": "Weniger anzeigen"
+    "overflowLess": "Weniger anzeigen",
+    "noLiveInCategory": "Niemand live in {category}",
+    "previousCategory": "Vorherige Kategorie",
+    "nextCategory": "Nächste Kategorie"
   },
   "channel": {
     "offline": "Nicht online",

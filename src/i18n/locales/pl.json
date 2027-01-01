@@ -156,7 +156,9 @@
       "allOther2": "Ma własną konfigurację, dostępną przez swój przycisk ustawień, a nie przez kliknięcie nagłówka. Wybierasz jego sortowanie oraz to, czy pokazuje nagłówek — a jeśli tak, to rozmiar i ikonę tego nagłówka:",
       "allOtherNone": "kanały wyświetlane są bezpośrednio, bez nagłówka nad nimi.",
       "allOtherSortable": "pojawia się klikalny nagłówek. Kliknięcie przełącza sortowanie między alfabetycznym a liczbą widzów tylko na bieżącą sesję, bez naruszania zapisanej konfiguracji.",
-      "allOtherCaption": "Przeciąganie elementu «Wszystkie pozostałe kanały» i jego konfiguracja."
+      "allOtherCaption": "Przeciąganie elementu «Wszystkie pozostałe kanały» i jego konfiguracja.",
+      "contentCycle": "Lista « {game} » może zawierać kilka kategorii, ale pokazuje tylko jedną naraz. Jej nazwa zastępuje nazwę listy w nagłówku, a dwie strzałki wokół licznika « 2/4 » pozwalają je przełączać. Odznaka liczy tylko kanały wyświetlanej kategorii.",
+      "contentCycleAuto": "Zaznacz « {autoRotate} », aby lista sama przechodziła dalej po wybranej liczbie sekund. Cienki pasek na dole nagłówka pokazuje pozostały czas, a wszystko zatrzymuje się, gdy wskaźnik jest nad nagłówkiem. Kategoria, w której nikt nie nadaje, pozostaje w cyklu i o tym informuje."
     },
     "actionPopup": {
       "title": "Więcej szczegółów o okienku rozszerzenia",
@@ -194,6 +196,61 @@
       "hint": "Kliknij, aby powiększyć",
       "replay": "Odtwórz ponownie",
       "close": "Zamknij"
+    },
+    "tldr": {
+      "title": "W skrócie: typy list",
+      "watch": "Zobacz wideo",
+      "tabs": {
+        "stack": "Wiersze",
+        "split": "Kolumny",
+        "flyout": "Panel wysuwany",
+        "tabs": "Karty",
+        "grid": "Siatka",
+        "dock": "Pasek"
+      },
+      "steps": {
+        "stack": [
+          "Kliknij « + » obok « Konfiguracja » i nazwij listę.",
+          "Przeciągnij do niej kanały.",
+          "Zostaw układ « Wiersze »: jeden kanał w wierszu.",
+          "Kliknij « Zapisz »."
+        ],
+        "split": [
+          "Utwórz listę.",
+          "Wybierz Układ → « Kolumny ».",
+          "Dodaj dwie podlisty przyciskiem « + » w jej nagłówku.",
+          "Przeciągnij kanały do każdej podlisty.",
+          "Kliknij « Zapisz »."
+        ],
+        "flyout": [
+          "Utwórz listę.",
+          "Wybierz Układ → « Panel wysuwany ».",
+          "Przeciągnij do niej kanały.",
+          "Najedź na jej nagłówek na pasku bocznym: kanały otworzą się obok.",
+          "Kliknij « Zapisz »."
+        ],
+        "tabs": [
+          "Utwórz listę.",
+          "Wybierz Układ → « Karty ».",
+          "Dodaj dwie podlisty przyciskiem « + » w jej nagłówku.",
+          "Przeciągnij kanały do każdej podlisty.",
+          "Kliknij « Zapisz »."
+        ],
+        "grid": [
+          "Utwórz listę.",
+          "Wybierz Układ → « Siatka ».",
+          "Ustaw liczbę « Kolumny ».",
+          "Przeciągnij do niej kanały.",
+          "Kliknij « Zapisz »."
+        ],
+        "dock": [
+          "Utwórz listę.",
+          "Wybierz Układ → « Pasek (same awatary) ».",
+          "Przeciągnij do niej kanały.",
+          "Kanały kurczą się do rzędu awatarów.",
+          "Kliknij « Zapisz »."
+        ]
+      }
     }
   },
   "actionPopup": {
@@ -296,6 +353,12 @@
     "sourceLanguagePlaceholder": "Wybierz język",
     "sourceFreshMinutes": "Rozpoczęto mniej niż (minut) temu",
     "sourceFreshMinutesHelp": "Pokazuje tylko kanały, które zaczęły transmisję w ciągu tylu minut.",
+    "sourceGameCycleGroup": "W cyklu",
+    "sourceMoveUp": "Przesuń wyżej w cyklu",
+    "sourceMoveDown": "Przesuń niżej w cyklu",
+    "sourceAutoRotate": "Przełączaj automatycznie",
+    "sourceAutoRotateHelp": "Sama przechodzi do następnej kategorii. Zatrzymuje się, gdy wskaźnik jest nad nagłówkiem.",
+    "sourceRotateSeconds": "Co (sekund)",
     "groupLayout": "Układ",
     "groupContent": "Zawartość",
     "groupOpening": "Otwieranie i widoczność",
@@ -322,7 +385,10 @@
   "display": {
     "allOtherChannels": "Wszystkie pozostałe kanały",
     "overflowMore": "+{count} więcej",
-    "overflowLess": "Pokaż mniej"
+    "overflowLess": "Pokaż mniej",
+    "noLiveInCategory": "Nikt nie nadaje w kategorii {category}",
+    "previousCategory": "Poprzednia kategoria",
+    "nextCategory": "Następna kategoria"
   },
   "channel": {
     "offline": "Niedostępny",

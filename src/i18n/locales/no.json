@@ -156,7 +156,9 @@
       "allOther2": "Den har sin egen konfigurasjon, som nås gjennom innstillingsknappen sin i stedet for ved å klikke på en overskrift. Du velger sorteringen dens, og om den skal vise en overskrift – og i så fall overskriftens størrelse og ikon:",
       "allOtherNone": "kanalene vises direkte, uten overskrift over dem.",
       "allOtherSortable": "en klikkbar overskrift vises. Å klikke på den bytter sorteringen mellom alfabetisk og antall seere bare for gjeldende økt, uten å røre den lagrede konfigurasjonen din.",
-      "allOtherCaption": "Dra elementet «Alle andre kanaler» og sette det opp."
+      "allOtherCaption": "Dra elementet «Alle andre kanaler» og sette det opp.",
+      "contentCycle": "En liste « {game} » kan inneholde flere kategorier, men viser bare én om gangen. Navnet erstatter listenavnet i overskriften, og to piler rundt en teller « 2/4 » bytter mellom dem. Merket teller bare kanalene i kategorien som vises.",
+      "contentCycleAuto": "Kryss av for « {autoRotate} » for at listen skal gå videre av seg selv etter valgt antall sekunder. Et tynt felt nederst i overskriften viser gjenstående tid, og alt pauses mens pekeren er over overskriften. En kategori uten noen live blir værende i vekslingen og sier fra."
     },
     "actionPopup": {
       "title": "Flere detaljer om utvidelsens popup",
@@ -194,6 +196,61 @@
       "hint": "Klikk for å forstørre",
       "replay": "Spill av på nytt",
       "close": "Lukk"
+    },
+    "tldr": {
+      "title": "Kort fortalt: listetyper",
+      "watch": "Se i video",
+      "tabs": {
+        "stack": "Rader",
+        "split": "Kolonner",
+        "flyout": "Utfellbart panel",
+        "tabs": "Faner",
+        "grid": "Rutenett",
+        "dock": "Dokk"
+      },
+      "steps": {
+        "stack": [
+          "Klikk på « + » ved siden av « Konfigurasjon » og gi listen et navn.",
+          "Dra kanaler inn i den.",
+          "Behold oppsettet « Rader »: én kanal per rad.",
+          "Klikk på « Lagre »."
+        ],
+        "split": [
+          "Opprett en liste.",
+          "Velg Layout → « Kolonner ».",
+          "Legg til to underlister med « + » i overskriften.",
+          "Dra kanaler inn i hver underliste.",
+          "Klikk på « Lagre »."
+        ],
+        "flyout": [
+          "Opprett en liste.",
+          "Velg Layout → « Utfellbart panel ».",
+          "Dra kanaler inn i den.",
+          "Hold pekeren over overskriften i sidefeltet: kanalene åpnes ved siden av.",
+          "Klikk på « Lagre »."
+        ],
+        "tabs": [
+          "Opprett en liste.",
+          "Velg Layout → « Faner ».",
+          "Legg til to underlister med « + » i overskriften.",
+          "Dra kanaler inn i hver underliste.",
+          "Klikk på « Lagre »."
+        ],
+        "grid": [
+          "Opprett en liste.",
+          "Velg Layout → « Rutenett ».",
+          "Angi antall « Kolonner ».",
+          "Dra kanaler inn i den.",
+          "Klikk på « Lagre »."
+        ],
+        "dock": [
+          "Opprett en liste.",
+          "Velg Layout → « Dokk (kun avatarer) ».",
+          "Dra kanaler inn i den.",
+          "Kanalene krymper til en rad med avatarer.",
+          "Klikk på « Lagre »."
+        ]
+      }
     }
   },
   "actionPopup": {
@@ -296,6 +353,12 @@
     "sourceLanguagePlaceholder": "Velg et språk",
     "sourceFreshMinutes": "Startet for mindre enn (minutter) siden",
     "sourceFreshMinutesHelp": "Viser bare kanaler som begynte å sende for mindre enn dette antallet minutter siden.",
+    "sourceGameCycleGroup": "I vekslingen",
+    "sourceMoveUp": "Flytt opp i vekslingen",
+    "sourceMoveDown": "Flytt ned i vekslingen",
+    "sourceAutoRotate": "Veksle automatisk",
+    "sourceAutoRotateHelp": "Går selv videre til neste kategori. Pauser mens pekeren er over overskriften.",
+    "sourceRotateSeconds": "Hvert (sekunder)",
     "groupLayout": "Oppsett",
     "groupContent": "Innhold",
     "groupOpening": "Åpning og synlighet",
@@ -322,7 +385,10 @@
   "display": {
     "allOtherChannels": "Alle andre kanaler",
     "overflowMore": "+{count} til",
-    "overflowLess": "Vis mindre"
+    "overflowLess": "Vis mindre",
+    "noLiveInCategory": "Ingen live i {category}",
+    "previousCategory": "Forrige kategori",
+    "nextCategory": "Neste kategori"
   },
   "channel": {
     "offline": "Frakoblet",

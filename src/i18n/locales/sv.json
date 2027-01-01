@@ -156,7 +156,9 @@
       "allOther2": "Det har en egen konfiguration, som nås via dess inställningsknapp och inte genom att klicka på en rubrik. Du väljer dess sortering och om det visar en rubrik – och i så fall rubrikens storlek och ikon:",
       "allOtherNone": "kanalerna visas direkt, utan rubrik ovanför.",
       "allOtherSortable": "en klickbar rubrik dyker upp. Ett klick växlar sorteringen mellan bokstavsordning och antal tittare enbart för den aktuella sessionen, utan att röra din sparade konfiguration.",
-      "allOtherCaption": "Dra elementet ”Alla andra kanaler” och ställa in det."
+      "allOtherCaption": "Dra elementet ”Alla andra kanaler” och ställa in det.",
+      "contentCycle": "En lista « {game} » kan innehålla flera kategorier men visar bara en åt gången. Dess namn ersätter listans namn i rubriken, och två pilar runt en räknare « 2/4 » växlar mellan dem. Badgen räknar bara kanalerna i den visade kategorin.",
+      "contentCycleAuto": "Kryssa i « {autoRotate} » för att listan ska gå vidare av sig själv efter valt antal sekunder. Ett tunt fält längst ned i rubriken visar tiden som återstår, och allt pausas medan pekaren är över rubriken. En kategori där ingen är live ligger kvar i växlingen och säger det."
     },
     "actionPopup": {
       "title": "Mer om tilläggets popup",
@@ -194,6 +196,61 @@
       "hint": "Klicka för att förstora",
       "replay": "Spela upp igen",
       "close": "Stäng"
+    },
+    "tldr": {
+      "title": "Kort sagt: listtyper",
+      "watch": "Se i video",
+      "tabs": {
+        "stack": "Rader",
+        "split": "Kolumner",
+        "flyout": "Utfällbar panel",
+        "tabs": "Flikar",
+        "grid": "Rutnät",
+        "dock": "Docka"
+      },
+      "steps": {
+        "stack": [
+          "Klicka på « + » bredvid « Konfiguration » och namnge listan.",
+          "Dra kanaler till den.",
+          "Behåll layouten « Rader »: en kanal per rad.",
+          "Klicka på « Spara »."
+        ],
+        "split": [
+          "Skapa en lista.",
+          "Välj Layout → « Kolumner ».",
+          "Lägg till två underlistor med « + » i dess rubrik.",
+          "Dra kanaler till varje underlista.",
+          "Klicka på « Spara »."
+        ],
+        "flyout": [
+          "Skapa en lista.",
+          "Välj Layout → « Utfällbar panel ».",
+          "Dra kanaler till den.",
+          "Håll pekaren över rubriken i sidofältet: kanalerna öppnas bredvid.",
+          "Klicka på « Spara »."
+        ],
+        "tabs": [
+          "Skapa en lista.",
+          "Välj Layout → « Flikar ».",
+          "Lägg till två underlistor med « + » i dess rubrik.",
+          "Dra kanaler till varje underlista.",
+          "Klicka på « Spara »."
+        ],
+        "grid": [
+          "Skapa en lista.",
+          "Välj Layout → « Rutnät ».",
+          "Ställ in antalet « Kolumner ».",
+          "Dra kanaler till den.",
+          "Klicka på « Spara »."
+        ],
+        "dock": [
+          "Skapa en lista.",
+          "Välj Layout → « Docka (endast avatarer) ».",
+          "Dra kanaler till den.",
+          "Kanalerna krymper till en rad avatarer.",
+          "Klicka på « Spara »."
+        ]
+      }
     }
   },
   "actionPopup": {
@@ -296,6 +353,12 @@
     "sourceLanguagePlaceholder": "Välj ett språk",
     "sourceFreshMinutes": "Startade för mindre än (minuter) sedan",
     "sourceFreshMinutesHelp": "Visar bara kanaler som började sända för mindre än så här många minuter sedan.",
+    "sourceGameCycleGroup": "I växlingen",
+    "sourceMoveUp": "Flytta upp i växlingen",
+    "sourceMoveDown": "Flytta ned i växlingen",
+    "sourceAutoRotate": "Växla automatiskt",
+    "sourceAutoRotateHelp": "Går själv vidare till nästa kategori. Pausar medan pekaren är över rubriken.",
+    "sourceRotateSeconds": "Var (sekunder)",
     "groupLayout": "Layout",
     "groupContent": "Innehåll",
     "groupOpening": "Öppning och synlighet",
@@ -322,7 +385,10 @@
   "display": {
     "allOtherChannels": "Alla andra kanaler",
     "overflowMore": "+{count} till",
-    "overflowLess": "Visa mindre"
+    "overflowLess": "Visa mindre",
+    "noLiveInCategory": "Ingen live i {category}",
+    "previousCategory": "Föregående kategori",
+    "nextCategory": "Nästa kategori"
   },
   "channel": {
     "offline": "Frånkopplad",

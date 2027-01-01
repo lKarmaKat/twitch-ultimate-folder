@@ -156,7 +156,9 @@
       "allOther2": "Ima vlastitu konfiguraciju, dostupnu preko svog gumba za postavke, a ne klikom na zaglavlje. Birate njegovo razvrstavanje i hoće li prikazivati zaglavlje — a ako hoće, veličinu i ikonu tog zaglavlja:",
       "allOtherNone": "kanali se prikazuju izravno, bez zaglavlja iznad njih.",
       "allOtherSortable": "pojavljuje se zaglavlje na koje se može kliknuti. Klik mijenja razvrstavanje između abecednog i po broju gledatelja samo za trenutačnu sesiju, bez diranja u spremljenu konfiguraciju.",
-      "allOtherCaption": "Povlačenje elementa «Svi ostali kanali» i njegovo postavljanje."
+      "allOtherCaption": "Povlačenje elementa «Svi ostali kanali» i njegovo postavljanje.",
+      "contentCycle": "Popis « {game} » može sadržavati više kategorija, ali prikazuje samo jednu odjednom. Njezin naziv zamjenjuje naziv popisa u zaglavlju, a dvije strelice oko brojača « 2/4 » služe za prebacivanje. Značka broji samo kanale prikazane kategorije.",
+      "contentCycleAuto": "Označite « {autoRotate} » kako bi popis sam prešao na sljedeću nakon odabranog broja sekundi. Tanka traka na dnu zaglavlja pokazuje preostalo vrijeme, a sve pauzira dok je pokazivač iznad zaglavlja. Kategorija u kojoj nitko nije uživo ostaje u ciklusu i to navodi."
     },
     "actionPopup": {
       "title": "Više pojedinosti o skočnom prozoru proširenja",
@@ -194,6 +196,61 @@
       "hint": "Kliknite za povećanje",
       "replay": "Ponovi",
       "close": "Zatvori"
+    },
+    "tldr": {
+      "title": "Ukratko: vrste popisa",
+      "watch": "Pogledaj video",
+      "tabs": {
+        "stack": "Redovi",
+        "split": "Stupci",
+        "flyout": "Skočni panel",
+        "tabs": "Kartice",
+        "grid": "Mreža",
+        "dock": "Traka"
+      },
+      "steps": {
+        "stack": [
+          "Kliknite « + » pored « Konfiguracija » i imenujte popis.",
+          "Povucite kanale u njega.",
+          "Zadržite raspored « Redovi »: jedan kanal po retku.",
+          "Kliknite « Spremi »."
+        ],
+        "split": [
+          "Stvorite popis.",
+          "Odaberite Raspored → « Stupci ».",
+          "Dodajte dva podpopisa pomoću « + » na njegovu zaglavlju.",
+          "Povucite kanale u svaki podpopis.",
+          "Kliknite « Spremi »."
+        ],
+        "flyout": [
+          "Stvorite popis.",
+          "Odaberite Raspored → « Skočni panel ».",
+          "Povucite kanale u njega.",
+          "Prijeđite mišem preko zaglavlja u bočnoj traci: kanali se otvaraju sa strane.",
+          "Kliknite « Spremi »."
+        ],
+        "tabs": [
+          "Stvorite popis.",
+          "Odaberite Raspored → « Kartice ».",
+          "Dodajte dva podpopisa pomoću « + » na njegovu zaglavlju.",
+          "Povucite kanale u svaki podpopis.",
+          "Kliknite « Spremi »."
+        ],
+        "grid": [
+          "Stvorite popis.",
+          "Odaberite Raspored → « Mreža ».",
+          "Postavite broj « Stupci ».",
+          "Povucite kanale u njega.",
+          "Kliknite « Spremi »."
+        ],
+        "dock": [
+          "Stvorite popis.",
+          "Odaberite Raspored → « Traka (samo avatari) ».",
+          "Povucite kanale u njega.",
+          "Kanali se smanjuju u red avatara.",
+          "Kliknite « Spremi »."
+        ]
+      }
     }
   },
   "actionPopup": {
@@ -296,6 +353,12 @@
     "sourceLanguagePlaceholder": "Odaberite jezik",
     "sourceFreshMinutes": "Počelo prije manje od (minuta)",
     "sourceFreshMinutesHelp": "Prikazuje samo kanale koji su počeli streamati prije manje od ovog broja minuta.",
+    "sourceGameCycleGroup": "U ciklusu",
+    "sourceMoveUp": "Pomakni gore u ciklusu",
+    "sourceMoveDown": "Pomakni dolje u ciklusu",
+    "sourceAutoRotate": "Automatsko izmjenjivanje",
+    "sourceAutoRotateHelp": "Sama prelazi na sljedeću kategoriju. Pauzira dok je pokazivač iznad zaglavlja.",
+    "sourceRotateSeconds": "Svakih (sekundi)",
     "groupLayout": "Raspored",
     "groupContent": "Sadržaj",
     "groupOpening": "Otvaranje i vidljivost",
@@ -322,7 +385,10 @@
   "display": {
     "allOtherChannels": "Svi ostali kanali",
     "overflowMore": "+{count} više",
-    "overflowLess": "Prikaži manje"
+    "overflowLess": "Prikaži manje",
+    "noLiveInCategory": "Nitko uživo u kategoriji {category}",
+    "previousCategory": "Prethodna kategorija",
+    "nextCategory": "Sljedeća kategorija"
   },
   "channel": {
     "offline": "Izvan mreže",
