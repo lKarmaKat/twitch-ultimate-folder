@@ -410,7 +410,8 @@ import { api } from '../../browserApi.js';
         <p>
           {$_('help.createConfig.layoutNesting', { values: {
             rows: $_('help.tldr.tabs.stack'), split: $_('help.tldr.tabs.split'), flyout: $_('help.tldr.tabs.flyout'),
-            tabs: $_('help.tldr.tabs.tabs'), grid: $_('help.tldr.tabs.grid'), dock: $_('help.tldr.tabs.dock')
+            tabs: $_('help.tldr.tabs.tabs'), grid: $_('help.tldr.tabs.grid'), dock: $_('help.tldr.tabs.dock'),
+            allOther: $_('display.allOtherChannels')
           } })}
         </p>
         <ul class="defs">
