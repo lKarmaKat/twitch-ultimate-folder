@@ -236,7 +236,7 @@
   <div
     class="transfer-overlay"
     role="presentation"
-    onclick={closeImport}
+    onclick={() => !importText && closeImport()}
     onkeydown={(e) => e.key === 'Escape' && closeImport()}
   >
     <div
