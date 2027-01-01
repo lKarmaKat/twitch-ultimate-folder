@@ -1,4 +1,5 @@
 import { addMessages, init, getLocaleFromNavigator, locale } from 'svelte-i18n';
+import { get } from 'svelte/store';
 import { api } from '../browserApi';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
@@ -29,8 +30,8 @@ addMessages('fr', fr);
 addMessages('es', es);
 addMessages('de', de);
 addMessages('it', it);
-addMessages('pt_BR', pt_BR);
-addMessages('pt_PT', pt_PT);
+addMessages(toLanguageTag('pt_BR'), pt_BR);
+addMessages(toLanguageTag('pt_PT'), pt_PT);
 addMessages('hr', hr);
 addMessages('ru', ru);
 addMessages('pl', pl);
@@ -41,6 +42,11 @@ addMessages('el', el);
 addMessages('bg', bg);
 
 const KNOWN_LOCALES = new Set<string>(SUPPORTED_LOCALES);
+
+// Stored ids keep their underscore, but Intl only accepts BCP 47 tags.
+function toLanguageTag(lang: string): string {
+  return lang.replace('_', '-');
+}
 
 function normalize(lang?: string | null): string {
   const l = (lang || '').toLowerCase().replace('_', '-');
@@ -70,11 +76,16 @@ export async function setupI18n(): Promise<void> {
     lang = DEFAULT_LOCALE;
   }
 
-  locale.set(lang);
+  locale.set(toLanguageTag(lang));
+}
+
+/** Id of the active locale, as stored and listed in the language selector. */
+export function currentLocaleId(): string {
+  return normalize(get(locale));
 }
 
 /** Applies an already known locale (hot change over the `locale` port). */
 export function applyLocale(lang?: string | null): void {
   if (!lang) return;
-  locale.set(normalize(lang));
+  locale.set(toLanguageTag(normalize(lang)));
 }

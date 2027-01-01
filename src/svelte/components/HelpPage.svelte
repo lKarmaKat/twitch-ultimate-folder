@@ -1,10 +1,9 @@
 <script>
   import * as CST from '../../constantes.js';
 import { api } from '../../browserApi.js';
-  import { _, locale } from 'svelte-i18n';
-  import { get } from 'svelte/store';
+  import { _ } from 'svelte-i18n';
   import { onMount } from 'svelte';
-  import { applyLocale } from '../../i18n/index.js';
+  import { applyLocale, currentLocaleId } from '../../i18n/index.js';
   import { LANGUAGES } from '../../i18n/languages.js';
   import LanguageSelect from './LanguageSelect.svelte';
   import HelpTldr from './HelpTldr.svelte';
@@ -20,7 +19,7 @@ import { api } from '../../browserApi.js';
 
   // Language: same mechanism. `lang` is resynced too, so the select follows a
   // change coming from elsewhere (action popup).
-  let lang = $state(get(locale) ?? 'en');
+  let lang = $state(currentLocaleId());
   let localePort = new PortConnector((msg) => {
     applyLocale(msg.data);
     if (msg.data) lang = msg.data;

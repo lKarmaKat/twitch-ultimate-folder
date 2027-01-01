@@ -1,9 +1,8 @@
 <script>
   import * as CST from '../constantes.js';
 import { api } from '../browserApi.js';
-  import { _, locale } from 'svelte-i18n';
-  import { get } from 'svelte/store';
-  import { applyLocale } from '../i18n/index.js';
+  import { _ } from 'svelte-i18n';
+  import { applyLocale, currentLocaleId } from '../i18n/index.js';
   import LanguageSelect from '../svelte/components/LanguageSelect.svelte';
   import { LANGUAGES } from '../i18n/languages.js';
 
@@ -11,7 +10,7 @@ import { api } from '../browserApi.js';
   let view = $state('loading');
 
   // Current language, seeded from svelte-i18n (already set up by setupI18n).
-  let lang = $state(get(locale) ?? 'en');
+  let lang = $state(currentLocaleId());
   const languages = LANGUAGES;
 
   // What the card's first row offers, resolved from the ACTIVE tab: the popup
