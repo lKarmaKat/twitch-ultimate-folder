@@ -587,6 +587,7 @@
     "noSubLists": "Cette disposition ne peut pas contenir de sous-listes",
     "notInParent": "Interdit dans une liste « {layout} »",
     "subListLayout": "Interdit avec une sous-liste « {layout} »",
-    "noAutomaticContent": "Une liste « {layout} » ne peut pas se remplir automatiquement"
+    "noAutomaticContent": "Une liste « {layout} » ne peut pas se remplir automatiquement",
+    "holdsAllOthers": "Retirez d’abord l’élément « Toutes les autres chaînes » de cette liste"
   }
 }

@@ -12,7 +12,7 @@ const ALLOWED_SUB_LAYOUTS: Record<number, number[]> = {
 const LAYOUTS_WITHOUT_CHANNELS = [CST.LIST_LAYOUT_SPLIT, CST.LIST_LAYOUT_TABS];
 
 export type Refusal =
-	| { key: 'automaticList' | 'noSubLists' }
+	| { key: 'automaticList' | 'noSubLists' | 'holdsAllOthers' }
 	| { key: 'notInParent' | 'subListLayout' | 'noAutomaticContent', layout: number };
 
 export function isAutomaticList(list: any): boolean {
@@ -33,8 +33,12 @@ export function isSubLayoutAllowed(parentLayout: number, childLayout: number): b
 	return (ALLOWED_SUB_LAYOUTS[parentLayout] ?? ALLOWED_SUB_LAYOUTS[CST.LIST_LAYOUT_STACK]).includes(childLayout);
 }
 
+function isAllOthersItem(item: any): boolean {
+	return item.channel_id < 0;
+}
+
 function isChannelItem(item: any): boolean {
-	return item.type !== CST.TYPE_LIST && item.type !== CST.TYPE_SEPARATOR && item.channel_id !== undefined;
+	return item.type !== CST.TYPE_LIST && item.type !== CST.TYPE_SEPARATOR && item.channel_id !== undefined && !isAllOthersItem(item);
 }
 
 export function countDirectChannels(list: any): number {
@@ -50,6 +54,7 @@ export function canDropInto(config: any, targetId: string, item: any): boolean {
 	if (!target || isAutomaticList(target)) return false;
 	if (item.type === CST.TYPE_SEPARATOR) return true;
 	if (item.type === CST.TYPE_LIST) return isSubLayoutAllowed(effectiveLayout(target), effectiveLayout(config[item.id]));
+	if (isAllOthersItem(item)) return effectiveLayout(target) !== CST.LIST_LAYOUT_TABS;
 	return allowsDirectChannels(target);
 }
 
@@ -67,6 +72,8 @@ function parentsOf(config: any, listId: string): any[] {
 export function layoutRefusal(config: any, listId: string, layout: number): Refusal | null {
 	const list = config[listId];
 	if (isAutomaticList(list) && LAYOUTS_WITHOUT_CHANNELS.includes(layout)) return { key: 'automaticList' };
+
+	if (layout === CST.LIST_LAYOUT_TABS && list.items?.some(isAllOthersItem)) return { key: 'holdsAllOthers' };
 
 	for (const parent of parentsOf(config, listId)) {
 		const parentLayout = effectiveLayout(parent);

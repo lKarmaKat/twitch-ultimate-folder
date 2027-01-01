@@ -587,6 +587,7 @@
     "noSubLists": "This layout cannot contain sub-lists",
     "notInParent": "Not allowed inside a “{layout}” list",
     "subListLayout": "Not allowed with a “{layout}” sub-list",
-    "noAutomaticContent": "A “{layout}” list cannot fill itself automatically"
+    "noAutomaticContent": "A “{layout}” list cannot fill itself automatically",
+    "holdsAllOthers": "Remove the “All others channels” element from this list first"
   }
 }

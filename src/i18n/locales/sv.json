@@ -521,6 +521,7 @@
     "noSubLists": "Den här layouten kan inte innehålla underlistor",
     "notInParent": "Inte tillåtet i en lista av typen ”{layout}”",
     "subListLayout": "Inte tillåtet med en underlista av typen ”{layout}”",
-    "noAutomaticContent": "En lista av typen ”{layout}” kan inte fyllas automatiskt"
+    "noAutomaticContent": "En lista av typen ”{layout}” kan inte fyllas automatiskt",
+    "holdsAllOthers": "Ta först bort elementet ”Alla andra kanaler” från den här listan"
   }
 }

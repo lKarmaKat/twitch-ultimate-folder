@@ -521,6 +521,7 @@
     "noSubLists": "Denne layouten kan ikke inneholde underlister",
     "notInParent": "Ikke tillatt i en «{layout}»-liste",
     "subListLayout": "Ikke tillatt med en «{layout}»-underliste",
-    "noAutomaticContent": "En «{layout}»-liste kan ikke fylles automatisk"
+    "noAutomaticContent": "En «{layout}»-liste kan ikke fylles automatisk",
+    "holdsAllOthers": "Fjern først elementet «Alle andre kanaler» fra denne listen"
   }
 }

@@ -92,6 +92,12 @@ describe('drag and drop', () => {
 		expect(canDropInto(config, 'rootList', channel(1))).toBe(true);
 	});
 
+	it('lets "All other channels" into columns, which render it, but not into tabs', () => {
+		const allOthers = channel(CST.ALL_OTHER_CHANNELS);
+		expect(canDropInto(config, '1', allOthers)).toBe(true);
+		expect(canDropInto({ 1: list(TABS) }, '1', allOthers)).toBe(false);
+	});
+
 	it('refuses sub-lists the layout does not allow', () => {
 		expect(canDropInto(config, '2', sub(5))).toBe(false);
 		expect(canDropInto(config, '2', sub(1))).toBe(true);
@@ -133,6 +139,12 @@ describe('layout selector', () => {
 		expect(layoutRefusal(config, '1', TABS)).toBeNull();
 	});
 
+	it('disables tabs for a list holding "All other channels"', () => {
+		const config = { rootList: list(ROWS, [sub(1)]), 1: list(ROWS, [channel(CST.ALL_OTHER_CHANNELS)]) };
+		expect(layoutRefusal(config, '1', TABS)).toEqual({ key: 'holdsAllOthers' });
+		expect(layoutRefusal(config, '1', COLUMNS)).toBeNull();
+	});
+
 	it('disables automatic content for a columns or tabs list only', () => {
 		expect(sourceKindRefusal(list(TABS), CST.SOURCE_KIND_GAME)).toEqual({ key: 'noAutomaticContent', layout: TABS });
 		expect(sourceKindRefusal(list(TABS), CST.SOURCE_KIND_MANUAL)).toBeNull();
@@ -142,10 +154,10 @@ describe('layout selector', () => {
 });
 
 describe('switching to columns or tabs', () => {
-	it('counts and removes channels only', () => {
+	it('counts and removes channels only, never "All other channels"', () => {
 		const target = list(ROWS, [channel(1), separator, sub(2), channel(CST.ALL_OTHER_CHANNELS)]);
-		expect(countDirectChannels(target)).toBe(2);
+		expect(countDirectChannels(target)).toBe(1);
 		removeDirectChannels(target);
-		expect(target.items).toEqual([separator, sub(2)]);
+		expect(target.items).toEqual([separator, sub(2), channel(CST.ALL_OTHER_CHANNELS)]);
 	});
 });

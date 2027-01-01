@@ -521,6 +521,7 @@
     "noSubLists": "Este layout não pode conter sublistas",
     "notInParent": "Não permitido dentro de uma lista “{layout}”",
     "subListLayout": "Não permitido com uma sublista “{layout}”",
-    "noAutomaticContent": "Uma lista “{layout}” não pode se preencher automaticamente"
+    "noAutomaticContent": "Uma lista “{layout}” não pode se preencher automaticamente",
+    "holdsAllOthers": "Remova primeiro o elemento “Todos os outros canais” desta lista"
   }
 }

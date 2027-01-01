@@ -521,6 +521,7 @@
     "noSubLists": "Ten układ nie może zawierać podlist",
     "notInParent": "Niedozwolone na liście „{layout}”",
     "subListLayout": "Niedozwolone z podlistą „{layout}”",
-    "noAutomaticContent": "Lista „{layout}” nie może wypełniać się automatycznie"
+    "noAutomaticContent": "Lista „{layout}” nie może wypełniać się automatycznie",
+    "holdsAllOthers": "Najpierw usuń z tej listy element „Wszystkie pozostałe kanały”"
   }
 }

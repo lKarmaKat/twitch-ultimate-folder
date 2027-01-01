@@ -521,6 +521,7 @@
     "noSubLists": "Ovaj raspored ne može sadržavati podpopise",
     "notInParent": "Nije dopušteno unutar popisa „{layout}”",
     "subListLayout": "Nije dopušteno s podpopisom „{layout}”",
-    "noAutomaticContent": "Popis „{layout}” ne može se automatski puniti"
+    "noAutomaticContent": "Popis „{layout}” ne može se automatski puniti",
+    "holdsAllOthers": "Najprije uklonite element „Svi ostali kanali” s ovog popisa"
   }
 }

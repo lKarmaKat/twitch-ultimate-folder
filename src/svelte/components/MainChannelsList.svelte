@@ -39,6 +39,11 @@
     }
     );
   
+    function holdPressedEntry(e) {
+        const index = [...e.currentTarget.children].findIndex(child => child.contains(e.target));
+        draggedEntry.current = filtered[index] ?? draggedEntry.current;
+    }
+
     let shouldIgnoreDndEvents = false;
     let count = 0;
     function handleDndConsider(e) {
@@ -148,7 +153,7 @@ function show() {
   </div>
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <section onclick={show} onmousedowncapture={() => draggedEntry.current = {channel_id: true}} ontouchstartcapture={() => draggedEntry.current = {channel_id: true}} id="main-channels-list" class="channels" use:dndzone={{items: filtered, flipDurationMs, dropFromOthersDisabled: true}} onconsider={handleDndConsider} onfinalize={handleDndFinalize}>
+  <section onclick={show} onmousedowncapture={holdPressedEntry} ontouchstartcapture={holdPressedEntry} id="main-channels-list" class="channels" use:dndzone={{items: filtered, flipDurationMs, dropFromOthersDisabled: true}} onconsider={handleDndConsider} onfinalize={handleDndFinalize}>
               {#each filtered as item(item.id)}
               <DraggableChannel
               channelId={item.channel_id}
