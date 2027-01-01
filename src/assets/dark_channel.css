@@ -72,6 +72,7 @@
 }
 
 #display-container.dark .category-empty {
+    background-color: #26262c;
     color: rgb(173, 173, 184);
 }
 
@@ -252,6 +253,7 @@
 }
 
 #display-container.light .category-empty {
+    background-color: #efeff1;
     color: rgb(83, 83, 95);
 }
 

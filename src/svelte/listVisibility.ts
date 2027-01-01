@@ -1,6 +1,6 @@
 import * as CST from '../constantes';
 import { getSmartMatchedChannels } from './smartList';
-import { showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from './layoutRules';
+import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from './layoutRules';
 import { isHeadless } from './panelRules';
 
 /**
@@ -65,6 +65,29 @@ export function hasAlwaysShownList(configManager: any, listId: string): boolean 
 		const child = config[item.id];
 		return (!!child?.behavior?.[CST.SHOW_EVEN_IF_NO_LIVE] && !isHeadless(child))
 			|| hasAlwaysShownList(configManager, item.id);
+	});
+}
+
+/** Whether the body of a list puts anything on screen when it is rendered without its header. */
+export function hasShownContent(configManager: any, listId: string): boolean {
+	const config = configManager?.selectedConfig;
+	const list = config?.[listId];
+	if (!list) return false;
+
+	const automatic = !!list.source && list.source.kind !== CST.SOURCE_KIND_MANUAL;
+	if (automatic && getSmartMatchedChannels(configManager, listId).some(ch => ch.isLive)) return true;
+
+	const layout = effectiveLayout(list);
+	const groupsSubLists = layout === CST.LIST_LAYOUT_SPLIT || layout === CST.LIST_LAYOUT_TABS;
+	return (list.items ?? []).some((item: any) => {
+		if (item.type === CST.TYPE_LIST) {
+			return groupsSubLists || isHeadless(config[item.id])
+				? hasShownContent(configManager, item.id)
+				: hasVisibleContent(configManager, item.id);
+		}
+		if (automatic) return false;
+		if (item.channel_id < 0) return layout !== CST.LIST_LAYOUT_TABS;
+		return showsDirectChannels(config, list) && !!configManager.getLiveChannel(item.channel_id);
 	});
 }
 

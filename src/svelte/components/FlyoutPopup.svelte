@@ -1,5 +1,8 @@
 <script>
+	import { _ } from 'svelte-i18n';
 	import Display from './Display.svelte';
+	import EmptyPanel from './EmptyPanel.svelte';
+	import { hasShownContent } from '../listVisibility.js';
 	import { flyoutState, keepFlyoutOpen, scheduleCloseFlyout, alignmentLeft, skinModern } from '../event.svelte.js';
 	import { readTwitchDark, watchTwitchTheme } from '../twitchTheme.js';
 	import * as CST from '../../constantes.js';
@@ -52,7 +55,11 @@
 		onmouseenter={keepFlyoutOpen}
 		onmouseleave={() => scheduleCloseFlyout(flyoutState.listId)}>
 		<div class="flyout-panel" bind:clientHeight={panelHeight} style={barColor ? `border-color:${barColor};` : ''}>
-			<Display listId={flyoutState.listId} configManager={configManager} headless={true} pinnedCategoryId={flyoutState.categoryId} />
+			{#if hasShownContent(configManager, flyoutState.listId)}
+				<Display listId={flyoutState.listId} configManager={configManager} headless={true} pinnedCategoryId={flyoutState.categoryId} />
+			{:else}
+				<EmptyPanel message={$_('status.noLiveChannels')} />
+			{/if}
 		</div>
 	</div>
 {/if}

@@ -9,7 +9,8 @@
     import { ICON_NONE } from './icons/index';
     import SortIndicatorIcon from './icons/SortIndicatorIcon.svelte';
     import CounterType from './CounterType.svelte';
-	import { hasVisibleContent, countChannels } from '../listVisibility.js';
+	import { hasVisibleContent, hasShownContent, countChannels } from '../listVisibility.js';
+	import EmptyPanel from './EmptyPanel.svelte';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
 	import { effectiveLayout, showsDirectChannels, getPlacedChannelIds } from '../layoutRules';
 	import { opensOnClick, hasOwnOpenIndicator, startsExpanded } from '../panelRules';
@@ -483,8 +484,14 @@
 					<div>
 						{#if activeChildId}
 							<div class="tab-panel">
-								<Self listId={activeChildId} configManager={configManager} headless={true} />
+								{#if hasShownContent(configManager, activeChildId)}
+									<Self listId={activeChildId} configManager={configManager} headless={true} />
+								{:else}
+									<EmptyPanel message={$_('status.noLiveChannels')} />
+								{/if}
 							</div>
+						{:else}
+							<EmptyPanel message={$_('status.noLiveChannels')} />
 						{/if}
 					</div>
 				</div>
@@ -518,16 +525,7 @@
 						} : undefined}
 					>
 						{#if emptyCategory}
-							<div class="category-empty">
-								<span class="icon-plate" aria-hidden="true">
-									<!-- Twitch's "live" dot, switched off, as in NoLiveChannels. -->
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-										<circle cx="12" cy="12" r="4.5" />
-										<path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8" opacity="0.45" stroke-linecap="round" />
-									</svg>
-								</span>
-								<p>{$_('display.noLiveInCategory', { values: { category: activeCategory?.name } })}</p>
-							</div>
+							<EmptyPanel message={$_('display.noLiveInCategory', { values: { category: activeCategory?.name } })} />
 						{/if}
 						{#if effectiveVariant === 'grid'}
 							<div class="grid-items">
@@ -894,30 +892,6 @@
 		.cycle-progress {
 			display: none;
 		}
-	}
-	.category-empty {
-		display: flex;
-		align-items: center;
-		gap: 0.6em;
-		padding: 0.7em 0.6em;
-	}
-	.category-empty .icon-plate {
-		flex: none;
-		width: 2em;
-		height: 2em;
-		border-radius: 0.45em;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.category-empty .icon-plate svg {
-		width: 1.15em;
-		height: 1.15em;
-	}
-	.category-empty p {
-		font-size: 0.95em;
-		line-height: 1.35;
-		text-wrap: balance;
 	}
 	.list-container {
 		/* padding: 0 0 0 .1em; */
