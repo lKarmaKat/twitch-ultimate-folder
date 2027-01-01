@@ -393,7 +393,11 @@ import { api } from '../../browserApi.js';
       </div>
     </details>
 
-    <p>{$_('help.createConfig.panelOrder')}</p>
+    <p>
+      {$_('help.createConfig.panelOrder', { values: {
+        alwaysShow: $_('behaviour.showEvenIfOffline.label'), exclusive: $_('typeOptions.exclusive.label')
+      } })}
+    </p>
 
     <details id="style-layout">
       <summary>1. {$_('configPannel.groupLayout')}</summary>
