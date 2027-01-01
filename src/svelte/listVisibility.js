@@ -1,5 +1,6 @@
 import * as CST from '../constantes.js';
 import { getSmartMatchedChannels } from './smartList.js';
+import { allowsDirectChannels } from './layoutRules';
 
 /**
  * Does the config hold at least one channel anywhere in the tree? Tells
@@ -40,7 +41,7 @@ export function hasVisibleContent(configManager, listId) {
 		if (item.channel_id < 0) return true;
 		if (item.type === CST.TYPE_LIST) {
 			if (hasVisibleContent(configManager, item.id)) return true;
-		} else if (configManager.getLiveChannel(item.channel_id)) return true;
+		} else if (allowsDirectChannels(list) && configManager.getLiveChannel(item.channel_id)) return true;
 	}
 	return false;
 }

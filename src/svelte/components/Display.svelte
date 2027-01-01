@@ -11,6 +11,7 @@
     import CounterType from './CounterType.svelte';
 	import { hasVisibleContent } from '../listVisibility.js';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
+	import { effectiveLayout, allowsDirectChannels, getPlacedChannelIds } from '../layoutRules';
 	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
     let {
@@ -53,7 +54,8 @@
 		(type?.[CST.TYPE_CHEVRON] ?? false)
 	);
 	let exclusive = $derived(type?.[CST.TYPE_EXCLUSIVE] ?? false);
-	let layout = $derived(type?.layout ?? CST.LIST_LAYOUT_STACK);
+	let storedLayout = $derived(type?.layout ?? CST.LIST_LAYOUT_STACK);
+	let layout = $derived(effectiveLayout(configManager.selectedConfig[listId]));
 	let columns = $derived(type?.columns || 2);
 	let maxItems = $derived(type?.maxItems ?? 0);
 	let effectiveVariant = $derived(forceVariant ?? (
@@ -62,7 +64,7 @@
 	));
 	// Own headless setting applies to dockList, the classic row stack, grid and
 	// split; other layouts manage their header visibility differently.
-	let effectiveHeadless = $derived(headless || (CST.LIST_LAYOUTS_WITH_HEADLESS.includes(layout) && (type?.[CST.TYPE_HEADLESS] ?? false)));
+	let effectiveHeadless = $derived(headless || (CST.LIST_LAYOUTS_WITH_HEADLESS.includes(storedLayout) && (type?.[CST.TYPE_HEADLESS] ?? false)));
 
 	let source = $derived(configManager.selectedConfig[listId]?.source ?? { kind: CST.SOURCE_KIND_MANUAL });
 	let isSmartList = $derived(source.kind !== CST.SOURCE_KIND_MANUAL);
@@ -206,25 +208,10 @@
 		scheduleCloseFlyout(listId);
 	}
 
-	function getSetAllChannelsInConfig() {
-		let set = new Set();
-		let c = (listItem) => {
-			for (let currentItem of listItem) {
-				if (currentItem.channel_id) {
-					set.add(currentItem.channel_id)
-				} else if (currentItem.type === CST.TYPE_LIST && configManager.selectedConfig[currentItem.id]?.items?.length) {
-					c(configManager.selectedConfig[currentItem.id].items);
-				}
-			}
-		}
-		c(configManager.selectedConfig.rootList.items);
-		return set;
-	}
-
 	function getChannelsInConfigFor(id) {
 		let set = new Set();
 		let currentList = configManager.selectedConfig[id];
-		if (currentList?.items?.length) {
+		if (currentList?.items?.length && allowsDirectChannels(currentList)) {
 			for (let currentItem of currentList.items) {
 				if (currentItem.channel_id) {
 					set.add(currentItem.channel_id)
@@ -315,7 +302,7 @@
 	}
 
 	function getAllOtherChannels(ref, item, sortOverride) {
-		let set = getSetAllChannelsInConfig();
+		let set = getPlacedChannelIds(configManager.selectedConfig);
 		let list = [];
 		let c = 0;
 		for (let ch of ref) {
@@ -569,7 +556,8 @@
 								</div>
 							{/each}
 						</div>
-						{@render itemsList(renderedItems.filter(i => i.type !== CST.TYPE_LIST), false)}
+						<!-- The collector block stays in saved configs: hiding it would hide every unplaced channel. -->
+						{@render itemsList(renderedItems.filter(i => i.type === CST.TYPE_SEPARATOR || i.channel_id < 0), false)}
 					</div>
 				</div>
 			{:else}

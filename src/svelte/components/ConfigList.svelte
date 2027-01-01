@@ -7,6 +7,7 @@
 	import { get } from 'svelte/store';
 	import Self from './ConfigList.svelte'
     import CogBtn from './CogBtn.svelte';
+    import { effectiveLayout } from '../layoutRules';
     import LayoutStackIcon from './icons/LayoutStackIcon.svelte';
     import LayoutSplitIcon from './icons/LayoutSplitIcon.svelte';
     import LayoutFlyoutIcon from './icons/LayoutFlyoutIcon.svelte';
@@ -19,7 +20,6 @@
 
 	let { configManager, listId, requestDeleteToParent, addRootNode = $bindable(), addRootSeparator = $bindable() } = $props()
 
-	// type.layout is missing on configs saved before layouts existed: falls back to STACK, same as the renderer.
 	const LAYOUT_ICONS = {
 		[CST.LIST_LAYOUT_STACK]: LayoutStackIcon,
 		[CST.LIST_LAYOUT_SPLIT]: LayoutSplitIcon,
@@ -28,7 +28,7 @@
 		[CST.LIST_LAYOUT_GRID]: LayoutGridIcon,
 		[CST.LIST_LAYOUT_DOCK]: LayoutDockIcon,
 	};
-	let LayoutIcon = $derived(LAYOUT_ICONS[configManager.selectedConfig[listId]?.type?.layout ?? CST.LIST_LAYOUT_STACK] ?? LayoutStackIcon);
+	let LayoutIcon = $derived(LAYOUT_ICONS[effectiveLayout(configManager.selectedConfig[listId])] ?? LayoutStackIcon);
 
 	// Rule-driven content: dropping a channel here would just be discarded on
 	// the next kind change, so the zone refuses drops from other lists.
