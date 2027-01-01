@@ -25,6 +25,13 @@ export function effectiveLayout(list: any): number {
 	return isAutomaticList(list) && LAYOUTS_WITHOUT_CHANNELS.includes(stored) ? CST.LIST_LAYOUT_STACK : stored;
 }
 
+/** Where a list puts its offline channels: they have no viewers to be mixed in by. */
+export function offlineMode(list: any): number {
+	const stored = list?.type?.[CST.TYPE_OFFLINE] ?? CST.OFFLINE_HIDDEN;
+	if (stored === CST.OFFLINE_HIDDEN || isAutomaticList(list)) return CST.OFFLINE_HIDDEN;
+	return list.sort === CST.VIEWER_SORT ? CST.OFFLINE_BOTTOM : stored;
+}
+
 export function allowsDirectChannels(list: any): boolean {
 	return !LAYOUTS_WITHOUT_CHANNELS.includes(effectiveLayout(list));
 }

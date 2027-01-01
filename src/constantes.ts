@@ -139,6 +139,17 @@ export const TYPE_CHEVRON = 'chevron';
 export const TYPE_EXCLUSIVE = 'exclusive';
 export const TYPE_HEADLESS = 'headless';
 
+export const TYPE_OFFLINE = 'offline';
+// Hidden is 0: a config saved before the option existed keeps hiding them.
+export const OFFLINE_HIDDEN = 0;
+export const OFFLINE_MIXED = 1;
+export const OFFLINE_BOTTOM = 2;
+export const OFFLINE_OPTIONS = [
+  {id: OFFLINE_HIDDEN, name: 'offlineMode.hidden'},
+  {id: OFFLINE_MIXED, name: 'offlineMode.mixed'},
+  {id: OFFLINE_BOTTOM, name: 'offlineMode.bottom'},
+];
+
 // All false by default: a config saved before they existed keeps rendering as
 // it did.
 export const TYPE_OPTIONS = [
@@ -451,6 +462,7 @@ export function createNewList(): t.I_NEW_LIST {
       [TYPE_CHEVRON]: false,
       [TYPE_EXCLUSIVE]: false,
       [TYPE_HEADLESS]: false,
+      [TYPE_OFFLINE]: OFFLINE_HIDDEN,
       layout: LIST_LAYOUT_STACK,
       columns: 2, // split + grid
       maxItems: 0 // 0 = unlimited

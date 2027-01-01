@@ -15,9 +15,10 @@
       "sorting": "Unutar svakog popisa birate kako se kanali redaju: po broju gledatelja, abecednim redom ili prilagođenim redoslijedom koji sami postavite premještanjem kanala.",
       "outsideTitle": "Kanali izvan svih popisa",
       "outside": "Kanali koje niste smjestili ni u jedan popis nisu izgubljeni: ostaju grupirani zajedno i možete ih također organizirati, pa svaki kanal koji pratite ostaje dostupan iz bočne trake.",
-      "offlineTitle": "Kanali izvan mreže nikada se ne prikazuju",
-      "offline": "Kanal koji ne emitira nikada se ne pojavljuje u bočnoj traci. To vrijedi i za same popise: popis čiji su svi kanali izvan mreže potpuno nestaje, pa bočna traka uvijek prikazuje samo ono što doista možete gledati upravo sada.",
-      "offlineAllOther": "Jedina iznimka: element «{allOther}» prikazuje i praćene kanale koji su izvan mreže, posivljene ispod onih uživo, kako bi svaki kanal ostao dostupan.",
+      "offlineTitle": "Offline kanali",
+      "offline": "Prema zadanim postavkama kanal koji ne emitira ne pojavljuje se u bočnoj traci. To vrijedi i za same popise: popis čiji su svi kanali izvan mreže potpuno nestaje, pa bočna traka prikazuje samo ono što možete gledati upravo sada.",
+      "offlineOption": "Da biste vidjeli i offline kanale nekog popisa, promijenite njegovu postavku «{option}» na ploči za konfiguraciju.",
+      "offlineAllOther": "Element «{allOther}» uvijek prikazuje praćene kanale koji su izvan mreže, posivljene ispod onih uživo, kako bi svaki kanal ostao dostupan.",
       "offlineAlwaysShow": "Ako želite da popis ostane vidljiv čak i kada nitko u njemu nije uživo, uključite njegovo ponašanje «{behaviour}». Popis također ostaje vidljiv kada jedan od njegovih podpopisa ima nešto uživo ili kada sadrži element «Svi ostali kanali»."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "popis je već proširen kada se Twitch učita. Isključite to za popise koje želite pregledavati samo povremeno.",
       "behaviourHover": "popis se otvara čim miš prijeđe preko njegova zaglavlja i zatvara se kada ga napustite. Zgodno za brzi pogled na popis bez klikanja.",
       "behaviourClick": "klik na zaglavlje otvara ili zatvara popis. Ostavite uključeno, osim ako želite popis koji se može otvoriti samo prelaskom miša.",
-      "behaviourAlways": "zaglavlje popisa ostaje u bočnoj traci i kad nijedan kanal nije uživo; offline kanali ostaju skriveni. Zadano isključeno: popis bez ikoga uživo nestaje.",
+      "behaviourAlways": "zaglavlje popisa ostaje u bočnoj traci i kad nijedan kanal nije uživo; to ne prikazuje offline kanale. Zadano isključeno: popis koji nema što prikazati nestaje.",
       "behaviourExclusive": "otvaranje jednog podpopisa ovog popisa zatvara ostale, pa ostaje proširen samo jedan. Korisno na popisu koji sadrži više podpopisa, kako bočna traka ne bi postala predugačka kada je više njih otvoreno istodobno.",
       "sortModeTitle": "Način razvrstavanja",
       "sortModeIntro": "Dostupna su tri načina razvrstavanja: «{custom}», «{viewer}» i «{alpha}».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "skriva zaglavlje: prikazuje se samo sadržaj, uvijek otvoren. Dostupno za Redove, Stupce, Mrežu i Traku.",
       "headerChevron": "prikazuje malu strelicu ispred ikone koja se okreće pri otvaranju. Ne nudi se uz ikone kuta i križa jer one to već pokazuju.",
       "maxItems": "prikazuju se samo prve stavke popisa, ostale su sklopljene iza retka « +N ». 0 znači bez ograničenja. Ne nudi se u Stupcima i Karticama.",
+      "offlineChannels": "offline kanali prema zadanim su postavkama skriveni. «{mixed}» ih prikazuje posivljene među ostalima prema razvrstavanju popisa; «{bottom}» ih grupira nakon ostalog. Pri razvrstavanju po broju gledatelja uvijek su na dnu. Uz najveći broj stavki offline kanali skupljaju se prvi. Nije dostupno za automatske popise, koji sadrže samo kanale uživo.",
       "separators": "Gumb — dodaje razdjelnik, crtu s neobaveznim natpisom, za podjelu popisa na dijelove. Razdjelnici se vide samo uz prilagođeno razvrstavanje: okomita crta u Traci, cijeli redak u Mreži.",
       "cycleNoHeader": "Popis bez zaglavlja nema strelice: sve se kategorije prikazuju zajedno."
     },
@@ -325,6 +327,8 @@
     "behavior": "Ponašanje",
     "sortStrategy": "Prilagođeno: vaš redoslijed. Abecedno i gledatelji: kanali se razvrstavaju automatski. Podpopisi tada prelaze ispod, a razdjelnici se skrivaju.",
     "sortMode": "Način razvrstavanja",
+    "offlineChannels": "Offline kanali",
+    "offlineChannelsHelp": "Prikazuje offline kanale ovog popisa posivljene, pomiješane s ostalima ili grupirane na dnu.",
     "style": "Stil",
     "headerSize": "Veličina zaglavlja",
     "listHeaderIcon": "Ikona zaglavlja popisa",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Zadrži zaglavlje kad nitko nije uživo",
-      "tooltip": "Zaglavlje popisa ostaje u bočnoj traci i kad nitko s popisa nije uživo. Offline kanali ostaju skriveni."
+      "tooltip": "Zaglavlje popisa ostaje u bočnoj traci i kad nitko s popisa nije uživo. Ne prikazuje offline kanale."
     },
     "keepOneOpener": "Popis mora imati barem jedan način otvaranja"
   },
@@ -500,6 +504,12 @@
     "custom": "Prilagođeno razvrstavanje",
     "viewer": "Razvrstavanje po broju gledatelja",
     "alpha": "Abecedno razvrstavanje"
+  },
+  "offlineMode": {
+    "hidden": "Skriveni",
+    "mixed": "Pomiješani",
+    "bottom": "Na dnu",
+    "noMixedByViewers": "Offline kanali nemaju gledatelje po kojima bi se razvrstali"
   },
   "headerHeight": {
     "medium": "Srednje",

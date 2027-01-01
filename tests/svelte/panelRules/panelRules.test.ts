@@ -25,7 +25,7 @@ const expected = (...keys: string[]) => keys.sort();
 
 describe('options shown per layout', () => {
 	it('Rows', () => {
-		expect(shown(ROWS)).toEqual(expected('sort', 'maxItems', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon', 'rail'));
+		expect(shown(ROWS)).toEqual(expected('sort', 'maxItems', 'offline', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon', 'rail'));
 	});
 
 	it('Columns', () => {
@@ -33,7 +33,7 @@ describe('options shown per layout', () => {
 	});
 
 	it('Flyout', () => {
-		expect(shown(FLYOUT)).toEqual(expected('sort', 'maxItems', 'autoRotate', 'alwaysShow', ...HEADER, 'icon'));
+		expect(shown(FLYOUT)).toEqual(expected('sort', 'maxItems', 'offline', 'autoRotate', 'alwaysShow', ...HEADER, 'icon'));
 	});
 
 	it('Tabs', () => {
@@ -41,17 +41,17 @@ describe('options shown per layout', () => {
 	});
 
 	it('Grid', () => {
-		expect(shown(GRID)).toEqual(expected('columns', 'sort', 'maxItems', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon', 'rail'));
+		expect(shown(GRID)).toEqual(expected('columns', 'sort', 'maxItems', 'offline', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon', 'rail'));
 	});
 
 	it('Dock', () => {
-		expect(shown(DOCK)).toEqual(expected('liveHalo', 'sort', 'maxItems', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon'));
+		expect(shown(DOCK)).toEqual(expected('liveHalo', 'sort', 'maxItems', 'offline', 'autoRotate', ...EXPANSION, 'headless', ...HEADER, 'icon'));
 	});
 
 	it.each([
-		[ROWS, [ALWAYS, 'sort', 'maxItems', 'headless', 'rail']],
-		[GRID, [ALWAYS, 'columns', 'sort', 'maxItems', 'headless', 'rail']],
-		[DOCK, [ALWAYS, 'liveHalo', 'sort', 'maxItems', 'headless']],
+		[ROWS, [ALWAYS, 'sort', 'maxItems', 'offline', 'headless', 'rail']],
+		[GRID, [ALWAYS, 'columns', 'sort', 'maxItems', 'offline', 'headless', 'rail']],
+		[DOCK, [ALWAYS, 'liveHalo', 'sort', 'maxItems', 'offline', 'headless']],
 		[COLUMNS, [ALWAYS, 'headless', 'rail']]
 	])('without header, layout %i', (layout, keys) => {
 		expect(shown(layout, { headless: true }, layout === COLUMNS ? [sub(2)] : [channel(1)])).toEqual(expected(...keys));

@@ -15,9 +15,10 @@
       "sorting": "Inuti varje lista väljer du hur kanalerna ordnas: efter antal tittare, i bokstavsordning eller i en egen ordning som du själv bestämmer genom att flytta kanalerna.",
       "outsideTitle": "Kanaler utanför alla listor",
       "outside": "Kanaler som du inte har placerat i någon lista går inte förlorade: de hålls grupperade tillsammans och kan också ordnas, så att varje kanal du följer förblir nåbar från sidofältet.",
-      "offlineTitle": "Frånkopplade kanaler visas aldrig",
-      "offline": "En kanal som inte sänder dyker aldrig upp i sidofältet. Detta gäller även listorna själva: en lista vars kanaler alla är frånkopplade försvinner helt, så sidofältet visar alltid bara det du faktiskt kan titta på just nu.",
-      "offlineAllOther": "Enda undantaget: elementet ”{allOther}” visar även de följda kanaler som är frånkopplade, gråtonade under dem som är live, så att varje kanal förblir nåbar.",
+      "offlineTitle": "Offlinekanaler",
+      "offline": "Som standard visas inte en kanal som inte sänder i sidofältet. Detta gäller även listorna själva: en lista vars kanaler alla är offline försvinner helt, så sidofältet visar bara det du kan titta på just nu.",
+      "offlineOption": "Om du även vill se en listas offlinekanaler ändrar du dess inställning ”{option}” i konfigurationspanelen.",
+      "offlineAllOther": "Elementet ”{allOther}” visar alltid de följda kanaler som är offline, gråtonade under dem som är live, så att varje kanal förblir nåbar.",
       "offlineAlwaysShow": "Om du vill att en lista ska förbli synlig även när ingen i den är live, slå på dess beteende ”{behaviour}”. En lista förblir också synlig när någon av dess underlistor har något live, eller när den innehåller elementet ”Alla andra kanaler”."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "listan är redan utfälld när Twitch laddas. Slå av det för listor som du bara vill titta till då och då.",
       "behaviourHover": "listan öppnas så snart musen passerar över dess rubrik och stängs när du lämnar den. Bekvämt för att kika på en lista utan att klicka.",
       "behaviourClick": "ett klick på rubriken öppnar eller stänger listan. Låt det vara på om du inte vill ha en lista som bara kan öppnas genom hovring.",
-      "behaviourAlways": "listans rubrik ligger kvar i sidofältet även när ingen är live; offlinekanaler förblir dolda. Av som standard: en lista utan sändningar försvinner.",
+      "behaviourAlways": "listans rubrik ligger kvar i sidofältet även när ingen är live; det visar inte offlinekanaler. Av som standard: en lista utan något att visa försvinner.",
       "behaviourExclusive": "att öppna en av den här listans underlistor stänger de andra, så bara en förblir utfälld. Användbart på en lista som håller flera underlistor, för att hindra sidofältet från att bli för långt när mer än en av dem är öppen samtidigt.",
       "sortModeTitle": "Sorteringsläge",
       "sortModeIntro": "Tre sorteringslägen finns: ”{custom}”, ”{viewer}” och ”{alpha}”.",
@@ -159,6 +160,7 @@
       "headerNoHeader": "döljer rubriken: bara innehållet visas, alltid öppet. Finns för Rader, Kolumner, Rutnät och Docka.",
       "headerChevron": "visar en liten pil före ikonen som vrids när listan öppnas. Erbjuds inte med ikonerna vinkel och kryss, som redan visar det.",
       "maxItems": "bara listans första poster visas, resten fälls in bakom en rad « +N ». 0 betyder ingen gräns. Erbjuds inte för kolumner och flikar.",
+      "offlineChannels": "offlinekanaler är dolda som standard. ”{mixed}” visar dem gråtonade bland de andra enligt listans sortering; ”{bottom}” samlar dem efter resten. Vid sortering efter antal tittare hamnar de alltid längst ned. Med ett högsta antal poster fälls offlinekanaler ihop först. Erbjuds inte för automatiska listor, som bara innehåller livekanaler.",
       "separators": "Knappen — lägger till en avdelare, en linje med valfri etikett, för att dela upp listan. Avdelare syns bara med anpassad sortering: lodrätt streck i Docka, hel rad i Rutnät.",
       "cycleNoHeader": "En lista utan rubrik har inga pilar: alla kategorier visas tillsammans."
     },
@@ -325,6 +327,8 @@
     "behavior": "Beteende",
     "sortStrategy": "Anpassad: din egen ordning. Alfabetisk och tittare: kanalerna sorteras automatiskt. Underlistor hamnar då nedanför och avdelare döljs.",
     "sortMode": "Sorteringsläge",
+    "offlineChannels": "Offlinekanaler",
+    "offlineChannelsHelp": "Visar listans offlinekanaler gråtonade, antingen blandade med de andra eller samlade längst ned.",
     "style": "Stil",
     "headerSize": "Storlek på listhuvud",
     "listHeaderIcon": "Ikon för listhuvud",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Behåll rubriken när ingen är live",
-      "tooltip": "Listans rubrik ligger kvar i sidofältet även när ingen i listan är live. Offlinekanaler förblir dolda."
+      "tooltip": "Listans rubrik ligger kvar i sidofältet även när ingen i listan är live. Den visar inte offlinekanaler."
     },
     "keepOneOpener": "En lista behöver minst ett sätt att öppnas"
   },
@@ -500,6 +504,12 @@
     "custom": "Anpassad sortering",
     "viewer": "Sortering efter antal tittare",
     "alpha": "Alfabetisk sortering"
+  },
+  "offlineMode": {
+    "hidden": "Dolda",
+    "mixed": "Blandade",
+    "bottom": "Längst ned",
+    "noMixedByViewers": "Offlinekanaler har inga tittare att sorteras efter"
   },
   "headerHeight": {
     "medium": "Mellan",

@@ -11,7 +11,7 @@
     import SourceRuleEditor from "./SourceRuleEditor.svelte";
     import { applyListDefaults } from '../configSnapshot.js';
     import { confirmRequest } from '../event.svelte.js';
-    import { effectiveLayout, layoutRefusal, allowsDirectChannels, countDirectChannels, removeDirectChannels, applyLayout } from '../layoutRules';
+    import { effectiveLayout, layoutRefusal, allowsDirectChannels, countDirectChannels, removeDirectChannels, applyLayout, offlineMode } from '../layoutRules';
     import { getPanelVisibility, isLastOpener } from '../panelRules';
     import { refusalText } from '../refusalText.js';
 
@@ -182,6 +182,16 @@
                             <SortSelect bind:value={listConfig.sort} options={sortSelectOptions}/>
                         {/snippet}
                         {@render selectRow('configPannel.sortMode', 'configPannel.sortStrategy', sortSelect)}
+                    {/if}
+                    {#if shows.offline}
+                        {#snippet offlineSelect()}
+                            <SortSelect
+                                value={offlineMode(listConfig)}
+                                options={CST.OFFLINE_OPTIONS}
+                                disabledReason={(id) => id === CST.OFFLINE_MIXED && listConfig.sort === CST.VIEWER_SORT ? $_('offlineMode.noMixedByViewers') : null}
+                                onselect={(id) => listConfig.type[CST.TYPE_OFFLINE] = id}/>
+                        {/snippet}
+                        {@render selectRow('configPannel.offlineChannels', 'configPannel.offlineChannelsHelp', offlineSelect)}
                     {/if}
                     {#if shows.maxItems}
                         <div class="row">

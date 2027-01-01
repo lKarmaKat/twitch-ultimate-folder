@@ -320,6 +320,7 @@ import { api } from '../../browserApi.js';
 
     <h3 id="offline">{$_('help.purpose.offlineTitle')}</h3>
     <p>{$_('help.purpose.offline')}</p>
+    <p>{$_('help.purpose.offlineOption', { values: { option: $_('configPannel.offlineChannels') } })}</p>
     <p>{$_('help.purpose.offlineAllOther', { values: { allOther: $_('display.allOtherChannels') } })}</p>
     <p>{$_('help.purpose.offlineAlwaysShow', { values: { behaviour: $_('behaviour.showEvenIfOffline.label') } })}</p>
 
@@ -482,6 +483,13 @@ import { api } from '../../browserApi.js';
         <p>
           {$_('help.createConfig.sortModeSmart', { values: {
             custom: $_('sort.custom'), viewer: $_('sort.viewer')
+          } })}
+        </p>
+
+        <h5>{$_('configPannel.offlineChannels')}</h5>
+        <p>
+          {$_('help.createConfig.offlineChannels', { values: {
+            mixed: $_('offlineMode.mixed'), bottom: $_('offlineMode.bottom')
           } })}
         </p>
 

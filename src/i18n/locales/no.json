@@ -15,9 +15,10 @@
       "sorting": "Inni hver liste velger du hvordan kanalene ordnes: etter antall seere, i alfabetisk rekkefølge, eller i en egendefinert rekkefølge du selv setter ved å flytte kanalene.",
       "outsideTitle": "Kanaler utenfor alle lister",
       "outside": "Kanaler du ikke har plassert i noen liste, går ikke tapt: de holdes gruppert sammen, og du kan organisere dem også, slik at hver kanal du følger forblir tilgjengelig fra sidefeltet.",
-      "offlineTitle": "Frakoblede kanaler vises aldri",
-      "offline": "En kanal som ikke sender, dukker aldri opp i sidefeltet. Dette gjelder også listene selv: en liste der alle kanalene er frakoblet, forsvinner helt, slik at sidefeltet alltid bare viser det du faktisk kan se akkurat nå.",
-      "offlineAllOther": "Eneste unntak: elementet «{allOther}» viser også kanalene du følger som er frakoblet, gråtonet under dem som er direkte, slik at alle kanaler forblir tilgjengelige.",
+      "offlineTitle": "Frakoblede kanaler",
+      "offline": "Som standard vises ikke en kanal som ikke sender, i sidefeltet. Dette gjelder også listene selv: en liste der alle kanalene er frakoblet, forsvinner helt, slik at sidefeltet bare viser det du kan se akkurat nå.",
+      "offlineOption": "Vil du også se de frakoblede kanalene i en liste, endrer du innstillingen «{option}» for listen i konfigurasjonspanelet.",
+      "offlineAllOther": "Elementet «{allOther}» viser alltid kanalene du følger som er frakoblet, gråtonet under dem som er direkte, slik at alle kanaler forblir tilgjengelige.",
       "offlineAlwaysShow": "Hvis du vil at en liste skal forbli synlig selv når ingen i den er direkte, slår du på oppførselen «{behaviour}» for den. En liste forblir også synlig når en av underlistene har noe direkte, eller når den inneholder elementet «Alle andre kanaler»."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "listen er allerede utvidet når Twitch lastes. Skru dette av for lister du bare vil se på en gang iblant.",
       "behaviourHover": "listen åpner seg så snart musen passerer over overskriften, og lukkes når du forlater den. Praktisk for å ta en titt på en liste uten å klikke.",
       "behaviourClick": "å klikke på overskriften åpner eller lukker listen. La denne stå på med mindre du vil ha en liste som bare kan åpnes ved hover.",
-      "behaviourAlways": "listeoverskriften blir værende i sidefeltet selv når ingen er live; frakoblede kanaler forblir skjult. Av som standard: en liste uten sendinger forsvinner.",
+      "behaviourAlways": "listeoverskriften blir værende i sidefeltet selv når ingen er live; dette viser ikke frakoblede kanaler. Av som standard: en liste uten noe å vise forsvinner.",
       "behaviourExclusive": "å åpne en av denne listens underlister lukker de andre, slik at bare én forblir utvidet. Nyttig på en liste med flere underlister, for å hindre at sidefeltet blir for langt når mer enn én av dem er åpen samtidig.",
       "sortModeTitle": "Sorteringsmodus",
       "sortModeIntro": "Tre sorteringsmoduser er tilgjengelige: «{custom}», «{viewer}» og «{alpha}».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "skjuler overskriften: bare innholdet vises, alltid åpent. Finnes for Rader, Kolonner, Rutenett og Dokk.",
       "headerChevron": "viser en liten pil foran ikonet som dreies når listen åpnes. Tilbys ikke med ikonene vinkel og kryss, som allerede viser det.",
       "maxItems": "bare de første oppføringene vises, resten foldes bak en rad « +N ». 0 betyr ingen grense. Tilbys ikke for kolonner og faner.",
+      "offlineChannels": "frakoblede kanaler er skjult som standard. «{mixed}» viser dem gråtonet blant de andre etter sorteringen i listen; «{bottom}» samler dem etter resten. Ved sortering etter antall seere havner de alltid nederst. Med et maksimalt antall oppføringer brettes frakoblede kanaler sammen først. Tilbys ikke for automatiske lister, som bare inneholder direktesendte kanaler.",
       "separators": "Knappen — legger til en skillelinje med valgfri etikett for å dele opp listen. Skillelinjer vises bare med egendefinert sortering: loddrett strek i Dokk, hel rad i Rutenett.",
       "cycleNoHeader": "En liste uten overskrift har ingen piler: alle kategoriene vises sammen."
     },
@@ -325,6 +327,8 @@
     "behavior": "Atferd",
     "sortStrategy": "Egendefinert: din egen rekkefølge. Alfabetisk og seere: kanalene sorteres automatisk. Underlister flyttes da nedenfor og skillelinjer skjules.",
     "sortMode": "Sorteringsmodus",
+    "offlineChannels": "Frakoblede kanaler",
+    "offlineChannelsHelp": "Viser listens frakoblede kanaler gråtonet, enten blandet med de andre eller samlet nederst.",
     "style": "Stil",
     "headerSize": "Størrelse på listeoverskrift",
     "listHeaderIcon": "Ikon for listeoverskrift",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Behold overskriften når ingen er live",
-      "tooltip": "Listeoverskriften blir værende i sidefeltet selv når ingen i listen er live. Frakoblede kanaler forblir skjult."
+      "tooltip": "Listeoverskriften blir værende i sidefeltet selv når ingen i listen er live. Den viser ikke frakoblede kanaler."
     },
     "keepOneOpener": "En liste trenger minst én måte å åpnes på"
   },
@@ -500,6 +504,12 @@
     "custom": "Egendefinert sortering",
     "viewer": "Sortering etter antall seere",
     "alpha": "Alfabetisk sortering"
+  },
+  "offlineMode": {
+    "hidden": "Skjult",
+    "mixed": "Blandet inn",
+    "bottom": "Nederst",
+    "noMixedByViewers": "Frakoblede kanaler har ingen seere å sortere etter"
   },
   "headerHeight": {
     "medium": "Middels",

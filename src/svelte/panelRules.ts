@@ -1,5 +1,5 @@
 import * as CST from '../constantes';
-import { effectiveLayout, showsDirectChannels, countDirectChannels } from './layoutRules';
+import { effectiveLayout, showsDirectChannels, countDirectChannels, allowsDirectChannels, isAutomaticList } from './layoutRules';
 import { ICON_ANGLE, ICON_CROSS } from './components/icons/ids';
 
 const OPENERS = [CST.EXTENDED_ON_STARTUP, CST.EXTENDEDS_ON_HOVER, CST.EXTENDEDS_ON_CLICK];
@@ -72,6 +72,8 @@ export function getPanelVisibility(config: any, listId: string) {
 
 		sort: sortReorders(config, list),
 		maxItems: !groupsSubLists,
+		offline: !isAutomaticList(list)
+			&& (allowsDirectChannels(list) || (showsDirectChannels(config, list) && countDirectChannels(list) > 0)),
 		autoRotate: hasHeader,
 
 		expansion: hasHeader && layout !== CST.LIST_LAYOUT_FLYOUT && layout !== CST.LIST_LAYOUT_TABS,

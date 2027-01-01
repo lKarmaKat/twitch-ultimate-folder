@@ -18,6 +18,7 @@ export function applyListDefaults(list: any): void {
 		if (list.type.layout === undefined) list.type.layout = CST.LIST_LAYOUT_STACK;
 		if (list.type.columns === undefined) list.type.columns = 2;
 		if (list.type.maxItems === undefined) list.type.maxItems = 0;
+		if (list.type[CST.TYPE_OFFLINE] === undefined) list.type[CST.TYPE_OFFLINE] = CST.OFFLINE_HIDDEN;
 	}
 	if (list.source === undefined) list.source = CST.createDefaultSource();
 	const others = list.items?.find((i: any) => i.channel_id === CST.ALL_OTHER_CHANNELS);

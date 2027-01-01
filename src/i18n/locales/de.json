@@ -15,9 +15,10 @@
       "sorting": "Innerhalb jeder Liste bestimmen Sie die Reihenfolge der Kanäle: nach Zuschauerzahl, alphabetisch oder in einer eigenen Reihenfolge, die Sie durch Verschieben der Kanäle selbst festlegen.",
       "outsideTitle": "Kanäle außerhalb jeder Liste",
       "outside": "Kanäle, die Sie in keine Liste eingeordnet haben, gehen nicht verloren: Sie bleiben zusammen gruppiert und lassen sich ebenfalls organisieren, sodass jeder Kanal, dem Sie folgen, über die Seitenleiste erreichbar bleibt.",
-      "offlineTitle": "Offline-Kanäle werden nie angezeigt",
-      "offline": "Ein Kanal, der nicht streamt, erscheint nie in der Seitenleiste. Das gilt auch für die Listen selbst: Eine Liste, deren Kanäle alle offline sind, verschwindet vollständig, sodass die Seitenleiste immer nur zeigt, was Sie gerade wirklich ansehen können.",
-      "offlineAllOther": "Einzige Ausnahme: Das Element „{allOther}“ zeigt auch die gefolgten Kanäle, die offline sind – ausgegraut unterhalb der Live-Kanäle –, damit jeder Kanal erreichbar bleibt.",
+      "offlineTitle": "Offline-Kanäle",
+      "offline": "Standardmäßig erscheint ein Kanal, der nicht streamt, nicht in der Seitenleiste. Das gilt auch für die Listen selbst: Eine Liste, deren Kanäle alle offline sind, verschwindet vollständig, sodass die Seitenleiste nur zeigt, was Sie gerade ansehen können.",
+      "offlineOption": "Um auch die Offline-Kanäle einer Liste zu sehen, ändern Sie im Konfigurationsbereich ihre Einstellung „{option}“.",
+      "offlineAllOther": "Das Element „{allOther}“ zeigt immer auch die gefolgten Kanäle, die offline sind – ausgegraut unterhalb der Live-Kanäle –, damit jeder Kanal erreichbar bleibt.",
       "offlineAlwaysShow": "Wenn eine Liste auch dann sichtbar bleiben soll, wenn niemand darin live ist, aktivieren Sie ihr Verhalten „{behaviour}“. Eine Liste bleibt außerdem sichtbar, wenn eine ihrer Unterlisten etwas Live-Inhalt enthält oder wenn sie das Element „Alle anderen Kanäle“ enthält."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "die Liste ist beim Laden von Twitch bereits ausgeklappt. Schalten Sie das für Listen aus, die Sie nur gelegentlich prüfen möchten.",
       "behaviourHover": "die Liste öffnet sich, sobald die Maus über ihre Kopfzeile fährt, und schließt sich, wenn Sie sie verlassen. Praktisch, um einen Blick auf eine Liste zu werfen, ohne zu klicken.",
       "behaviourClick": "ein Klick auf die Kopfzeile öffnet oder schließt die Liste. Lassen Sie das aktiviert, außer Sie möchten eine Liste, die sich nur per Hover öffnen lässt.",
-      "behaviourAlways": "die Kopfzeile bleibt in der Seitenleiste, auch wenn niemand aus der Liste live ist; Offline-Kanäle bleiben ausgeblendet. Standardmäßig aus: eine Liste ohne Live-Kanal verschwindet.",
+      "behaviourAlways": "die Kopfzeile bleibt in der Seitenleiste, auch wenn niemand aus der Liste live ist; Offline-Kanäle werden dadurch nicht angezeigt. Standardmäßig aus: eine Liste, die nichts anzuzeigen hat, verschwindet.",
       "behaviourExclusive": "das Öffnen einer Unterliste dieser Liste schließt die anderen, sodass immer nur eine ausgeklappt bleibt. Nützlich bei einer Liste mit mehreren Unterlisten, damit die Seitenleiste nicht zu lang wird, wenn mehrere davon gleichzeitig offen sind.",
       "sortModeTitle": "Sortiermodus",
       "sortModeIntro": "Drei Sortiermodi stehen zur Verfügung: „{custom}“, „{viewer}“ und „{alpha}“.",
@@ -159,6 +160,7 @@
       "headerNoHeader": "blendet die Kopfzeile aus: nur der Inhalt ist sichtbar, immer offen. Verfügbar bei Zeilen, Spalten, Raster und Leiste.",
       "headerChevron": "zeigt einen kleinen Pfeil vor dem Symbol, der sich beim Öffnen dreht. Nicht bei den Symbolen Winkel und Kreuz, die das bereits zeigen.",
       "maxItems": "nur die ersten Einträge der Liste werden gezeigt, der Rest klappt hinter eine Zeile « +N ». 0 bedeutet unbegrenzt. Nicht bei Spalten und Reitern.",
+      "offlineChannels": "Offline-Kanäle sind standardmäßig ausgeblendet. „{mixed}“ zeigt sie ausgegraut zwischen den anderen gemäß der Sortierung der Liste; „{bottom}“ gruppiert sie nach dem Rest. Bei Sortierung nach Zuschauerzahl stehen sie immer unten. Bei begrenzter Anzahl von Einträgen werden Offline-Kanäle zuerst eingeklappt. Nicht verfügbar für automatische Listen, die nur Live-Kanäle enthalten.",
       "separators": "Die Schaltfläche — fügt einen Trenner hinzu, eine Linie mit optionaler Beschriftung, um eine Liste zu gliedern. Trenner erscheinen nur bei benutzerdefinierter Sortierung: senkrecht in der Leiste, als ganze Zeile im Raster.",
       "cycleNoHeader": "Eine Liste ohne Kopfzeile hat keine Pfeile: alle Kategorien werden zusammen angezeigt."
     },
@@ -325,6 +327,8 @@
     "behavior": "Verhalten",
     "sortStrategy": "Benutzerdefiniert: Ihre eigene Reihenfolge. Alphabetisch und Zuschauer: Kanäle werden automatisch sortiert. Unterlisten rücken dann darunter und Trenner werden ausgeblendet.",
     "sortMode": "Sortiermodus",
+    "offlineChannels": "Offline-Kanäle",
+    "offlineChannelsHelp": "Zeigt die Offline-Kanäle dieser Liste ausgegraut an, unter die anderen gemischt oder unten gruppiert.",
     "style": "Stil",
     "headerSize": "Kopfzeilengröße",
     "listHeaderIcon": "Symbol der Listenkopfzeile",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Kopfzeile behalten, wenn niemand live ist",
-      "tooltip": "Die Kopfzeile der Liste bleibt in der Seitenleiste, auch wenn niemand aus der Liste live ist. Offline-Kanäle bleiben ausgeblendet."
+      "tooltip": "Die Kopfzeile der Liste bleibt in der Seitenleiste, auch wenn niemand aus der Liste live ist. Offline-Kanäle werden dadurch nicht angezeigt."
     },
     "keepOneOpener": "Eine Liste braucht mindestens eine Möglichkeit, sich zu öffnen"
   },
@@ -500,6 +504,12 @@
     "custom": "Benutzerdefinierte Sortierung",
     "viewer": "Sortierung nach Zuschauerzahl",
     "alpha": "Alphabetische Sortierung"
+  },
+  "offlineMode": {
+    "hidden": "Ausgeblendet",
+    "mixed": "Gemischt",
+    "bottom": "Unten",
+    "noMixedByViewers": "Offline-Kanäle haben keine Zuschauerzahl, nach der sortiert werden kann"
   },
   "headerHeight": {
     "medium": "Mittel",

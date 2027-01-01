@@ -15,9 +15,10 @@
       "sorting": "Dentro de cada lista eliges cómo se ordenan los canales: por número de espectadores, en orden alfabético o en un orden personalizado que defines tú mismo moviendo los canales.",
       "outsideTitle": "Canales fuera de toda lista",
       "outside": "Los canales que no hayas colocado en ninguna lista no se pierden: siguen agrupados y también puedes organizarlos, de modo que todos los canales que sigues siguen siendo accesibles desde la barra lateral.",
-      "offlineTitle": "Los canales desconectados nunca se muestran",
-      "offline": "Un canal que no está emitiendo nunca aparece en la barra lateral. Esto también se aplica a las propias listas: una lista cuyos canales están todos desconectados desaparece por completo, así la barra lateral solo muestra lo que puedes ver ahora mismo.",
-      "offlineAllOther": "Única excepción: el elemento «{allOther}» también muestra los canales que sigues que están desconectados, en gris debajo de los que están en directo, para que todos tus canales sigan siendo accesibles.",
+      "offlineTitle": "Canales desconectados",
+      "offline": "Por defecto, un canal que no está emitiendo no aparece en la barra lateral. Esto también se aplica a las propias listas: una lista cuyos canales están todos desconectados desaparece por completo, así la barra lateral solo muestra lo que puedes ver ahora mismo.",
+      "offlineOption": "Para ver también los canales desconectados de una lista, cambia su ajuste «{option}» en el panel de configuración.",
+      "offlineAllOther": "El elemento «{allOther}» siempre muestra los canales que sigues que están desconectados, en gris debajo de los que están en directo, para que todos tus canales sigan siendo accesibles.",
       "offlineAlwaysShow": "Si quieres que una lista siga visible aunque nadie en ella esté en directo, activa su comportamiento «{behaviour}». Una lista también permanece visible cuando una de sus sublistas tiene contenido en directo, o cuando contiene el elemento «Todos los demás canales»."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "la lista ya está desplegada cuando Twitch carga. Desactívalo para las listas que solo quieres consultar de vez en cuando.",
       "behaviourHover": "la lista se abre en cuanto el ratón pasa por su encabezado, y se cierra al salir. Cómodo para echar un vistazo a una lista sin hacer clic.",
       "behaviourClick": "hacer clic en el encabezado abre o cierra la lista. Déjalo activado salvo que quieras una lista que solo se pueda abrir pasando el cursor.",
-      "behaviourAlways": "el encabezado de la lista permanece en la barra lateral aunque ninguno de sus canales esté en directo; los canales desconectados siguen ocultos. Desactivado por defecto: una lista sin nadie emitiendo desaparece.",
+      "behaviourAlways": "el encabezado de la lista permanece en la barra lateral aunque ninguno de sus canales esté en directo; no muestra los canales desconectados. Desactivado por defecto: una lista sin nada que mostrar desaparece.",
       "behaviourExclusive": "abrir una de las sublistas de esta lista cierra las demás, de modo que solo una queda desplegada. Útil en una lista que contiene varias sublistas, para evitar que la barra lateral se alargue demasiado cuando hay más de una abierta a la vez.",
       "sortModeTitle": "Modo de ordenación",
       "sortModeIntro": "Hay tres modos de ordenación disponibles: «{custom}», «{viewer}» y «{alpha}».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "oculta el encabezado: solo se muestra el contenido, siempre abierto. Disponible en Filas, Columnas, Cuadrícula y Barra.",
       "headerChevron": "muestra una pequeña flecha antes del icono que gira al abrir la lista. No se ofrece con los iconos de ángulo y cruz, que ya lo indican.",
       "maxItems": "solo se muestran las primeras entradas de la lista y el resto se pliega tras una fila « +N ». 0 significa sin límite. No se ofrece en Columnas ni Pestañas.",
+      "offlineChannels": "los canales desconectados están ocultos por defecto. «{mixed}» los muestra en gris entre los demás, siguiendo el orden de la lista; «{bottom}» los agrupa después del resto. Con el orden por número de espectadores siempre van al final. Con un número máximo de entradas, los canales desconectados se pliegan primero. No se ofrece en las listas automáticas, que solo contienen canales en directo.",
       "separators": "El botón — añade un separador, una línea con etiqueta opcional, para dividir una lista en secciones. Los separadores solo aparecen con el orden personalizado: línea vertical en Barra, fila completa en Cuadrícula.",
       "cycleNoHeader": "Una lista sin encabezado no tiene flechas: todas sus categorías se muestran juntas."
     },
@@ -325,6 +327,8 @@
     "behavior": "Comportamiento",
     "sortStrategy": "Personalizado: tu propio orden. Alfabético y espectadores: los canales se ordenan automáticamente. Las sublistas pasan entonces debajo y los separadores se ocultan.",
     "sortMode": "Modo de orden",
+    "offlineChannels": "Canales desconectados",
+    "offlineChannelsHelp": "Muestra en gris los canales desconectados de esta lista, mezclados con los demás o agrupados al final.",
     "style": "Estilo",
     "headerSize": "Tamaño del encabezado",
     "listHeaderIcon": "Icono del encabezado de la lista",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Mantener el encabezado si no hay nadie en directo",
-      "tooltip": "El encabezado de la lista permanece en la barra lateral aunque nadie de la lista esté en directo. Los canales desconectados siguen ocultos."
+      "tooltip": "El encabezado de la lista permanece en la barra lateral aunque nadie de la lista esté en directo. No muestra los canales desconectados."
     },
     "keepOneOpener": "Una lista necesita al menos una forma de abrirse"
   },
@@ -500,6 +504,12 @@
     "custom": "Orden personalizado",
     "viewer": "Orden por número de espectadores",
     "alpha": "Orden alfabético"
+  },
+  "offlineMode": {
+    "hidden": "Ocultos",
+    "mixed": "Mezclados",
+    "bottom": "Al final",
+    "noMixedByViewers": "Los canales desconectados no tienen espectadores por los que ordenarlos"
   },
   "headerHeight": {
     "medium": "Medio",

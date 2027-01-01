@@ -9,10 +9,11 @@
     import { ICON_NONE } from './icons/index';
     import SortIndicatorIcon from './icons/SortIndicatorIcon.svelte';
     import CounterType from './CounterType.svelte';
-	import { hasVisibleContent, hasShownContent, countChannels, getLiveChannels } from '../listVisibility.js';
+	import { hasVisibleContent, hasShownContent, countChannels, getLiveChannels, getRowChannel } from '../listVisibility.js';
+	import { orderRows, foldRows, isOfflineRow } from '../rowOrder';
 	import EmptyPanel from './EmptyPanel.svelte';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
-	import { effectiveLayout, showsDirectChannels, getPlacedChannelIds } from '../layoutRules';
+	import { effectiveLayout, showsDirectChannels, getPlacedChannelIds, offlineMode } from '../layoutRules';
 	import { opensOnClick, hasOwnOpenIndicator, startsExpanded } from '../panelRules';
 	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
@@ -187,8 +188,8 @@
 		return configManager.getChannel(item.channel_id)
 	}
 
-	function getNodeIfLive(item) {
-		return configManager.getLiveChannel(item.channel_id);
+	function getRowNode(item) {
+		return getRowChannel(configManager, configManager.selectedConfig[listId], item.channel_id);
 	}
 
     function toggleAutoCollapse(e) {
@@ -302,59 +303,6 @@
 
 	let visible = $derived(hasVisibleContent(configManager, listId));
 
-	function getListChannelsSortedByStrategy(channelsList) {
-		let sortedList = [...channelsList];
-		const alphaSortCallback = (ax, bx) => {
-			if (ax.type === CST.TYPE_LIST) return 1;
-			if (bx.type === CST.TYPE_LIST) return -1;
-			let a = getNodeIfLive(ax);
-			let b = getNodeIfLive(bx);
-			// console.log('sorting', a, ax, b, bx)
-			if (!a) return 1;
-			if (!b) return -1;
-			if (a.isLive && b.isLive) {
-				let an = a.channel_name;
-				let bn = b.channel_name;
-				return ('' + an).localeCompare(bn)
-			} else if (a.isLive) {
-				return -1;
-			} else if (b.isLive) {
-				return 1;
-			} else {
-				let an = a.channel_name;
-				let bn = b.channel_name;
-				return ('' + an).localeCompare(bn)
-			}
-		};
-		const viewerCountSortCallback = (ax,bx) => {
-			if (ax.type === CST.TYPE_LIST) return 1;
-			if (bx.type === CST.TYPE_LIST) return -1;
-			let a = getNodeIfLive(ax);
-			let b = getNodeIfLive(bx);
-			// console.log('sorting', a, ax, b, bx)
-			if (!a) return 1;
-			if (!b) return -1;
-			if (a.isLive && b.isLive) {
-				return b.viewer_count - a.viewer_count
-			} else if (a.isLive) {
-				return -1;
-			} else if (b.isLive) {
-				return 1;
-			} else {
-				let an = a.channel_name;
-				let bn = b.channel_name;
-				return ('' + an).localeCompare(bn)
-			}
-		};
-		if (effectiveSort === CST.ALPHA_SORT) {
-			sortedList.sort(alphaSortCallback);
-		}
-		else if (effectiveSort === CST.VIEWER_SORT) {
-			sortedList.sort(viewerCountSortCallback);
-		}
-		return sortedList;
-	}
-
 	let customSort = $derived((configManager.selectedConfig[listId]?.sort ?? CST.CUSTOM_SORT) === CST.CUSTOM_SORT);
 	// A smartList's content isn't draggable, so custom sort has no order to fall
 	// back to: default it to viewer count even if a stale config still has it.
@@ -372,7 +320,7 @@
 
 	// Any sort but the custom one scatters the items a separator was placed between.
 	let renderedItems = $derived.by(() => {
-		const list = getListChannelsSortedByStrategy(baseItems);
+		const list = orderRows(configManager, baseItems, effectiveSort, offlineMode(configManager.selectedConfig[listId]));
 		return list.filter(item => item.type !== CST.TYPE_SEPARATOR || customSort);
 	});
 
@@ -387,21 +335,11 @@
 		if (item.type === CST.TYPE_LIST) return hasVisibleContent(configManager, item.id);
 		if (item.type === CST.TYPE_SEPARATOR) return true;
 		if (item.channel_id < 0) return true;
-		return !!configManager.getLiveChannel(item.channel_id);
+		return !!getRowNode(item);
 	}
-	let renderableCount = $derived(renderedItems.filter(willRenderItem).length);
-	let overflowCount = $derived(maxItems > 0 && !foldExpanded ? Math.max(0, renderableCount - maxItems) : 0);
-	let visibleItems = $derived.by(() => {
-		if (overflowCount <= 0) return renderedItems;
-		let count = 0;
-		for (let idx = 0; idx < renderedItems.length; idx++) {
-			if (willRenderItem(renderedItems[idx])) {
-				count++;
-				if (count >= maxItems) return renderedItems.slice(0, idx + 1);
-			}
-		}
-		return renderedItems;
-	});
+	let fold = $derived(foldRows(renderedItems, maxItems, willRenderItem, item => isOfflineRow(configManager, item)));
+	let overflowCount = $derived(foldExpanded ? 0 : fold.hidden);
+	let visibleItems = $derived(foldExpanded ? renderedItems : fold.visible);
 	function expandFold(e) {
 		e.stopPropagation();
 		foldExpanded = true;
@@ -591,7 +529,7 @@
 			</div>
 		{/each}
 	{:else if item.channel_id}
-		{@const i = getNodeIfLive(item)}
+		{@const i = getRowNode(item)}
 		{#if i}
 		<div class="channel-overlay li{listId}">
 				<DraggableChannel
@@ -623,7 +561,7 @@
 		<div class="list-overflow-more" onclick={expandFold}>
 			{$_('display.overflowMore', { values: { count: overflowCount } })}
 		</div>
-	{:else if withFold && foldExpanded && renderableCount > maxItems}
+	{:else if withFold && foldExpanded && fold.hidden > 0}
 		<!-- svelte-ignore a11y_click_events_have_key_events -->
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div class="list-overflow-more list-overflow-less" onclick={collapseFold}>

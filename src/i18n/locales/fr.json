@@ -15,9 +15,10 @@
       "sorting": "Dans chaque liste, vous choisissez l'ordre d'affichage des chaînes : par nombre de viewers, par ordre alphabétique, ou selon un ordre personnalisé que vous définissez vous-même en déplaçant les chaînes.",
       "outsideTitle": "Les chaînes hors de toute liste",
       "outside": "Les chaînes que vous n'avez placées dans aucune liste ne sont pas perdues : elles restent regroupées et vous pouvez les organiser également, afin que toutes les chaînes que vous suivez restent accessibles depuis la barre latérale.",
-      "offlineTitle": "Les chaînes hors ligne ne sont jamais affichées",
-      "offline": "Une chaîne qui ne diffuse pas n'apparaît jamais dans la barre latérale. Cela vaut aussi pour les listes elles-mêmes : une liste dont toutes les chaînes sont hors ligne disparaît entièrement, si bien que la barre latérale ne montre que ce que vous pouvez regarder à l'instant.",
-      "offlineAllOther": "Seule exception : l'élément « {allOther} » affiche aussi les chaînes que vous suivez qui sont hors ligne, grisées sous celles en direct, afin que toutes vos chaînes restent accessibles.",
+      "offlineTitle": "Les chaînes hors ligne",
+      "offline": "Par défaut, une chaîne qui ne diffuse pas n'apparaît pas dans la barre latérale. Cela vaut aussi pour les listes elles-mêmes : une liste dont toutes les chaînes sont hors ligne disparaît entièrement, si bien que la barre latérale ne montre que ce que vous pouvez regarder à l'instant.",
+      "offlineOption": "Pour voir aussi les chaînes hors ligne d'une liste, changez son réglage « {option} » dans le panneau de configuration.",
+      "offlineAllOther": "L'élément « {allOther} » affiche toujours les chaînes que vous suivez qui sont hors ligne, grisées sous celles en direct, afin que toutes vos chaînes restent accessibles.",
       "offlineAlwaysShow": "Pour qu'une liste reste visible même quand personne n'y est en direct, activez son comportement « {behaviour} ». Une liste reste également visible lorsqu'une de ses sous-listes a du contenu en direct, ou lorsqu'elle contient l'élément « Toutes les autres chaînes »."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "la liste est déjà dépliée au chargement de Twitch. Désactivez-le pour les listes que vous ne consultez qu'occasionnellement.",
       "behaviourHover": "la liste s'ouvre dès que la souris passe sur son en-tête, et se referme quand vous la quittez. Pratique pour jeter un œil sans cliquer.",
       "behaviourClick": "un clic sur l'en-tête ouvre ou ferme la liste. Laissez-le actif, sauf si vous voulez une liste qui ne s'ouvre qu'au survol.",
-      "behaviourAlways": "l'en-tête de la liste reste dans la barre latérale même quand aucune de ses chaînes n'est en direct ; les chaînes hors ligne restent masquées. Désactivé par défaut : une liste sans personne en direct disparaît.",
+      "behaviourAlways": "l'en-tête de la liste reste dans la barre latérale même quand aucune de ses chaînes n'est en direct ; cela n'affiche pas les chaînes hors ligne. Désactivé par défaut : une liste qui n'a rien à montrer disparaît.",
       "behaviourExclusive": "ouvrir une des sous-listes de cette liste referme les autres, de sorte qu'une seule reste déployée. Pratique sur une liste qui contient plusieurs sous-listes, pour éviter que la barre latérale ne s'allonge trop quand plusieurs d'entre elles sont ouvertes en même temps.",
       "sortModeTitle": "Mode de tri",
       "sortModeIntro": "Trois modes de tri sont disponibles : « {custom} », « {viewer} » et « {alpha} ».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "masque l'en-tête de la liste : seul son contenu est affiché, toujours ouvert. Disponible en Lignes, Colonnes, Grille et Dock.",
       "headerChevron": "affiche une petite flèche avant l'icône, qui pivote à l'ouverture de la liste. Non proposé avec les icônes angle et croix, qui l'indiquent déjà.",
       "maxItems": "seules les premières entrées de la liste sont affichées, le reste est replié derrière une ligne « +N autres ». 0 signifie sans limite. Non proposé en Colonnes et Onglets.",
+      "offlineChannels": "les chaînes hors ligne sont masquées par défaut. « {mixed} » les affiche grisées parmi les autres, selon le tri de la liste ; « {bottom} » les regroupe après le reste. En tri par nombre de viewers, elles vont toujours en bas. Avec un nombre maximum d'entrées, les chaînes hors ligne sont repliées en premier. Non proposé pour les listes automatiques, qui ne contiennent que des chaînes en direct.",
       "separators": "Le bouton — ajoute un séparateur, un trait avec un libellé facultatif, pour découper une liste en sections. Les séparateurs n'apparaissent qu'avec le tri personnalisé : trait vertical en Dock, ligne entière en Grille.",
       "cycleNoHeader": "Une liste sans en-tête n'a pas de flèches : toutes ses catégories sont affichées ensemble."
     },
@@ -325,6 +327,8 @@
     "behavior": "Comportement",
     "sortStrategy": "Personnalisé : votre ordre. Alphabétique et spectateurs : tri automatique des chaînes. Les sous-listes passent alors en dessous et les séparateurs sont masqués.",
     "sortMode": "Mode de tri",
+    "offlineChannels": "Chaînes hors ligne",
+    "offlineChannelsHelp": "Affiche les chaînes hors ligne de cette liste, grisées, mélangées aux autres ou regroupées en bas.",
     "style": "Style",
     "headerSize": "Taille de l'en-tête",
     "listHeaderIcon": "Icône d'en-tête de liste",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Garder l'en-tête si personne n'est en live",
-      "tooltip": "L'en-tête de la liste reste dans la barre latérale même quand personne n'y est en direct. Les chaînes hors ligne restent masquées."
+      "tooltip": "L'en-tête de la liste reste dans la barre latérale même quand personne n'y est en direct. Il n'affiche pas les chaînes hors ligne."
     },
     "keepOneOpener": "Une liste doit garder au moins un moyen de s’ouvrir"
   },
@@ -500,6 +504,12 @@
     "custom": "Tri personnalisé",
     "viewer": "Tri par nombre de viewers",
     "alpha": "Tri alphabétique"
+  },
+  "offlineMode": {
+    "hidden": "Masquées",
+    "mixed": "Mélangées",
+    "bottom": "En bas",
+    "noMixedByViewers": "Les chaînes hors ligne n'ont pas de viewers pour être triées"
   },
   "headerHeight": {
     "medium": "Moyen",

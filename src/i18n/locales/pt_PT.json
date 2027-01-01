@@ -15,9 +15,10 @@
       "sorting": "Dentro de cada lista escolhe como os canais são ordenados: por número de espectadores, por ordem alfabética ou numa ordem personalizada que define você mesmo ao deslocar os canais.",
       "outsideTitle": "Canais fora de qualquer lista",
       "outside": "Os canais que não colocou em nenhuma lista não se perdem: continuam agrupados e também podem ser organizados, pelo que todos os canais que segue continuam acessíveis a partir da barra lateral.",
-      "offlineTitle": "Os canais offline nunca são apresentados",
-      "offline": "Um canal que não está a transmitir nunca aparece na barra lateral. O mesmo se aplica às próprias listas: uma lista cujos canais estão todos offline desaparece por completo, pelo que a barra lateral só apresenta aquilo que pode ver neste momento.",
-      "offlineAllOther": "Única exceção: o elemento «{allOther}» também apresenta os canais que segue que estão offline, a cinzento por baixo dos que estão em direto, para que todos os canais continuem acessíveis.",
+      "offlineTitle": "Canais offline",
+      "offline": "Por predefinição, um canal que não está a transmitir não aparece na barra lateral. O mesmo se aplica às próprias listas: uma lista cujos canais estão todos offline desaparece por completo, pelo que a barra lateral só apresenta aquilo que pode ver neste momento.",
+      "offlineOption": "Para ver também os canais offline de uma lista, altere a definição «{option}» dessa lista no painel de configuração.",
+      "offlineAllOther": "O elemento «{allOther}» apresenta sempre os canais que segue que estão offline, a cinzento por baixo dos que estão em direto, para que todos os canais continuem acessíveis.",
       "offlineAlwaysShow": "Se quiser que uma lista continue visível mesmo quando ninguém nela está em direto, ative o comportamento «{behaviour}» dessa lista. Uma lista também permanece visível quando uma das suas sublistas tem algo em direto, ou quando contém o elemento «Todos os outros canais»."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "a lista já está expandida quando a Twitch carrega. Desative-o para listas que só quer consultar de vez em quando.",
       "behaviourHover": "a lista abre assim que o rato passa pelo seu cabeçalho, e fecha quando o retira. Prático para dar uma vista de olhos a uma lista sem clicar.",
       "behaviourClick": "clicar no cabeçalho abre ou fecha a lista. Deixe-o ativado, a menos que queira uma lista que só possa ser aberta ao passar o rato.",
-      "behaviourAlways": "o cabeçalho permanece na barra lateral mesmo sem canais em direto; os canais offline continuam ocultos. Desativado por predefinição: uma lista sem ninguém em direto desaparece.",
+      "behaviourAlways": "o cabeçalho permanece na barra lateral mesmo sem canais em direto; não apresenta os canais offline. Desativado por predefinição: uma lista sem nada para apresentar desaparece.",
       "behaviourExclusive": "abrir uma das sublistas desta lista fecha as outras, pelo que apenas uma fica expandida. Útil numa lista que contém várias sublistas, para evitar que a barra lateral fique demasiado comprida quando mais do que uma está aberta ao mesmo tempo.",
       "sortModeTitle": "Modo de ordenação",
       "sortModeIntro": "Estão disponíveis três modos de ordenação: «{custom}», «{viewer}» e «{alpha}».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "oculta o cabeçalho: só o conteúdo aparece, sempre aberto. Disponível em Linhas, Colunas, Grelha e Barra.",
       "headerChevron": "mostra uma pequena seta antes do ícone, que roda ao abrir. Não é disponibilizada com os ícones de ângulo e cruz, que já o indicam.",
       "maxItems": "só as primeiras entradas da lista aparecem, o resto fica recolhido numa linha « +N ». 0 significa sem limite. Não disponível em Colunas e Separadores.",
+      "offlineChannels": "os canais offline ficam ocultos por predefinição. «{mixed}» apresenta-os a cinzento entre os outros, seguindo a ordenação da lista; «{bottom}» agrupa-os depois do restante. Na ordenação por número de espectadores, vão sempre para o fim. Com um número máximo de entradas, os canais offline são recolhidos primeiro. Não disponível em listas automáticas, que só contêm canais em direto.",
       "separators": "O botão — adiciona um separador, uma linha com etiqueta opcional, para dividir a lista em secções. Estes só aparecem com a ordenação personalizada: linha vertical na Barra, linha inteira na Grelha.",
       "cycleNoHeader": "Uma lista sem cabeçalho não tem setas: todas as categorias aparecem juntas."
     },
@@ -325,6 +327,8 @@
     "behavior": "Comportamento",
     "sortStrategy": "Personalizado: a sua ordem. Alfabético e espectadores: os canais são ordenados automaticamente. As sublistas passam então para baixo e os separadores ficam ocultos.",
     "sortMode": "Modo de ordenação",
+    "offlineChannels": "Canais offline",
+    "offlineChannelsHelp": "Apresenta a cinzento os canais offline desta lista, misturados com os outros ou agrupados no fim.",
     "style": "Estilo",
     "headerSize": "Tamanho do cabeçalho",
     "listHeaderIcon": "Ícone do cabeçalho da lista",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Manter o cabeçalho se ninguém estiver em direto",
-      "tooltip": "O cabeçalho da lista mantém-se na barra lateral mesmo quando ninguém da lista está em direto. Os canais offline continuam ocultos."
+      "tooltip": "O cabeçalho da lista mantém-se na barra lateral mesmo quando ninguém da lista está em direto. Não apresenta os canais offline."
     },
     "keepOneOpener": "Uma lista precisa de pelo menos uma forma de abrir"
   },
@@ -500,6 +504,12 @@
     "custom": "Ordenação personalizada",
     "viewer": "Ordenação por número de espectadores",
     "alpha": "Ordenação alfabética"
+  },
+  "offlineMode": {
+    "hidden": "Ocultos",
+    "mixed": "Misturados",
+    "bottom": "No fim",
+    "noMixedByViewers": "Os canais offline não têm espectadores pelos quais ser ordenados"
   },
   "headerHeight": {
     "medium": "Médio",

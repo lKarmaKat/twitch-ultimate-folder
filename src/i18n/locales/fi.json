@@ -15,9 +15,10 @@
       "sorting": "Jokaisen listan sisällä valitset, missä järjestyksessä kanavat ovat: katsojamäärän mukaan, aakkosjärjestyksessä tai mukautetussa järjestyksessä, jonka määrität itse siirtelemällä kanavia.",
       "outsideTitle": "Listojen ulkopuoliset kanavat",
       "outside": "Kanavat, joita et ole sijoittanut mihinkään listaan, eivät katoa: ne pysyvät ryhmiteltyinä yhteen ja voit järjestää nekin, joten jokainen seuraamasi kanava on edelleen saavutettavissa sivupalkista.",
-      "offlineTitle": "Offline-kanavia ei koskaan näytetä",
-      "offline": "Kanava, joka ei lähetä, ei koskaan ilmesty sivupalkkiin. Sama koskee listoja itseään: lista, jonka kaikki kanavat ovat offline-tilassa, katoaa kokonaan, joten sivupalkki näyttää aina vain sen, mitä voit juuri nyt oikeasti katsoa.",
-      "offlineAllOther": "Ainoa poikkeus: elementti ”{allOther}” näyttää myös seuraamasi kanavat, jotka ovat offline-tilassa, harmaina livenä olevien alapuolella, jotta jokainen kanava pysyy saatavilla.",
+      "offlineTitle": "Offline-kanavat",
+      "offline": "Oletuksena kanava, joka ei lähetä, ei näy sivupalkissa. Sama koskee listoja itseään: lista, jonka kaikki kanavat ovat offline-tilassa, katoaa kokonaan, joten sivupalkki näyttää vain sen, mitä voit juuri nyt katsoa.",
+      "offlineOption": "Jos haluat nähdä myös listan offline-kanavat, muuta sen asetusta ”{option}” asetuspaneelissa.",
+      "offlineAllOther": "Elementti ”{allOther}” näyttää aina myös seuraamasi kanavat, jotka ovat offline-tilassa, harmaina livenä olevien alapuolella, jotta jokainen kanava pysyy saatavilla.",
       "offlineAlwaysShow": "Jos haluat listan pysyvän näkyvissä silloinkin, kun kukaan siinä ei ole livenä, ota käyttöön sen toiminto ”{behaviour}”. Lista pysyy näkyvissä myös silloin, kun jossakin sen alilistassa on jotain livenä tai kun se sisältää elementin ”Kaikki muut kanavat”."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "lista on jo laajennettuna, kun Twitch latautuu. Poista tämä käytöstä listoilta, joita haluat vilkaista vain silloin tällöin.",
       "behaviourHover": "lista avautuu heti, kun hiiri kulkee sen otsikon yli, ja sulkeutuu, kun poistut siitä. Kätevää listan vilkaisemiseen ilman napsautusta.",
       "behaviourClick": "otsikon napsauttaminen avaa tai sulkee listan. Jätä tämä päälle, ellet halua listaa, joka avautuu vain kohdistamalla.",
-      "behaviourAlways": "listan otsikko pysyy sivupalkissa, vaikka kukaan ei olisi livenä; offline-kanavat pysyvät piilossa. Oletuksena pois: lista, jolla ei ole lähetyksiä, katoaa.",
+      "behaviourAlways": "listan otsikko pysyy sivupalkissa, vaikka kukaan ei olisi livenä; tämä ei näytä offline-kanavia. Oletuksena pois: lista, jolla ei ole mitään näytettävää, katoaa.",
       "behaviourExclusive": "yhden tämän listan alilistan avaaminen sulkee muut, joten vain yksi pysyy laajennettuna. Hyödyllinen listalla, joka sisältää useita alilistoja, jotta sivupalkki ei veny liian pitkäksi, kun useampi niistä on auki yhtä aikaa.",
       "sortModeTitle": "Lajittelutapa",
       "sortModeIntro": "Kolme lajittelutapaa on käytettävissä: ”{custom}”, ”{viewer}” ja ”{alpha}”.",
@@ -159,6 +160,7 @@
       "headerNoHeader": "piilottaa otsikon: vain sisältö näkyy, aina auki. Saatavilla asetteluissa Rivit, Sarakkeet, Ruudukko ja Telakka.",
       "headerChevron": "näyttää pienen nuolen kuvakkeen edessä, joka kääntyy listan avautuessa. Ei tarjolla kulma- ja ristikuvakkeille, jotka näyttävät sen jo.",
       "maxItems": "vain listan ensimmäiset kohteet näytetään, loput taitetaan « +N » -rivin taakse. 0 tarkoittaa rajoittamatonta. Ei tarjolla sarakkeissa ja välilehdissä.",
+      "offlineChannels": "offline-kanavat ovat oletuksena piilossa. ”{mixed}” näyttää ne harmaina muiden seassa listan lajittelun mukaan; ”{bottom}” kokoaa ne muun sisällön jälkeen. Katsojamäärän mukaan lajiteltaessa ne ovat aina alimpana. Jos näytettävien määrää on rajoitettu, offline-kanavat taitetaan piiloon ensimmäisinä. Ei saatavilla automaattisille listoille, joissa on vain livenä olevia kanavia.",
       "separators": "— -painike lisää erottimen, viivan valinnaisella tekstillä, jolla lista jaetaan osiin. Erottimet näkyvät vain mukautetussa lajittelussa: pystyviiva Telakassa, koko rivi Ruudukossa.",
       "cycleNoHeader": "Otsikottomalla listalla ei ole nuolia: kaikki luokat näytetään yhdessä."
     },
@@ -325,6 +327,8 @@
     "behavior": "Käyttäytyminen",
     "sortStrategy": "Mukautettu: oma järjestyksesi. Aakkosjärjestys ja katsojat: kanavat lajitellaan automaattisesti. Alilistat siirtyvät silloin alle ja erottimet piilotetaan.",
     "sortMode": "Lajittelutila",
+    "offlineChannels": "Offline-kanavat",
+    "offlineChannelsHelp": "Näyttää listan offline-kanavat harmaina joko muiden seassa tai koottuina alas.",
     "style": "Tyyli",
     "headerSize": "Otsikon koko",
     "listHeaderIcon": "Listan otsikon kuvake",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Säilytä otsikko, kun kukaan ei ole livenä",
-      "tooltip": "Listan otsikko pysyy sivupalkissa, vaikka kukaan listalla ei ole livenä. Offline-kanavat pysyvät piilossa."
+      "tooltip": "Listan otsikko pysyy sivupalkissa, vaikka kukaan listalla ei ole livenä. Se ei näytä offline-kanavia."
     },
     "keepOneOpener": "Listalla täytyy olla vähintään yksi tapa avautua"
   },
@@ -500,6 +504,12 @@
     "custom": "Mukautettu lajittelu",
     "viewer": "Lajittelu katsojamäärän mukaan",
     "alpha": "Aakkosjärjestys"
+  },
+  "offlineMode": {
+    "hidden": "Piilotettu",
+    "mixed": "Muiden seassa",
+    "bottom": "Alimpana",
+    "noMixedByViewers": "Offline-kanavilla ei ole katsojia, joiden mukaan lajitella"
   },
   "headerHeight": {
     "medium": "Keskikokoinen",

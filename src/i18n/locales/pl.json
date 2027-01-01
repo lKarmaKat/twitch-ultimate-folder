@@ -15,9 +15,10 @@
       "sorting": "Wewnątrz każdej listy wybierasz kolejność kanałów: według liczby widzów, alfabetycznie albo w niestandardowej kolejności, którą ustalasz sam, przesuwając kanały.",
       "outsideTitle": "Kanały poza listami",
       "outside": "Kanały, których nie umieściłeś w żadnej liście, nie giną: pozostają zgrupowane razem i też możesz je uporządkować, więc każdy obserwowany kanał pozostaje dostępny z paska bocznego.",
-      "offlineTitle": "Kanały offline nigdy nie są wyświetlane",
-      "offline": "Kanał, który nie nadaje, nigdy nie pojawia się na pasku bocznym. Dotyczy to również samych list: lista, której wszystkie kanały są offline, znika całkowicie, więc pasek boczny pokazuje zawsze tylko to, co naprawdę możesz teraz oglądać.",
-      "offlineAllOther": "Jedyny wyjątek: element «{allOther}» pokazuje też obserwowane kanały, które są offline — wyszarzone pod kanałami na żywo — aby każdy kanał pozostał dostępny.",
+      "offlineTitle": "Kanały offline",
+      "offline": "Domyślnie kanał, który nie nadaje, nie pojawia się na pasku bocznym. Dotyczy to również samych list: lista, której wszystkie kanały są offline, znika całkowicie, więc pasek boczny pokazuje tylko to, co możesz teraz oglądać.",
+      "offlineOption": "Aby widzieć także kanały offline z listy, zmień jej ustawienie «{option}» w panelu konfiguracji.",
+      "offlineAllOther": "Element «{allOther}» zawsze pokazuje obserwowane kanały, które są offline — wyszarzone pod kanałami na żywo — aby każdy kanał pozostał dostępny.",
       "offlineAlwaysShow": "Jeśli chcesz, aby lista pozostawała widoczna nawet wtedy, gdy nikt na niej nie jest na żywo, włącz jej zachowanie «{behaviour}». Lista pozostaje widoczna także wtedy, gdy jedna z jej podlist ma coś na żywo, albo gdy zawiera element «Wszystkie pozostałe kanały»."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "lista jest już rozwinięta, gdy Twitch się ładuje. Wyłącz to dla list, do których zaglądasz tylko od czasu do czasu.",
       "behaviourHover": "lista otwiera się, gdy tylko kursor przesunie się nad jej nagłówek, i zamyka, gdy go zabierzesz. Wygodne, by rzucić okiem na listę bez klikania.",
       "behaviourClick": "kliknięcie nagłówka otwiera lub zamyka listę. Zostaw włączone, chyba że chcesz listę otwieraną wyłącznie najechaniem kursorem.",
-      "behaviourAlways": "nagłówek listy zostaje na pasku bocznym, nawet gdy nikt nie nadaje; kanały offline pozostają ukryte. Domyślnie wyłączone: lista bez nadających znika.",
+      "behaviourAlways": "nagłówek listy zostaje na pasku bocznym, nawet gdy nikt nie nadaje; nie pokazuje to kanałów offline. Domyślnie wyłączone: lista, która nie ma nic do pokazania, znika.",
       "behaviourExclusive": "otwarcie jednej z podlist tej listy zamyka pozostałe, więc rozwinięta zostaje tylko jedna. Przydatne na liście zawierającej kilka podlist, aby pasek boczny nie robił się zbyt długi, gdy więcej niż jedna jest otwarta naraz.",
       "sortModeTitle": "Tryb sortowania",
       "sortModeIntro": "Dostępne są trzy tryby sortowania: «{custom}», «{viewer}» i «{alpha}».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "ukrywa nagłówek: widać tylko zawartość, zawsze otwartą. Dostępne dla układów Wiersze, Kolumny, Siatka i Pasek.",
       "headerChevron": "pokazuje małą strzałkę przed ikoną, która obraca się po otwarciu. Niedostępne z ikonami kąta i krzyżyka, które już to pokazują.",
       "maxItems": "widać tylko pierwsze pozycje listy, reszta jest zwinięta w wierszu « +N ». 0 oznacza brak limitu. Niedostępne w kolumnach i kartach.",
+      "offlineChannels": "kanały offline są domyślnie ukryte. «{mixed}» pokazuje je wyszarzone wśród pozostałych, zgodnie z sortowaniem listy; «{bottom}» grupuje je po reszcie. Przy sortowaniu według liczby widzów zawsze trafiają na dół. Przy maksymalnej liczbie pozycji kanały offline są zwijane jako pierwsze. Niedostępne dla list automatycznych, które zawierają tylko kanały na żywo.",
       "separators": "Przycisk — dodaje separator, linię z opcjonalnym opisem, dzielącą listę na części. Separatory widać tylko przy sortowaniu niestandardowym: pionowa linia w pasku, cały wiersz w siatce.",
       "cycleNoHeader": "Lista bez nagłówka nie ma strzałek: wszystkie kategorie są pokazane razem."
     },
@@ -325,6 +327,8 @@
     "behavior": "Zachowanie",
     "sortStrategy": "Niestandardowe: Twoja kolejność. Alfabetyczne i według widzów: kanały są sortowane automatycznie. Podlisty trafiają wtedy pod nie, a separatory są ukryte.",
     "sortMode": "Tryb sortowania",
+    "offlineChannels": "Kanały offline",
+    "offlineChannelsHelp": "Pokazuje wyszarzone kanały offline z tej listy, wymieszane z pozostałymi lub zgrupowane na dole.",
     "style": "Styl",
     "headerSize": "Rozmiar nagłówka",
     "listHeaderIcon": "Ikona nagłówka listy",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Zachowaj nagłówek, gdy nikt nie nadaje",
-      "tooltip": "Nagłówek listy pozostaje na pasku bocznym, nawet gdy nikt z listy nie nadaje. Kanały offline pozostają ukryte."
+      "tooltip": "Nagłówek listy pozostaje na pasku bocznym, nawet gdy nikt z listy nie nadaje. Nie pokazuje kanałów offline."
     },
     "keepOneOpener": "Lista musi mieć co najmniej jeden sposób otwierania"
   },
@@ -500,6 +504,12 @@
     "custom": "Sortowanie niestandardowe",
     "viewer": "Sortowanie według liczby widzów",
     "alpha": "Sortowanie alfabetyczne"
+  },
+  "offlineMode": {
+    "hidden": "Ukryte",
+    "mixed": "Wymieszane",
+    "bottom": "Na dole",
+    "noMixedByViewers": "Kanały offline nie mają widzów, według których można je posortować"
   },
   "headerHeight": {
     "medium": "Średni",

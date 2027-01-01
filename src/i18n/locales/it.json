@@ -15,9 +15,10 @@
       "sorting": "Dentro ogni lista scegli come vengono ordinati i canali: per numero di spettatori, in ordine alfabetico o in un ordine personalizzato che imposti tu spostando i canali.",
       "outsideTitle": "Canali fuori da ogni lista",
       "outside": "I canali che non hai messo in nessuna lista non vanno persi: restano raggruppati insieme e puoi organizzarli a tua volta, così ogni canale che segui rimane raggiungibile dalla barra laterale.",
-      "offlineTitle": "I canali offline non vengono mai mostrati",
-      "offline": "Un canale che non sta trasmettendo non compare mai nella barra laterale. Questo vale anche per le liste stesse: una lista i cui canali sono tutti offline sparisce del tutto, così la barra laterale mostra sempre e solo ciò che puoi davvero guardare in questo momento.",
-      "offlineAllOther": "Unica eccezione: l'elemento «{allOther}» mostra anche i canali che segui che sono offline, in grigio sotto quelli in diretta, così che ogni canale resti raggiungibile.",
+      "offlineTitle": "Canali offline",
+      "offline": "Per impostazione predefinita, un canale che non sta trasmettendo non compare nella barra laterale. Questo vale anche per le liste stesse: una lista i cui canali sono tutti offline sparisce del tutto, così la barra laterale mostra solo ciò che puoi guardare in questo momento.",
+      "offlineOption": "Per vedere anche i canali offline di una lista, cambia la sua impostazione «{option}» nel pannello di configurazione.",
+      "offlineAllOther": "L'elemento «{allOther}» mostra sempre i canali che segui che sono offline, in grigio sotto quelli in diretta, così che ogni canale resti raggiungibile.",
       "offlineAlwaysShow": "Se vuoi che una lista resti visibile anche quando nessuno al suo interno è live, attiva il suo comportamento «{behaviour}». Una lista resta visibile anche quando una delle sue sottoliste contiene qualcosa in diretta, o quando contiene l'elemento «Tutti gli altri canali»."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "la lista è già espansa quando Twitch si carica. Disattivalo per le liste che vuoi consultare solo di tanto in tanto.",
       "behaviourHover": "la lista si apre non appena il mouse passa sulla sua intestazione, e si chiude quando lo allontani. Comodo per dare un'occhiata a una lista senza cliccare.",
       "behaviourClick": "cliccare sull'intestazione apre o chiude la lista. Lascialo attivo, a meno che tu non voglia una lista apribile solo al passaggio del mouse.",
-      "behaviourAlways": "l'intestazione resta nella barra laterale anche se nessun canale è in diretta; i canali offline restano nascosti. Disattivato per impostazione predefinita: una lista senza nessuno in diretta scompare.",
+      "behaviourAlways": "l'intestazione resta nella barra laterale anche se nessun canale è in diretta; non mostra i canali offline. Disattivato per impostazione predefinita: una lista senza nulla da mostrare scompare.",
       "behaviourExclusive": "aprire una delle sottoliste di questa lista chiude le altre, così ne resta espansa una sola. Utile su una lista che contiene più sottoliste, per evitare che la barra laterale si allunghi troppo quando più di una è aperta insieme.",
       "sortModeTitle": "Modalità di ordinamento",
       "sortModeIntro": "Sono disponibili tre modalità di ordinamento: «{custom}», «{viewer}» e «{alpha}».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "nasconde l'intestazione: si vede solo il contenuto, sempre aperto. Disponibile per Righe, Colonne, Griglia e Barra.",
       "headerChevron": "mostra una piccola freccia prima dell'icona, che ruota all'apertura. Non proposta con le icone angolo e croce, che lo indicano già.",
       "maxItems": "si vedono solo le prime voci della lista, il resto si piega dietro una riga « +N ». 0 significa senza limite. Non proposto in Colonne e Schede.",
+      "offlineChannels": "i canali offline sono nascosti per impostazione predefinita. «{mixed}» li mostra in grigio tra gli altri, secondo l'ordinamento della lista; «{bottom}» li raggruppa dopo il resto. Con l'ordinamento per numero di spettatori vanno sempre in fondo. Con un numero massimo di voci, i canali offline vengono compressi per primi. Non disponibile per le liste automatiche, che contengono solo canali in diretta.",
       "separators": "Il pulsante — aggiunge un separatore, una linea con etichetta facoltativa, per dividere una lista in sezioni. I separatori compaiono solo con l'ordinamento personalizzato: verticali in Barra, a riga intera in Griglia.",
       "cycleNoHeader": "Una lista senza intestazione non ha frecce: tutte le categorie sono mostrate insieme."
     },
@@ -325,6 +327,8 @@
     "behavior": "Comportamento",
     "sortStrategy": "Personalizzato: il tuo ordine. Alfabetico e spettatori: i canali vengono ordinati automaticamente. Le sottoliste passano allora sotto e i separatori vengono nascosti.",
     "sortMode": "Modalità di ordinamento",
+    "offlineChannels": "Canali offline",
+    "offlineChannelsHelp": "Mostra in grigio i canali offline di questa lista, mescolati agli altri o raggruppati in fondo.",
     "style": "Stile",
     "headerSize": "Dimensione dell'intestazione",
     "listHeaderIcon": "Icona dell'intestazione della lista",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Mantieni l'intestazione se nessuno è in diretta",
-      "tooltip": "L'intestazione della lista resta nella barra laterale anche quando nessuno nella lista è in diretta. I canali offline restano nascosti."
+      "tooltip": "L'intestazione della lista resta nella barra laterale anche quando nessuno nella lista è in diretta. Non mostra i canali offline."
     },
     "keepOneOpener": "Una lista deve avere almeno un modo per aprirsi"
   },
@@ -500,6 +504,12 @@
     "custom": "Ordinamento personalizzato",
     "viewer": "Ordinamento per numero di spettatori",
     "alpha": "Ordinamento alfabetico"
+  },
+  "offlineMode": {
+    "hidden": "Nascosti",
+    "mixed": "Mescolati",
+    "bottom": "In fondo",
+    "noMixedByViewers": "I canali offline non hanno spettatori in base a cui ordinarli"
   },
   "headerHeight": {
     "medium": "Media",

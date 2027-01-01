@@ -1,6 +1,6 @@
 import * as CST from '../constantes';
 import { getSmartMatchedChannels } from './smartList';
-import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from './layoutRules';
+import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds, offlineMode } from './layoutRules';
 import { isHeadless } from './panelRules';
 
 /**
@@ -121,6 +121,12 @@ function hasUnplacedChannel(configManager: any): boolean {
 	return configManager.channelsPickRef.some((ch: any) => !placed.has(ch.channel_id));
 }
 
+export function getRowChannel(configManager: any, list: any, channelId: any): any {
+	return offlineMode(list) === CST.OFFLINE_HIDDEN
+		? configManager.getLiveChannel(channelId)
+		: configManager.getChannel(channelId);
+}
+
 /** Whether the body of a list puts anything on screen when it is rendered without its header. */
 export function hasShownContent(configManager: any, listId: string): boolean {
 	const config = configManager?.selectedConfig;
@@ -143,13 +149,13 @@ export function hasShownContent(configManager: any, listId: string): boolean {
 			return layout !== CST.LIST_LAYOUT_TABS
 				&& (item.type === CST.ALL_OTHER_HEADER_SORTABLE || hasUnplacedChannel(configManager));
 		}
-		return showsDirectChannels(config, list) && !!configManager.getLiveChannel(item.channel_id);
+		return showsDirectChannels(config, list) && !!getRowChannel(configManager, list, item.channel_id);
 	});
 }
 
 /**
- * A list shows content if it is flagged "show even if offline", holds a live
- * channel, "all others", a smartList match, or a sub-list that does. Shared with Display.
+ * A list shows content if it is flagged "show even if offline", holds a channel
+ * it has a row for, "all others", a smartList match, or a sub-list that does. Shared with Display.
  */
 export function hasVisibleContent(configManager: any, listId: string): boolean {
 	const list = configManager?.selectedConfig?.[listId];
@@ -165,7 +171,7 @@ export function hasVisibleContent(configManager: any, listId: string): boolean {
 		if (item.channel_id < 0) return true;
 		if (item.type === CST.TYPE_LIST) {
 			if (hasVisibleContent(configManager, item.id)) return true;
-		} else if (showsDirectChannels(configManager.selectedConfig, list) && configManager.getLiveChannel(item.channel_id)) return true;
+		} else if (showsDirectChannels(configManager.selectedConfig, list) && getRowChannel(configManager, list, item.channel_id)) return true;
 	}
 	return false;
 }

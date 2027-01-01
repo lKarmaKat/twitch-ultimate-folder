@@ -15,9 +15,10 @@
       "sorting": "Inside each list you choose how the channels are ordered: by viewer count, in alphabetical order, or in a custom order that you set yourself by moving the channels around.",
       "outsideTitle": "Channels outside any list",
       "outside": "Channels you have not placed in any list are not lost: they stay grouped together and you can organise them too, so every channel you follow remains reachable from the sidebar.",
-      "offlineTitle": "Offline channels are never displayed",
-      "offline": "A channel that is not streaming never appears in the sidebar. This also applies to the lists themselves: a list whose channels are all offline disappears entirely, so the sidebar only ever shows what you can actually watch right now.",
-      "offlineAllOther": "One exception: the « {allOther} » element also lists the channels you follow that are offline, greyed out below the live ones, so that every channel stays reachable.",
+      "offlineTitle": "Offline channels",
+      "offline": "By default, a channel that is not streaming does not appear in the sidebar. This also applies to the lists themselves: a list whose channels are all offline disappears entirely, so the sidebar only shows what you can watch right now.",
+      "offlineOption": "To see the offline channels of a list too, change its « {option} » setting in the configuration panel.",
+      "offlineAllOther": "The « {allOther} » element always lists the channels you follow that are offline, greyed out below the live ones, so that every channel stays reachable.",
       "offlineAlwaysShow": "If you want a list to stay visible even when nobody in it is live, turn on its « {behaviour} » behaviour. A list also stays visible when one of its sub-lists has something live in it, or when it contains the « All other channels » element."
     },
     "connect": {
@@ -81,7 +82,7 @@
       "behaviourStartup": "the list is already expanded when Twitch loads. Turn it off for lists you only want to check occasionally.",
       "behaviourHover": "the list opens as soon as the mouse passes over its header, and closes when you leave it. Convenient for glancing at a list without clicking.",
       "behaviourClick": "clicking the header opens or closes the list. Leave this on unless you want a list that can only be opened by hovering.",
-      "behaviourAlways": "the list header stays in the sidebar even when none of its channels are live; offline channels remain hidden. Off by default: a list with nobody streaming disappears entirely.",
+      "behaviourAlways": "the list header stays in the sidebar even when none of its channels are live; it does not show offline channels. Off by default: a list with nothing to show disappears entirely.",
       "behaviourExclusive": "opening one of this list's sub-lists closes the others, so only one stays expanded. Useful on a list holding several sub-lists, to stop the sidebar growing too tall when more than one of them is open at once.",
       "sortModeTitle": "Sort mode",
       "sortModeIntro": "Three sort modes are available: « {custom} », « {viewer} » and « {alpha} ».",
@@ -159,6 +160,7 @@
       "headerNoHeader": "hides the list header, so only its content is shown, always open. Available for Rows, Columns, Grid and Dock.",
       "headerChevron": "shows a small arrow before the icon that turns when the list opens. It is not offered with the angle and cross icons, which already show it.",
       "maxItems": "only the first entries of the list are shown, and the rest fold behind a « +N more » row. 0 means no limit. Not offered in Columns and Tabs.",
+      "offlineChannels": "offline channels are hidden by default. « {mixed} » shows them greyed out among the others, following the sort of the list; « {bottom} » groups them after the rest. Sorted by viewer count, they always go to the bottom. With a maximum number of entries, offline channels are folded first. Not offered for automatic lists, which only hold live channels.",
       "separators": "The — button adds a separator, a line with an optional label, to split a list into sections. Separators only show with custom sort: a vertical line in Dock, a full row in Grid.",
       "cycleNoHeader": "A list without a header has no arrows: all its categories are shown together."
     },
@@ -325,6 +327,8 @@
     "behavior": "Behavior",
     "sortStrategy": "Custom: your own order. Alphabetical and viewers: channels are sorted automatically. Sub-lists then move below them and separators are hidden.",
     "sortMode": "Sort Mode",
+    "offlineChannels": "Offline channels",
+    "offlineChannelsHelp": "Shows the offline channels of this list, greyed out, either mixed with the others or grouped at the bottom.",
     "style": "Style",
     "headerSize": "Header size",
     "listHeaderIcon": "List header icon",
@@ -460,7 +464,7 @@
     },
     "showEvenIfOffline": {
       "label": "Keep header when nobody is live",
-      "tooltip": "The list header stays in the sidebar even when nobody in the list is live. Offline channels stay hidden."
+      "tooltip": "The list header stays in the sidebar even when nobody in the list is live. It does not show offline channels."
     },
     "keepOneOpener": "A list needs at least one way to open"
   },
@@ -500,6 +504,12 @@
     "custom": "Custom sort",
     "viewer": "Viewer count sort",
     "alpha": "Alpha sort"
+  },
+  "offlineMode": {
+    "hidden": "Hidden",
+    "mixed": "Mixed in",
+    "bottom": "At the bottom",
+    "noMixedByViewers": "Offline channels have no viewer count to be sorted by"
   },
   "headerHeight": {
     "medium": "Medium",
