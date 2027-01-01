@@ -18,6 +18,7 @@ function shown(layout: number, type: any = {}, items: any[] = [channel(1)]) {
 	return Object.entries(options).filter(([, visible]) => visible).map(([key]) => key).sort();
 }
 
+const ALWAYS = 'alwaysShow';
 const HEADER = ['height', 'badge', 'chevron', 'rounded', 'bar'];
 const EXPANSION = ['expansion', 'alwaysShow'];
 const expected = (...keys: string[]) => keys.sort();
@@ -48,10 +49,10 @@ describe('options shown per layout', () => {
 	});
 
 	it.each([
-		[ROWS, ['sort', 'maxItems', 'headless', 'rail']],
-		[GRID, ['columns', 'sort', 'maxItems', 'headless', 'rail']],
-		[DOCK, ['liveHalo', 'sort', 'maxItems', 'headless']],
-		[COLUMNS, ['headless', 'rail']]
+		[ROWS, [ALWAYS, 'sort', 'maxItems', 'headless', 'rail']],
+		[GRID, [ALWAYS, 'columns', 'sort', 'maxItems', 'headless', 'rail']],
+		[DOCK, [ALWAYS, 'liveHalo', 'sort', 'maxItems', 'headless']],
+		[COLUMNS, [ALWAYS, 'headless', 'rail']]
 	])('without header, layout %i', (layout, keys) => {
 		expect(shown(layout, { headless: true }, layout === COLUMNS ? [sub(2)] : [channel(1)])).toEqual(expected(...keys));
 	});
@@ -132,10 +133,15 @@ describe('column or tab of another list', () => {
 		for (const id of ['3', '4']) {
 			const visibility = getPanelVisibility(config, id);
 			expect(visibility.icon).toBe(true);
-			for (const key of ['expansion', 'alwaysShow', 'headless', 'height', 'badge', 'chevron', 'rounded', 'bar', 'autoRotate'] as const) {
+			for (const key of ['expansion', 'headless', 'height', 'badge', 'chevron', 'rounded', 'bar', 'autoRotate'] as const) {
 				expect(visibility[key]).toBe(false);
 			}
 		}
+	});
+
+	it('still offers "Always show", which keeps the ancestors visible', () => {
+		expect(getPanelVisibility(config, '3').alwaysShow).toBe(true);
+		expect(getPanelVisibility(config, '4').alwaysShow).toBe(true);
 	});
 
 	it('keeps the grid options in a tab but not in a column', () => {

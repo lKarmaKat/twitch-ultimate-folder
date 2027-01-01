@@ -63,7 +63,7 @@ export function getPanelVisibility(config: any, listId: string) {
 
 		expansion: hasHeader && layout !== CST.LIST_LAYOUT_FLYOUT && layout !== CST.LIST_LAYOUT_TABS,
 		exclusive: !groupsSubLists && hasSubLists,
-		alwaysShow: hasHeader,
+		alwaysShow: true,
 
 		headless,
 		height: hasHeader,
