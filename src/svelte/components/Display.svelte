@@ -545,7 +545,7 @@
 
 {#snippet renderItem(item)}
 	{#if item.type === CST.TYPE_LIST}
-		<div class="nested-list" class:headless-parent={effectiveHeadless}>
+		<div class="nested-list" class:headless-parent={effectiveHeadless} class:unshown={!hasVisibleContent(configManager, item.id)}>
 			<Self
 				listId={item.id}
 				configManager={configManager}
@@ -1145,8 +1145,12 @@
 		gap: 0.4em;
 		padding: 0.3em;
 	}
-	.grid-items > .list-separator {
+	.grid-items > .list-separator,
+	.grid-items > .nested-list {
 		grid-column: 1 / -1;
+	}
+	.grid-items > .nested-list.unshown {
+		display: none;
 	}
 
 	/* ---- dockList ---- */
