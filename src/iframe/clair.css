@@ -198,8 +198,7 @@ input[type=checkbox]:focus-visible {
     background-color: #e5e5e7;
 }
 
-.row .help-badge,
-.grid .help-badge {
+span.help-badge {
     background-color: #7b3fc9;
 }
 
