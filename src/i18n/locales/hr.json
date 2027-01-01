@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "Više pojedinosti o skočnom prozoru proširenja",
       "intro": "Skočni prozor proširenja — mali panel koji se otvara kada kliknete ikonu proširenja — sadrži postavke koje vrijede za cijelo proširenje, a ne za pojedini popis.",
-      "alignment": "Ova postavka poravnava popise proširenja sa stranom na kojoj se nalazi vaša Twitch bočna traka: određuje uvlače li se ugniježđeni popisi i njihovi kanali slijeva ili zdesna.",
+      "alignment": "Ova postavka poravnava popise proširenja sa stranom na kojoj se nalazi vaša Twitch bočna traka: određuje uvlače li se ugniježđeni popisi i njihovi kanali slijeva ili zdesna. «Auto» prepoznaje na kojoj je strani bočna traka i u skladu s tim poravnava popise.",
       "alignmentCaption": "Promjena strane prema kojoj su popisi poravnati.",
       "flyoutSide": "Popisi s izgledom «Skočni panel» prikazuju svoj sadržaj u lebdećem panelu pokraj zaglavlja. Ova postavka određuje s koje se strane panel otvara. «Auto» mjeri slobodan prostor pokraj bočne trake i bira stranu na kojoj panel stane, tako da ostaje vidljiv čak i kada je bočna traka desno ili je prozor uzak. Postavite fiksnu stranu samo ako želite da se panel uvijek otvara ondje.",
       "flyoutSideCaption": "Odabir strane s koje se otvara skočni panel.",

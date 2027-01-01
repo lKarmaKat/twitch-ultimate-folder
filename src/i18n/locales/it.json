@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "Maggiori dettagli sul popup dell'estensione",
       "intro": "Il popup dell'estensione — il piccolo pannello che si apre quando clicchi sull'icona — raccoglie le impostazioni che valgono per l'intera estensione, e non per una singola lista.",
-      "alignment": "Questa impostazione allinea le liste dell'estensione al lato su cui si trova la tua barra laterale di Twitch: decide se le liste annidate e i loro canali vengono rientrati da sinistra o da destra.",
+      "alignment": "Questa impostazione allinea le liste dell'estensione al lato su cui si trova la tua barra laterale di Twitch: decide se le liste annidate e i loro canali vengono rientrati da sinistra o da destra. «Auto» rileva su quale lato si trova la barra laterale e allinea le liste di conseguenza.",
       "alignmentCaption": "Cambiare il lato verso cui sono allineate le liste.",
       "flyoutSide": "Le liste con il layout «Pannello a comparsa» mostrano il loro contenuto in un pannello flottante accanto all'intestazione. Questa impostazione decide da che lato si apre il pannello. «Auto» misura lo spazio disponibile accanto alla barra laterale e sceglie il lato in cui il pannello ci sta, così resta visibile anche quando la barra laterale è a destra o la finestra è stretta. Fissa un lato solo se vuoi che il pannello si apra sempre lì.",
       "flyoutSideCaption": "Scelta del lato di apertura del pannello a comparsa.",

@@ -23,7 +23,8 @@ import { api } from '../browserApi.js';
   // No theme setting anymore: the popup follows Twitch, resolved from the
   // active tab. Read the OS theme now so the first paint is already right.
   let theme = $state(matchMedia('(prefers-color-scheme: dark)').matches);
-  let alignment = $state(true);
+  let alignment = $state(CST.ALIGNMENT_AUTO);
+  const alignments = CST.ALIGNMENT_TYPE;
   let skinModern = $state(true);
   let flyoutSide = $state(CST.FLYOUT_SIDE_AUTO);
   const flyoutSides = CST.FLYOUT_SIDE_TYPE;
@@ -38,7 +39,7 @@ import { api } from '../browserApi.js';
   // --- Init (the body of the old popup.js) ---
   api.runtime.sendMessage({ type: CST.GET_ALIGNMENT }, (response) => {
     if (response?.type === CST.ALIGNMENT) {
-      alignment = !response.data;
+      alignment = response.data;
     }
   });
 
@@ -79,22 +80,14 @@ import { api } from '../browserApi.js';
     api.tabs.create({ url });
   }
 
-  async function onAlignmentChange() {
-    // checked => align right (value:false); unchecked => left (value:true)
-    const value = !alignment;
+  async function onAlignmentChange(value) {
     const response = await api.runtime.sendMessage({ type: CST.CHANGE_ALIGNMENT, value });
-    alignment = response ? !response.data : false;
+    if (response?.type === CST.ALIGNMENT) alignment = response.data;
   }
 
   async function onSkinChange() {
     const response = await api.runtime.sendMessage({ type: CST.CHANGE_SKIN, value: skinModern });
     if (response?.type === CST.SKIN) skinModern = response.data;
-  }
-
-  function selectAlignment(value) {
-    if (alignment === value) return;
-    alignment = value;
-    onAlignmentChange();
   }
 
   function selectSkin(value) {
@@ -184,10 +177,16 @@ import { api } from '../browserApi.js';
               <div class="row-label">{$_('actionPopup.alignment')}</div>
               <div class="row-sub">{$_('actionPopup.alignmentSub')}</div>
             </div>
-            <div class="seg" role="radiogroup" aria-label={$_('actionPopup.alignment')} style="--seg-count:2; --seg-index:{alignment ? 1 : 0};">
+            <div class="seg" role="radiogroup" aria-label={$_('actionPopup.alignment')} style="--seg-count:3; --seg-index:{alignment};">
               <span class="seg-thumb"></span>
-              <button type="button" role="radio" aria-checked={!alignment} class:on={!alignment} onclick={() => selectAlignment(false)}>{$_('actionPopup.left')}</button>
-              <button type="button" role="radio" aria-checked={alignment} class:on={alignment} onclick={() => selectAlignment(true)}>{$_('actionPopup.right')}</button>
+              {#each alignments as side (side.id)}
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={alignment === side.id}
+                  class:on={alignment === side.id}
+                  onclick={() => onAlignmentChange(side.id)}>{$_(side.name)}</button>
+              {/each}
             </div>
           </div>
 

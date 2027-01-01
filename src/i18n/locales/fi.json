@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "Lisätietoa laajennuksen ponnahdusikkunasta",
       "intro": "Laajennuksen ponnahdusikkuna — pieni paneeli, joka avautuu kun napsautat laajennuksen kuvaketta — sisältää asetukset, jotka koskevat koko laajennusta eivätkä yksittäistä listaa.",
-      "alignment": "Tämä asetus tasaa laajennuksen listat sille puolelle, jolla Twitch-sivupalkkisi sijaitsee: se määrää, sisennetäänkö sisäkkäiset listat ja niiden kanavat vasemmalta vai oikealta.",
+      "alignment": "Tämä asetus tasaa laajennuksen listat sille puolelle, jolla Twitch-sivupalkkisi sijaitsee: se määrää, sisennetäänkö sisäkkäiset listat ja niiden kanavat vasemmalta vai oikealta. ”Auto” tunnistaa, kummalla puolella sivupalkki on, ja tasaa listat sen mukaan.",
       "alignmentCaption": "Sen puolen vaihtaminen, jolle listat tasataan.",
       "flyoutSide": "Ponnahdusruutu-asettelua käyttävät listat näyttävät sisältönsä kelluvassa ruudussa otsikkonsa vieressä. Tämä asetus määrittää, kummalle puolelle ruutu avautuu. ”Auto” mittaa sivupalkin viereen jäävän tilan ja valitsee puolen, jolle ruutu mahtuu, joten se pysyy näkyvissä silloinkin, kun sivupalkki on oikealla tai ikkuna on kapea. Valitse kiinteä puoli vain, jos haluat ruudun avautuvan aina sinne.",
       "flyoutSideCaption": "Ponnahdusruudun avautumispuolen valinta.",

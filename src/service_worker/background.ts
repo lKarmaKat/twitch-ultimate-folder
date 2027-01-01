@@ -248,15 +248,44 @@ api.storage.local.remove("theme");
 
 if (__TELEMETRY__) startTelemetry();
 
-let currentAlignmentLeft = true;
-const alignmentReady = api.storage.local.get("alignmentLeft").then((data) => {
-  currentAlignmentLeft = data.alignmentLeft === 0 ? false : true ;
+let currentAlignment: number = CST.ALIGNMENT_AUTO;
+const alignmentKeys = [CST.PARAM_ALIGNMENT, CST.PARAM_ALIGNMENT_LEFT];
+const alignmentReady = api.storage.local.get(alignmentKeys).then((data) => {
+  const stored = data[CST.PARAM_ALIGNMENT];
+  const legacy = data[CST.PARAM_ALIGNMENT_LEFT];
+  if (isAlignment(stored)) currentAlignment = stored;
+  else if (legacy !== undefined) currentAlignment = legacy === 0 ? CST.ALIGNMENT_RIGHT : CST.ALIGNMENT_LEFT;
 }).catch(err => logBackgroundError("background:readAlignment", err));
+
+function isAlignment(value: unknown): value is number {
+  return CST.ALIGNMENT_TYPE.some(alignment => alignment.id === value);
+}
+
+function saveAlignment(value: number) {
+  currentAlignment = value;
+  portManager.sendMessageToAllTabs(CST.ALIGNMENT, value, "alignment");
+  return api.storage.local.set({
+    [CST.PARAM_ALIGNMENT]: value,
+    [CST.PARAM_ALIGNMENT_LEFT]: value === CST.ALIGNMENT_RIGHT ? 0 : 1
+  });
+}
+
+// Users who predate the option may have stored nothing: only onInstalled tells them from new ones.
+api.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason !== 'install' && reason !== 'update') return;
+  alignmentReady.then(async () => {
+    const data = await api.storage.local.get(alignmentKeys);
+    if (data[CST.PARAM_ALIGNMENT] !== undefined) return;
+    if (reason === 'install') return saveAlignment(CST.ALIGNMENT_AUTO);
+    await saveAlignment(data[CST.PARAM_ALIGNMENT_LEFT] === 0 ? CST.ALIGNMENT_RIGHT : CST.ALIGNMENT_LEFT);
+  }).catch(err => logBackgroundError("background:initAlignment", err));
+});
+
 let sendCurrentAlignmentOnConnect = (port: chrome.runtime.Port) => {
   alignmentReady.then(() => {
     port.postMessage({
       "type": CST.ALIGNMENT,
-      "data": currentAlignmentLeft
+      "data": currentAlignment
     });
   }).catch(err => logBackgroundError("background:sendCurrentAlignmentOnConnect", err));
 }
@@ -509,15 +538,12 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
     if (msg.type === CST.CHANGE_ALIGNMENT) {
       alignmentReady.then(() => {
-        currentAlignmentLeft = !currentAlignmentLeft;
+        const value = isAlignment(msg.value) ? msg.value : CST.ALIGNMENT_AUTO;
+        saveAlignment(value).catch(err => logBackgroundError("background:saveAlignment", err));
         sendResponse({
           type: CST.ALIGNMENT,
-          data: currentAlignmentLeft
+          data: value
         });
-        api.storage.local.set({
-          "alignmentLeft": currentAlignmentLeft ? 1 : 0
-        });
-        portManager.sendMessageToAllTabs(CST.ALIGNMENT, currentAlignmentLeft, "alignment");
       });
       return true;
     }
@@ -526,7 +552,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       alignmentReady.then(() => {
         sendResponse({
           type: CST.ALIGNMENT, // SENDING THE TYPE BACK IS POINTLESS HERE
-          data: currentAlignmentLeft
+          data: currentAlignment
         });
       });
       return true;

@@ -30,7 +30,7 @@ export function mountSidebar(shadowRoot, flyoutShadowRoot) {
   if (sidebar) unmount(sidebar);
   if (flyout) unmount(flyout);
   const configManager = new ConfigManager(true);
-  sidebar = mount(DisplayWrapper, { target: shadowRoot, props: { configManager } });
+  sidebar = mount(DisplayWrapper, { target: shadowRoot, props: { configManager, measuresAlignment: true } });
   if (flyoutShadowRoot) {
     flyout = mount(FlyoutPopup, { target: flyoutShadowRoot, props: { configManager } });
   }

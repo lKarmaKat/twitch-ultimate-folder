@@ -81,6 +81,15 @@ export const ALL_OTHER_HEADER_TYPE = [
 ];
 
 export const PARAM_ALIGNMENT_LEFT = 'alignmentLeft';
+export const PARAM_ALIGNMENT = 'alignment';
+export const ALIGNMENT_AUTO = 0;
+export const ALIGNMENT_LEFT = 1;
+export const ALIGNMENT_RIGHT = 2;
+export const ALIGNMENT_TYPE = [
+  { id: ALIGNMENT_AUTO, name: 'actionPopup.flyoutSideAuto' },
+  { id: ALIGNMENT_LEFT, name: 'actionPopup.left' },
+  { id: ALIGNMENT_RIGHT, name: 'actionPopup.right' }
+];
 /** chrome.storage.local key, 1/0: 1 = channel rows highlight on hover. Default off keeps today's look. */
 export const PARAM_SKIN_MODERN = 'skinModern';
 /** chrome.storage.local key, a FLYOUT_SIDE_* id: side the flyout panel opens on. */

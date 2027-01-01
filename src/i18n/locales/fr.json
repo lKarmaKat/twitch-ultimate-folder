@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "En savoir plus sur la popup de l'extension",
       "intro": "La popup de l'extension — le petit panneau qui s'ouvre quand vous cliquez sur l'icône — porte les réglages qui s'appliquent à l'extension entière, et non à une liste en particulier.",
-      "alignment": "Ce réglage aligne les listes de l'extension sur le côté où se trouve votre barre latérale Twitch : il détermine si les listes imbriquées et leurs chaînes sont décalées depuis la gauche ou depuis la droite.",
+      "alignment": "Ce réglage aligne les listes de l'extension sur le côté où se trouve votre barre latérale Twitch : il détermine si les listes imbriquées et leurs chaînes sont décalées depuis la gauche ou depuis la droite. « Auto » détecte de quel côté se trouve la barre latérale et aligne les listes en conséquence.",
       "alignmentCaption": "Changement du côté sur lequel les listes sont alignées.",
       "flyoutSide": "Les listes en disposition « Panneau flottant » affichent leur contenu dans un panneau flottant à côté de leur en-tête. Ce réglage détermine de quel côté ce panneau s'ouvre. « Auto » mesure la place disponible à côté de la barre latérale et choisit le côté où le panneau tient, afin qu'il reste visible même quand la barre latérale est à droite ou que la fenêtre est étroite. Ne fixez un côté que si vous voulez que le panneau s'ouvre toujours là.",
       "flyoutSideCaption": "Choix du côté d'ouverture du panneau flottant.",

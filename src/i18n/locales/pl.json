@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "Więcej szczegółów o okienku rozszerzenia",
       "intro": "Okienko rozszerzenia — mały panel otwierający się po kliknięciu ikony rozszerzenia — zawiera ustawienia dotyczące całego rozszerzenia, a nie pojedynczej listy.",
-      "alignment": "To ustawienie wyrównuje listy rozszerzenia do strony, po której znajduje się Twój pasek boczny Twitcha: decyduje, czy zagnieżdżone listy i ich kanały są wcinane od lewej, czy od prawej.",
+      "alignment": "To ustawienie wyrównuje listy rozszerzenia do strony, po której znajduje się Twój pasek boczny Twitcha: decyduje, czy zagnieżdżone listy i ich kanały są wcinane od lewej, czy od prawej. «Auto» wykrywa, po której stronie znajduje się pasek boczny, i odpowiednio wyrównuje listy.",
       "alignmentCaption": "Zmiana strony, do której wyrównane są listy.",
       "flyoutSide": "Listy w układzie «Panel wysuwany» pokazują swoją zawartość w pływającym panelu obok nagłówka. To ustawienie decyduje, po której stronie otwiera się ten panel. «Auto» mierzy wolne miejsce obok paska bocznego i wybiera stronę, po której panel się mieści, dzięki czemu pozostaje widoczny nawet wtedy, gdy pasek boczny jest po prawej lub okno jest wąskie. Ustaw stałą stronę tylko wtedy, gdy chcesz, aby panel zawsze otwierał się właśnie tam.",
       "flyoutSideCaption": "Wybór strony, po której otwiera się panel wysuwany.",

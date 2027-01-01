@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "Mais detalhes sobre o popup da extensão",
       "intro": "O popup da extensão — o pequeno painel que abre quando você clica no ícone da extensão — reúne as opções que valem para a extensão inteira, e não para uma lista específica.",
-      "alignment": "Esta opção alinha as listas da extensão ao lado em que fica sua barra lateral da Twitch: ela decide se as listas aninhadas e seus canais são recuados a partir da esquerda ou da direita.",
+      "alignment": "Esta opção alinha as listas da extensão ao lado em que fica sua barra lateral da Twitch: ela decide se as listas aninhadas e seus canais são recuados a partir da esquerda ou da direita. «Auto» detecta de que lado está a barra lateral e alinha as listas de acordo.",
       "alignmentCaption": "Trocar o lado ao qual as listas são alinhadas.",
       "flyoutSide": "As listas com o layout «Painel flutuante» mostram seu conteúdo em um painel flutuante ao lado do cabeçalho. Esta configuração decide de que lado esse painel abre. «Auto» mede o espaço disponível ao lado da barra lateral e escolhe o lado em que o painel cabe, para que ele continue visível mesmo quando a barra lateral fica à direita ou a janela é estreita. Fixe um lado apenas se quiser que o painel abra sempre ali.",
       "flyoutSideCaption": "Escolha do lado em que o painel flutuante abre.",

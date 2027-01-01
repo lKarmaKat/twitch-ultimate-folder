@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "Mais pormenores sobre o popup da extensão",
       "intro": "O popup da extensão — o pequeno painel que abre quando clica no ícone da extensão — reúne as definições que se aplicam à extensão inteira, e não a uma lista em particular.",
-      "alignment": "Esta definição alinha as listas da extensão com o lado onde se encontra a sua barra lateral da Twitch: decide se as listas aninhadas e os seus canais são recuados a partir da esquerda ou da direita.",
+      "alignment": "Esta definição alinha as listas da extensão com o lado onde se encontra a sua barra lateral da Twitch: decide se as listas aninhadas e os seus canais são recuados a partir da esquerda ou da direita. «Auto» deteta de que lado está a barra lateral e alinha as listas em conformidade.",
       "alignmentCaption": "Trocar o lado ao qual as listas estão alinhadas.",
       "flyoutSide": "As listas com o esquema «Painel flutuante» mostram o seu conteúdo num painel flutuante ao lado do cabeçalho. Esta definição decide de que lado esse painel abre. «Auto» mede o espaço disponível ao lado da barra lateral e escolhe o lado onde o painel cabe, para que continue visível mesmo quando a barra lateral está à direita ou a janela é estreita. Fixe um lado apenas se quiser que o painel abra sempre aí.",
       "flyoutSideCaption": "Escolha do lado em que o painel flutuante abre.",

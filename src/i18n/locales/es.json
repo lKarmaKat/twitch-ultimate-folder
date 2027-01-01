@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "Más detalles sobre la ventana emergente de la extensión",
       "intro": "La ventana emergente de la extensión — el pequeño panel que se abre al hacer clic en el icono — reúne los ajustes que se aplican a toda la extensión, y no a una lista concreta.",
-      "alignment": "Este ajuste alinea las listas de la extensión con el lado en el que está tu barra lateral de Twitch: decide si las listas anidadas y sus canales se sangran desde la izquierda o desde la derecha.",
+      "alignment": "Este ajuste alinea las listas de la extensión con el lado en el que está tu barra lateral de Twitch: decide si las listas anidadas y sus canales se sangran desde la izquierda o desde la derecha. «Auto» detecta en qué lado está la barra lateral y alinea las listas en consecuencia.",
       "alignmentCaption": "Cambiar el lado al que se alinean las listas.",
       "flyoutSide": "Las listas con el diseño «Panel flotante» muestran su contenido en un panel flotante junto a su encabezado. Este ajuste decide por qué lado se abre ese panel. «Auto» mide el espacio disponible junto a la barra lateral y elige el lado donde el panel cabe, de modo que siga visible aunque la barra lateral esté a la derecha o la ventana sea estrecha. Fija un lado solo si quieres que el panel se abra siempre ahí.",
       "flyoutSideCaption": "Elección del lado por el que se abre el panel flotante.",

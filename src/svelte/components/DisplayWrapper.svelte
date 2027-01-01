@@ -13,7 +13,7 @@
   import { readTwitchDark, watchTwitchTheme } from '../twitchTheme.js';
   import * as CST from '../../constantes.js';
 
-  let { configManager = new ConfigManager(true) } = $props();
+  let { configManager = new ConfigManager(true), measuresAlignment = false } = $props();
 
 
 
@@ -76,10 +76,23 @@
     authPort.send({ type: CST.START_AUTH });
   }
 
+  let alignmentMode = $state(null);
+  let container = $state();
+  let containerWidth = $state(0);
   let alignmentCb = (data) => {
-    alignmentLeft.current = data.data;
+    alignmentMode = data.data;
   }
   let alignmentPort = new PortConnector(alignmentCb, 'alignment');
+
+  function resolveAlignment() {
+    if (alignmentMode === null) return;
+    if (alignmentMode !== CST.ALIGNMENT_AUTO) {
+      alignmentLeft.current = alignmentMode === CST.ALIGNMENT_LEFT;
+    } else if (measuresAlignment && container && containerWidth) {
+      alignmentLeft.current = container.getBoundingClientRect().left < window.innerWidth / 2;
+    }
+  }
+  $effect(resolveAlignment);
 
   let skinCb = (data) => {
     skinModern.current = data.data;
@@ -120,7 +133,9 @@
 
 </script>
 
-<div id="display-container" class="display-wrapper" class:dark={theme} class:light={!theme} class:al-left={alignmentLeft.current} class:al-right={!alignmentLeft.current} class:skin-modern={skinModern.current}>
+<svelte:window onresize={resolveAlignment} />
+
+<div id="display-container" bind:this={container} bind:clientWidth={containerWidth} class="display-wrapper" class:dark={theme} class:light={!theme} class:al-left={alignmentLeft.current} class:al-right={!alignmentLeft.current} class:skin-modern={skinModern.current}>
   <!-- Strictly false: null means "not connected yet", not a real disconnect. -->
   {#if portConnected.current === false}
     <PortDisconnected />

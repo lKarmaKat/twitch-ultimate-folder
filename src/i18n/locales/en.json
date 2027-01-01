@@ -167,7 +167,7 @@
     "actionPopup": {
       "title": "More details about the action popup",
       "intro": "The action popup — the small panel that opens when you click the extension icon — carries the settings that apply to the extension as a whole, rather than to one list.",
-      "alignment": "This setting aligns the extension's lists with the side your Twitch sidebar sits on: it decides whether nested lists and their channels are indented from the left or from the right.",
+      "alignment": "This setting aligns the extension's lists with the side your Twitch sidebar sits on: it decides whether nested lists and their channels are indented from the left or from the right. Auto detects which side the sidebar is on and aligns the lists accordingly.",
       "alignmentCaption": "Switching the side the lists are aligned to.",
       "flyoutSide": "Lists using the flyout panel layout show their content in a floating panel next to their header. This setting decides which side that panel opens on. Auto measures the room available beside the sidebar and picks the side where the panel fits, so it stays on screen even when the sidebar sits on the right or the window is narrow. Pick a fixed side only if you want the panel to always open there.",
       "flyoutSideCaption": "Choosing the side the flyout panel opens on.",
