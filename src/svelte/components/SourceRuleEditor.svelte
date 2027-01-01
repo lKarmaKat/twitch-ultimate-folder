@@ -7,6 +7,8 @@
     import { getSourceGames, mirrorLegacyGame } from '../smartList.js';
     import { confirmRequest, configChangeEvent } from '../event.svelte.js';
     import { applyListDefaults } from '../configSnapshot.js';
+    import { sourceKindRefusal } from '../layoutRules';
+    import { refusalText } from '../refusalText.js';
 
     let { listConfig, configManager } = $props();
 
@@ -122,6 +124,7 @@
         <SortSelect
             value={listConfig.source.kind}
             options={kindOptions}
+            disabledReason={(kind) => refusalText($_, sourceKindRefusal(listConfig, kind))}
             onselect={requestKind}/>
     </div>
 

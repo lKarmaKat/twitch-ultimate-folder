@@ -3,7 +3,7 @@
 
     // value = sort strategy id, options = [{id, type, name}], onchange = callback
     // onselect, when given, replaces the assignment: the caller decides whether value changes.
-    let { value = $bindable(), options = [], onchange, onselect } = $props();
+    let { value = $bindable(), options = [], onchange, onselect, disabledReason } = $props();
 
     const uid = $props.id();
     let selected = $derived(options.find(o => o.id === value));
@@ -33,11 +33,15 @@
 
     <ul class="menu" popover id="menu-{uid}" style={menuStyle} onbeforetoggle={positionMenu}>
         {#each options as opt}
+            {@const reason = value === opt.id ? null : disabledReason?.(opt.id)}
             <li>
-                <button type="button" class="item" class:active={value === opt.id}
+                <button type="button" class="item" class:active={value === opt.id} disabled={!!reason}
                     popovertarget="menu-{uid}" popovertargetaction="hide"
                     onclick={() => choose(opt.id)}>
-                    <span class="label">{$_(opt.name)}</span>
+                    <span class="option">
+                        <span class="label">{$_(opt.name)}</span>
+                        {#if reason}<span class="reason">{reason}</span>{/if}
+                    </span>
                 </button>
             </li>
         {/each}
@@ -96,7 +100,19 @@
         text-align: left;
         color: inherit;
     }
-    .item:hover { background: rgba(145, 71, 255, 0.25); }
+    .item:hover:enabled { background: rgba(145, 71, 255, 0.25); }
+    .item:disabled { cursor: not-allowed; }
+    .item:disabled .label { opacity: 0.5; }
+    .option {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+    .reason {
+        font-size: 0.8em;
+        line-height: 1.3;
+        opacity: 0.8;
+    }
     .item.active { background: rgba(145, 71, 255, 0.45); }
 
     .label {

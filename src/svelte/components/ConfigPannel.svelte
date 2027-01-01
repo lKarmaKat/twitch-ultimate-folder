@@ -10,6 +10,9 @@
     import SortSelect from "./SortSelect.svelte";
     import SourceRuleEditor from "./SourceRuleEditor.svelte";
     import { applyListDefaults } from '../configSnapshot.js';
+    import { confirmRequest } from '../event.svelte.js';
+    import { effectiveLayout, layoutRefusal, allowsDirectChannels, countDirectChannels, removeDirectChannels } from '../layoutRules';
+    import { refusalText } from '../refusalText.js';
 
     let { configManager } = $props();
     let listeId;
@@ -20,8 +23,9 @@
     const behaviorTypeOptions = CST.TYPE_OPTIONS.filter(o => o.group === 'behavior');
     const styleTypeOptions = CST.TYPE_OPTIONS.filter(o => o.group === 'style');
     const layoutOptions = CST.LIST_LAYOUT_OPTIONS;
-    let showsColumns = $derived(listConfig?.type.layout === CST.LIST_LAYOUT_GRID);
-    let showsRail = $derived(!CST.LIST_LAYOUTS_WITHOUT_RAIL.includes(listConfig?.type.layout));
+    let layout = $derived(effectiveLayout(listConfig));
+    let showsColumns = $derived(layout === CST.LIST_LAYOUT_GRID);
+    let showsRail = $derived(!CST.LIST_LAYOUTS_WITHOUT_RAIL.includes(layout));
     let showsHeadless = $derived(
         listConfig?.type.layout === CST.LIST_LAYOUT_DOCK
         || listConfig?.type.layout === CST.LIST_LAYOUT_STACK
@@ -35,6 +39,33 @@
             || listConfig?.type.layout === CST.LIST_LAYOUT_SPLIT)
         && listConfig?.type[CST.TYPE_HEADLESS]
     );
+    function applyLayout(list, next) {
+        list.type.layout = next;
+        if (next === CST.LIST_LAYOUT_DOCK) list.type[CST.TYPE_HEADLESS] = true;
+        else if (next === CST.LIST_LAYOUT_STACK) list.type[CST.TYPE_HEADLESS] = false;
+    }
+
+    function requestLayout(next) {
+        const listId = listeId;
+        const count = countDirectChannels(listConfig);
+        if (!count || allowsDirectChannels({ ...listConfig, type: { ...listConfig.type, layout: next } })) {
+            applyLayout(listConfig, next);
+            return;
+        }
+        confirmRequest.current = {
+            id: 'layout-confirm',
+            message: $_('configPopup.removeChannelsPrompt', { values: { name: listConfig.name, count } }),
+            confirmLabel: $_('configPopup.removeChannels'),
+            onConfirm: () => {
+                const list = configManager.selectedConfig?.[listId];
+                if (!list) return;
+                applyListDefaults(list);
+                removeDirectChannels(list);
+                applyLayout(list, next);
+            }
+        };
+    }
+
     // A rule-driven list refills itself: custom sort (drag order) has nothing to act on.
     let isSmartList = $derived((listConfig?.source?.kind ?? CST.SOURCE_KIND_MANUAL) !== CST.SOURCE_KIND_MANUAL);
     let sortSelectOptions = $derived(isSmartList ? sortOptions : CST.SORT_STRATEGY);
@@ -160,12 +191,10 @@
                         <p>{$_('configPannel.listLayout')}</p>
                         <span class="help-badge" data-tooltip={$_('configPannel.listLayoutHelp')}>?</span>
                         <SortSelect
-                            bind:value={listConfig.type.layout}
+                            value={layout}
                             options={layoutOptions}
-                            onchange={() => {
-                                if (listConfig.type.layout === CST.LIST_LAYOUT_DOCK) listConfig.type[CST.TYPE_HEADLESS] = true;
-                                else if (listConfig.type.layout === CST.LIST_LAYOUT_STACK) listConfig.type[CST.TYPE_HEADLESS] = false;
-                            }}/>
+                            disabledReason={(id) => refusalText($_, layoutRefusal(configManager.selectedConfig, listeId, id))}
+                            onselect={requestLayout}/>
                     </div>
                     <div class="row">
                         <p>{$_('configPannel.listHeaderBarColor')}</p>
