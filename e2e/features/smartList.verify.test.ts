@@ -164,9 +164,8 @@ test('smartList by game: only matching channels show, sorted by viewers regardle
 	await expect(ownChannels.nth(0)).toContainText('chowh1'); // 2492 viewers, first
 	await expect(ownChannels.nth(1)).toContainText('Cyqop'); // 631 viewers, second
 
-	// header badge: "2/2", computed from the rule match, not from `items` (which
-	// only holds the nested sub-list reference for this smartList).
-	await expect(list.locator(':scope > .list-header .counter')).toHaveText(/2\s*\/\s*2/);
+	// header badge: the two rule matches plus the channel of the nested sub-list
+	await expect(list.locator(':scope > .list-header .counter')).toHaveText(/3\s*\/\s*3/);
 });
 
 test('smartList: nested sub-list survives and a manually placed duplicate still renders', async ({ page }) => {

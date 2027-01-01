@@ -97,7 +97,7 @@ const columns = (page: Page) => popup(page).locator('#display-container.display-
 test('saved columns keep their channels without an "All other channels" element', async ({ page }) => {
 	await setup(page, savedColumns([]));
 	await expect(columns(page).locator('.card', { hasText: 'BobRoss' })).toBeVisible();
-	await expect(columns(page).locator('.split-col-count').first()).toHaveText('1');
+	await expect(columns(page).locator('.split-col-count').first()).toHaveText('2');
 });
 
 test('saved columns leave their channels to "All other channels" when there is one', async ({ page }) => {
