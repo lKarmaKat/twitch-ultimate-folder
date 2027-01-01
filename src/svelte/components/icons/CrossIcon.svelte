@@ -22,7 +22,7 @@
 
 
     div.icon-container {
-        transform: rotate(calc(var(--icon-open, 0) * 45deg));
+        transform: rotate(calc((1 - var(--icon-open, 1)) * 45deg));
     }
 
 </style>
