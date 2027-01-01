@@ -21,6 +21,10 @@
 
     let selectedGames = $derived(listConfig.source.games ?? []);
     let selectedIds = $derived(new Set(selectedGames.map(g => String(g.id))));
+    let headless = $derived(
+        CST.LIST_LAYOUTS_WITH_HEADLESS.includes(listConfig.type?.layout ?? CST.LIST_LAYOUT_STACK)
+        && (listConfig.type?.[CST.TYPE_HEADLESS] ?? false)
+    );
 
     function onKindChange() {
         if (listConfig.source.kind === CST.SOURCE_KIND_MANUAL) return;
@@ -169,7 +173,7 @@
                 {/if}
             </ul>
 
-            {#if selectedGames.length > 1}
+            {#if selectedGames.length > 1 && !headless}
                 <div class="behavior-item">
                     <input
                         type="checkbox"

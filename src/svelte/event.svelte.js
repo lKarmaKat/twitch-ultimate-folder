@@ -26,12 +26,14 @@ export const flyoutSide = $state({ current: CST.FLYOUT_SIDE_AUTO });
  * hover-open/hover-close handoff between them goes through this module-level
  * state instead of props.
  */
-export const flyoutState = $state({ listId: null, top: 0, left: 0, right: 0, side: 'right' });
+export const flyoutState = $state({ listId: null, owner: null, categoryId: null, top: 0, left: 0, right: 0, side: 'right' });
 let flyoutCloseTimer = null;
 
-export function openFlyout(listId, rect) {
+export function openFlyout(listId, rect, owner) {
 	clearTimeout(flyoutCloseTimer);
 	flyoutState.listId = listId;
+	flyoutState.owner = owner;
+	flyoutState.categoryId = null;
 	flyoutState.top = rect.top;
 	flyoutState.left = rect.left;
 	flyoutState.right = rect.right;

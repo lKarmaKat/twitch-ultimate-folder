@@ -11,7 +11,7 @@
     import CounterType from './CounterType.svelte';
 	import { hasVisibleContent } from '../listVisibility.js';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
-	import { openFlyout, scheduleCloseFlyout } from '../event.svelte.js';
+	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
     let {
 		listId = "rootList",
@@ -22,8 +22,11 @@
 		/** Rendered by a tabList/splitList parent: own header is skipped, body is always shown. */
 		headless = false,
 		/** Rendered as a splitList column: overrides this list's own layout for the body only. */
-		forceVariant = null
+		forceVariant = null,
+		pinnedCategoryId = null
 	} = $props();
+
+	const flyoutOwner = Symbol();
 
 	let type = $derived.by(() => {
 		return configManager.selectedConfig[listId]?.type
@@ -59,13 +62,13 @@
 	));
 	// Own headless setting applies to dockList, the classic row stack, grid and
 	// split; other layouts manage their header visibility differently.
-	let effectiveHeadless = $derived(headless || ([CST.LIST_LAYOUT_DOCK, CST.LIST_LAYOUT_STACK, CST.LIST_LAYOUT_GRID, CST.LIST_LAYOUT_SPLIT].includes(layout) && (type?.[CST.TYPE_HEADLESS] ?? false)));
+	let effectiveHeadless = $derived(headless || (CST.LIST_LAYOUTS_WITH_HEADLESS.includes(layout) && (type?.[CST.TYPE_HEADLESS] ?? false)));
 
 	let source = $derived(configManager.selectedConfig[listId]?.source ?? { kind: CST.SOURCE_KIND_MANUAL });
 	let isSmartList = $derived(source.kind !== CST.SOURCE_KIND_MANUAL);
 
 	let sourceGames = $derived(source.kind === CST.SOURCE_KIND_GAME ? getSourceGames(source) : []);
-	let cycleEnabled = $derived(sourceGames.length > 1);
+	let cycleEnabled = $derived(sourceGames.length > 1 && !effectiveHeadless);
 	// Session state like openState: the cycle always restarts on the first
 	// category, and clamps itself when one is removed while the list is open.
 	let categoryIndex = $state(0);
@@ -74,7 +77,13 @@
 		categoryIndex = 0;
 	});
 	let activeCategoryIndex = $derived(sourceGames.length ? Math.min(categoryIndex, sourceGames.length - 1) : 0);
-	let activeCategory = $derived(sourceGames[activeCategoryIndex] ?? null);
+	let activeCategory = $derived(cycleEnabled
+		? sourceGames[activeCategoryIndex]
+		: sourceGames.find(game => game.id === pinnedCategoryId) ?? null);
+
+	$effect(() => {
+		if (flyoutState.owner === flyoutOwner && flyoutState.listId === listId) flyoutState.categoryId = activeCategory?.id ?? null;
+	});
 
 	let autoRotate = $derived(cycleEnabled && (source.autoRotate ?? false));
 	let rotateSeconds = $derived(Math.max(CST.MIN_ROTATE_SECONDS, source.rotateSeconds ?? CST.DEFAULT_ROTATE_SECONDS));
@@ -101,7 +110,7 @@
 		return getSmartMatchedChannels(configManager, listId, activeCategory?.id ?? null)
 			.map(ch => ({ id: ch.channel_id, channel_id: ch.channel_id }));
 	});
-	let emptyCategory = $derived(cycleEnabled && smartMatchedItems.length === 0);
+	let emptyCategory = $derived(activeCategory !== null && sourceGames.length > 1 && smartMatchedItems.length === 0);
 
 	let behavior = $derived(configManager.selectedConfig[listId]?.behavior ?? {});
 	let startupExtended = $derived(behavior[CST.EXTENDED_ON_STARTUP] ?? false);
@@ -190,7 +199,7 @@
 	// separate panel positioned off this header's own rect (see FlyoutPopup.svelte).
 	function onFlyoutEnter(e) {
 		if (layout !== CST.LIST_LAYOUT_FLYOUT) return;
-		openFlyout(listId, e.currentTarget.getBoundingClientRect());
+		openFlyout(listId, e.currentTarget.getBoundingClientRect(), flyoutOwner);
 	}
 	function onFlyoutLeave() {
 		if (layout !== CST.LIST_LAYOUT_FLYOUT) return;

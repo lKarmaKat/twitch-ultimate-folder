@@ -169,6 +169,7 @@ export const LIST_LAYOUT_OPTIONS = [
 // Layouts whose body isn't a vertical rail, so the indentRail checkbox has
 // nothing to attach to and is hidden in ConfigPannel.
 export const LIST_LAYOUTS_WITHOUT_RAIL = [LIST_LAYOUT_DOCK, LIST_LAYOUT_FLYOUT];
+export const LIST_LAYOUTS_WITH_HEADLESS = [LIST_LAYOUT_DOCK, LIST_LAYOUT_STACK, LIST_LAYOUT_GRID, LIST_LAYOUT_SPLIT];
 
 export const SORT_STRATEGY = [
   {id: CUSTOM_SORT, type: 'CUSTOM_SORT', name: 'sort.custom'},

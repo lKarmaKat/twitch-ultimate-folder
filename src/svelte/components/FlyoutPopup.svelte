@@ -52,7 +52,7 @@
 		onmouseenter={keepFlyoutOpen}
 		onmouseleave={() => scheduleCloseFlyout(flyoutState.listId)}>
 		<div class="flyout-panel" bind:clientHeight={panelHeight} style={barColor ? `border-color:${barColor};` : ''}>
-			<Display listId={flyoutState.listId} configManager={configManager} headless={true} />
+			<Display listId={flyoutState.listId} configManager={configManager} headless={true} pinnedCategoryId={flyoutState.categoryId} />
 		</div>
 	</div>
 {/if}
