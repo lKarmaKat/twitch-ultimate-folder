@@ -379,38 +379,31 @@ import { api } from '../../browserApi.js';
   }
   div.popup {
     position: fixed;
+    display: flex;
+    flex-direction: column;
     font-family: sans-serif;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     /* background-color: rgb(57, 57, 65); */
     /* background-color: rgba(30, 41, 40, 1); */
-    width: 70%;
-    height: 80%;
-    left: 15%;
-    top: 10%;
-  }
-  .channels-ref-container {
-    flex: 1 1 14%;
+    width: min(100% - 24px, 1800px);
+    height: calc(100% - 24px);
+    inset: 0;
+    margin: auto;
   }
   .config-list-container {
     display: flex;
     flex-direction: column;
     max-height: 100%;
-    flex: 1 0 14%;
   }
   #config-list {
     flex: 1 1 auto;
     min-height: 0;
   }
 
-  div.config-pannel-container {
-    flex: 3.5 0 24rem;
-    width: 24rem;
-  }
   div.display-column {
     display: flex;
     flex-direction: column;
-    flex: 0 0 24rem;
     max-height: 100%;
   }
   div.display-container {
@@ -423,7 +416,6 @@ import { api } from '../../browserApi.js';
     flex-direction: column;
     min-height: 0;
     min-width: 0;
-    margin-right: 1em;
   }
   div.channels-container,
   .pannel-scroll {
@@ -450,10 +442,9 @@ import { api } from '../../browserApi.js';
     display: flex;
     flex-direction: column;
     justify-content: start;
-    height: 100%;
-    padding-top: 0.75em;
-    padding-bottom: 3em;
-    padding-left: 2em;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0.5em 0.75em 0;
     /* border: 1px solid red; */
   }
   .content-column {
@@ -462,12 +453,18 @@ import { api } from '../../browserApi.js';
     height: 100%;
   }
   div.flex-container {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(220px, 1.15fr) minmax(260px, 1.5fr) 24rem;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.75em;
     flex: 1 1 auto;
     min-height: 0;
-    /* keeps the last column's surface off the popup edge */
-    padding-right: 1em;
+  }
+  @media (max-width: 1000px) {
+    div.flex-container {
+      grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.15fr) minmax(220px, 1.5fr) 22rem;
+      overflow-x: auto;
+    }
   }
   .footer-bar {
     display: flex;
@@ -475,7 +472,7 @@ import { api } from '../../browserApi.js';
     justify-content: space-between;
     align-items: center;
     flex: 0 0 auto;
-    padding: 1em 1.5em 1.2em 0;
+    padding: 0.6em 0;
   }
   .footer-right {
     display: flex;
@@ -502,7 +499,8 @@ import { api } from '../../browserApi.js';
     transition: box-shadow 0.15s ease, transform 0.1s ease;
   }
   .root-list-btn {
-    padding: 1.1em 1.9em;
+    flex: none;
+    padding: 0.7em 1.2em;
     border: none;
     border-radius: 0.625em;
   }
@@ -561,7 +559,12 @@ import { api } from '../../browserApi.js';
 
   .main .section-name {
     flex: 0 0 auto;
+    min-width: 0;
     margin-bottom: .5rem;
+    line-height: 3.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .header-row-flex {
@@ -569,6 +572,13 @@ import { api } from '../../browserApi.js';
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    gap: 0.5em;
+    height: 3.2rem;
+    margin-bottom: .5rem;
+  }
+  .header-row-flex .section-name {
+    flex: 1 1 auto;
+    margin-bottom: 0;
   }
 
   .reset-confirm-overlay {
