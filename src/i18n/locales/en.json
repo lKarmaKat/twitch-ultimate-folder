@@ -379,7 +379,8 @@
   "mainList": {
     "searchPlaceholder": "Search through channels",
     "clearSearch": "Clear search",
-    "noChannels": "No channels to display"
+    "noChannels": "No channels to display",
+    "noResults": "No channel matches your search"
   },
   "display": {
     "allOtherChannels": "All others channels",

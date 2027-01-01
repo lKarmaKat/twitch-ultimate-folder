@@ -316,7 +316,8 @@
   "mainList": {
     "searchPlaceholder": "Pesquisar nos canais",
     "clearSearch": "Limpar pesquisa",
-    "noChannels": "Nenhum canal para apresentar"
+    "noChannels": "Nenhum canal para apresentar",
+    "noResults": "Nenhum canal corresponde à sua pesquisa"
   },
   "display": {
     "allOtherChannels": "Todos os outros canais",

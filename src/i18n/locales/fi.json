@@ -316,7 +316,8 @@
   "mainList": {
     "searchPlaceholder": "Hae kanavista",
     "clearSearch": "Tyhjennä haku",
-    "noChannels": "Ei näytettäviä kanavia"
+    "noChannels": "Ei näytettäviä kanavia",
+    "noResults": "Yksikään kanava ei vastaa hakuasi"
   },
   "display": {
     "allOtherChannels": "Kaikki muut kanavat",

@@ -316,7 +316,8 @@
   "mainList": {
     "searchPlaceholder": "Søk blant kanaler",
     "clearSearch": "Tøm søk",
-    "noChannels": "Ingen kanaler å vise"
+    "noChannels": "Ingen kanaler å vise",
+    "noResults": "Ingen kanaler samsvarer med søket"
   },
   "display": {
     "allOtherChannels": "Alle andre kanaler",

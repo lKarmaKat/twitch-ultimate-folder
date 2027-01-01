@@ -316,7 +316,8 @@
   "mainList": {
     "searchPlaceholder": "Поиск по каналам",
     "clearSearch": "Очистить поиск",
-    "noChannels": "Нет каналов для отображения"
+    "noChannels": "Нет каналов для отображения",
+    "noResults": "Нет каналов по вашему запросу"
   },
   "display": {
     "allOtherChannels": "Все остальные каналы",

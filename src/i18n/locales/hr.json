@@ -316,7 +316,8 @@
   "mainList": {
     "searchPlaceholder": "Pretraži kanale",
     "clearSearch": "Očisti pretragu",
-    "noChannels": "Nema kanala za prikaz"
+    "noChannels": "Nema kanala za prikaz",
+    "noResults": "Nijedan kanal ne odgovara pretrazi"
   },
   "display": {
     "allOtherChannels": "Svi ostali kanali",

@@ -93,6 +93,36 @@ function show() {
     .list-header {
         flex: 0 0 auto;
     }
+    .results {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+    .no-results {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7em;
+        padding: 0 1em;
+        text-align: center;
+        color: var(--empty-hint-text, inherit);
+        pointer-events: none;
+    }
+    .no-results svg {
+        stroke: var(--empty-hint-arrow, currentColor);
+    }
+    .no-results p {
+        margin: 0;
+        font-family: Roobert, Tajawal, Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 1.1em;
+        line-height: 1.4;
+        text-wrap: balance;
+    }
     section {
       flex: 1 1 auto;
       min-height: 0;
@@ -151,6 +181,7 @@ function show() {
       {/if}
     </div>
   </div>
+  <div class="results">
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <section onclick={show} onmousedowncapture={holdPressedEntry} ontouchstartcapture={holdPressedEntry} id="main-channels-list" class="channels" use:dndzone={{items: filtered, flipDurationMs, dropFromOthersDisabled: true}} onconsider={handleDndConsider} onfinalize={handleDndFinalize}>
@@ -166,5 +197,15 @@ function show() {
               showOffline={false}/>
               {/each}
   </section>
+    {#if searchString.length > 0 && filtered.length === 0}
+      <div class="no-results" role="status">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5M8.8 8.8l4.4 4.4M13.2 8.8l-4.4 4.4" />
+        </svg>
+        <p>{$_('mainList.noResults')}</p>
+      </div>
+    {/if}
+  </div>
 </div>
 

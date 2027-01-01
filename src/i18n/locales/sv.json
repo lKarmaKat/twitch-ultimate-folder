@@ -316,7 +316,8 @@
   "mainList": {
     "searchPlaceholder": "Sök bland kanaler",
     "clearSearch": "Rensa sökning",
-    "noChannels": "Inga kanaler att visa"
+    "noChannels": "Inga kanaler att visa",
+    "noResults": "Ingen kanal matchar din sökning"
   },
   "display": {
     "allOtherChannels": "Alla andra kanaler",

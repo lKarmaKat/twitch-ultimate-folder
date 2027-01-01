@@ -379,7 +379,8 @@
   "mainList": {
     "searchPlaceholder": "Rechercher parmi les chaînes",
     "clearSearch": "Effacer la recherche",
-    "noChannels": "Aucune chaîne à montrer"
+    "noChannels": "Aucune chaîne à montrer",
+    "noResults": "Aucune chaîne ne correspond à votre recherche"
   },
   "display": {
     "allOtherChannels": "Toutes les autres chaînes",
