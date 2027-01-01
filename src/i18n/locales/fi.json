@@ -256,7 +256,9 @@
     "closePrompt": "Sinulla on tallentamattomia muutoksia. Suljetaanko tallentamatta?",
     "closeWithoutSaving": "Sulje tallentamatta",
     "saved": "Tallennettu",
-    "saveError": "Tallennus epäonnistui. Muutoksia ei ole tallennettu."
+    "saveError": "Tallennus epäonnistui. Muutoksia ei ole tallennettu.",
+    "removeChannelsPrompt": "Listalta ”{name}” poistetaan {count, plural, one {# kanava} other {# kanavaa}}: tässä asettelussa on vain alilistoja. Jatketaanko?",
+    "removeChannels": "Poista kanavat"
   },
   "configPannel": {
     "listName": "Listan nimi",
@@ -513,5 +515,12 @@
     "game": "Pelin mukaan",
     "language": "Kielen mukaan",
     "fresh": "Juuri alkanut"
+  },
+  "layoutRules": {
+    "automaticList": "Automaattinen lista ei voi olla sarakkeina tai välilehtinä",
+    "noSubLists": "Tämä asettelu ei voi sisältää alilistoja",
+    "notInParent": "Ei sallittu listassa ”{layout}”",
+    "subListLayout": "Ei sallittu alilistan ”{layout}” kanssa",
+    "noAutomaticContent": "Lista ”{layout}” ei voi täyttyä automaattisesti"
   }
 }

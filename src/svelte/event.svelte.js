@@ -11,6 +11,8 @@ export const portConnected = $state({ current: null });
  * une coupure dont on se remet tout seul.
  */
 export const contextLost = $state({ current: false });
+/** Item being dragged in the config popup: drop zones refuse what their layout cannot hold. */
+export const draggedEntry = $state({ current: null });
 export const parentFinalizeEvent = $state({ current: false });
 export const configChangeEvent = $state({ current: null });
 export const allOthersChannelSelectedEvent = $state({ current: null });

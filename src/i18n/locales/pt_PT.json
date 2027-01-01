@@ -256,7 +256,9 @@
     "closePrompt": "Há alterações por guardar. Fechar sem guardar?",
     "closeWithoutSaving": "Fechar sem guardar",
     "saved": "Guardado",
-    "saveError": "Falha ao guardar. As alterações não foram guardadas."
+    "saveError": "Falha ao guardar. As alterações não foram guardadas.",
+    "removeChannelsPrompt": "{count, plural, one {# canal será removido} other {# canais serão removidos}} de “{name}”: esta disposição só contém sublistas. Continuar?",
+    "removeChannels": "Remover canais"
   },
   "configPannel": {
     "listName": "Nome da lista",
@@ -513,5 +515,12 @@
     "game": "Por jogo",
     "language": "Por idioma",
     "fresh": "Acabou de começar"
+  },
+  "layoutRules": {
+    "automaticList": "Uma lista automática não pode ser em colunas nem em separadores",
+    "noSubLists": "Esta disposição não pode conter sublistas",
+    "notInParent": "Não permitido dentro de uma lista “{layout}”",
+    "subListLayout": "Não permitido com uma sublista “{layout}”",
+    "noAutomaticContent": "Uma lista “{layout}” não se pode preencher automaticamente"
   }
 }

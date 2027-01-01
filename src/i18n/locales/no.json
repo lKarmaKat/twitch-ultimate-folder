@@ -256,7 +256,9 @@
     "closePrompt": "Du har ulagrede endringer. Lukke uten å lagre?",
     "closeWithoutSaving": "Lukk uten å lagre",
     "saved": "Lagret",
-    "saveError": "Lagringen mislyktes. Endringene er ikke lagret."
+    "saveError": "Lagringen mislyktes. Endringene er ikke lagret.",
+    "removeChannelsPrompt": "{count, plural, one {# kanal fjernes} other {# kanaler fjernes}} fra «{name}»: denne layouten inneholder bare underlister. Fortsette?",
+    "removeChannels": "Fjern kanaler"
   },
   "configPannel": {
     "listName": "Listenavn",
@@ -513,5 +515,12 @@
     "game": "Etter spill",
     "language": "Etter språk",
     "fresh": "Nettopp startet"
+  },
+  "layoutRules": {
+    "automaticList": "Automatiske lister kan ikke være kolonner eller faner",
+    "noSubLists": "Denne layouten kan ikke inneholde underlister",
+    "notInParent": "Ikke tillatt i en «{layout}»-liste",
+    "subListLayout": "Ikke tillatt med en «{layout}»-underliste",
+    "noAutomaticContent": "En «{layout}»-liste kan ikke fylles automatisk"
   }
 }

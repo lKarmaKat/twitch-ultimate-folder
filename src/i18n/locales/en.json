@@ -313,7 +313,9 @@
     "closePrompt": "You have unsaved changes. Close without saving them?",
     "closeWithoutSaving": "Close without saving",
     "saved": "Saved",
-    "saveError": "Save failed. Your changes are not saved."
+    "saveError": "Save failed. Your changes are not saved.",
+    "removeChannelsPrompt": "{count, plural, one {# channel will be removed} other {# channels will be removed}} from “{name}”: this layout only holds sub-lists. Continue?",
+    "removeChannels": "Remove channels"
   },
   "configPannel": {
     "listName": "List name",
@@ -579,5 +581,12 @@
     "game": "By game",
     "language": "By language",
     "fresh": "Just started"
+  },
+  "layoutRules": {
+    "automaticList": "Automatic lists cannot be columns or tabs",
+    "noSubLists": "This layout cannot contain sub-lists",
+    "notInParent": "Not allowed inside a “{layout}” list",
+    "subListLayout": "Not allowed with a “{layout}” sub-list",
+    "noAutomaticContent": "A “{layout}” list cannot fill itself automatically"
   }
 }

@@ -256,7 +256,9 @@
     "closePrompt": "Imate nespremljene promjene. Zatvoriti bez spremanja?",
     "closeWithoutSaving": "Zatvori bez spremanja",
     "saved": "Spremljeno",
-    "saveError": "Spremanje nije uspjelo. Promjene nisu spremljene."
+    "saveError": "Spremanje nije uspjelo. Promjene nisu spremljene.",
+    "removeChannelsPrompt": "Iz popisa „{name}” {count, plural, one {uklonit će se # kanal} few {uklonit će se # kanala} other {uklonit će se # kanala}}: ovaj raspored sadrži samo podpopise. Nastaviti?",
+    "removeChannels": "Ukloni kanale"
   },
   "configPannel": {
     "listName": "Naziv popisa",
@@ -513,5 +515,12 @@
     "game": "Prema igri",
     "language": "Prema jeziku",
     "fresh": "Upravo počelo"
+  },
+  "layoutRules": {
+    "automaticList": "Automatski popisi ne mogu biti stupci ni kartice",
+    "noSubLists": "Ovaj raspored ne može sadržavati podpopise",
+    "notInParent": "Nije dopušteno unutar popisa „{layout}”",
+    "subListLayout": "Nije dopušteno s podpopisom „{layout}”",
+    "noAutomaticContent": "Popis „{layout}” ne može se automatski puniti"
   }
 }

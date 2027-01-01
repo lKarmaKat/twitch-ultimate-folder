@@ -256,7 +256,9 @@
     "closePrompt": "Masz niezapisane zmiany. Zamknąć bez zapisywania?",
     "closeWithoutSaving": "Zamknij bez zapisywania",
     "saved": "Zapisano",
-    "saveError": "Nie udało się zapisać. Zmiany nie zostały zapisane."
+    "saveError": "Nie udało się zapisać. Zmiany nie zostały zapisane.",
+    "removeChannelsPrompt": "Z listy „{name}” {count, plural, one {zostanie usunięty # kanał} few {zostaną usunięte # kanały} many {zostanie usuniętych # kanałów} other {zostanie usunięte # kanału}}: ten układ zawiera tylko podlisty. Kontynuować?",
+    "removeChannels": "Usuń kanały"
   },
   "configPannel": {
     "listName": "Nazwa listy",
@@ -513,5 +515,12 @@
     "game": "Według gry",
     "language": "Według języka",
     "fresh": "Właśnie się zaczęło"
+  },
+  "layoutRules": {
+    "automaticList": "Lista automatyczna nie może być w kolumnach ani kartach",
+    "noSubLists": "Ten układ nie może zawierać podlist",
+    "notInParent": "Niedozwolone na liście „{layout}”",
+    "subListLayout": "Niedozwolone z podlistą „{layout}”",
+    "noAutomaticContent": "Lista „{layout}” nie może wypełniać się automatycznie"
   }
 }

@@ -256,7 +256,9 @@
     "closePrompt": "Há alterações não salvas. Fechar sem salvar?",
     "closeWithoutSaving": "Fechar sem salvar",
     "saved": "Salvo",
-    "saveError": "Falha ao salvar. Suas alterações não foram salvas."
+    "saveError": "Falha ao salvar. Suas alterações não foram salvas.",
+    "removeChannelsPrompt": "{count, plural, one {# canal será removido} other {# canais serão removidos}} de “{name}”: este layout só contém sublistas. Continuar?",
+    "removeChannels": "Remover canais"
   },
   "configPannel": {
     "listName": "Nome da lista",
@@ -513,5 +515,12 @@
     "game": "Por jogo",
     "language": "Por idioma",
     "fresh": "Acabou de começar"
+  },
+  "layoutRules": {
+    "automaticList": "Uma lista automática não pode ser em colunas nem em abas",
+    "noSubLists": "Este layout não pode conter sublistas",
+    "notInParent": "Não permitido dentro de uma lista “{layout}”",
+    "subListLayout": "Não permitido com uma sublista “{layout}”",
+    "noAutomaticContent": "Uma lista “{layout}” não pode se preencher automaticamente"
   }
 }

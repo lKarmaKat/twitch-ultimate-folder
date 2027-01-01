@@ -313,7 +313,9 @@
     "closePrompt": "Des modifications ne sont pas enregistrées. Fermer sans les enregistrer ?",
     "closeWithoutSaving": "Fermer sans enregistrer",
     "saved": "Enregistré",
-    "saveError": "Échec de l’enregistrement. Vos modifications ne sont pas enregistrées."
+    "saveError": "Échec de l’enregistrement. Vos modifications ne sont pas enregistrées.",
+    "removeChannelsPrompt": "{count, plural, one {# chaîne sera retirée} other {# chaînes seront retirées}} de « {name} » : cette disposition ne contient que des sous-listes. Continuer ?",
+    "removeChannels": "Retirer les chaînes"
   },
   "configPannel": {
     "listName": "Nom de la liste",
@@ -579,5 +581,12 @@
     "game": "Par jeu",
     "language": "Par langue",
     "fresh": "Vient de commencer"
+  },
+  "layoutRules": {
+    "automaticList": "Une liste automatique ne peut pas être en colonnes ni en onglets",
+    "noSubLists": "Cette disposition ne peut pas contenir de sous-listes",
+    "notInParent": "Interdit dans une liste « {layout} »",
+    "subListLayout": "Interdit avec une sous-liste « {layout} »",
+    "noAutomaticContent": "Une liste « {layout} » ne peut pas se remplir automatiquement"
   }
 }

@@ -256,7 +256,9 @@
     "closePrompt": "Es gibt nicht gespeicherte Änderungen. Ohne Speichern schließen?",
     "closeWithoutSaving": "Ohne Speichern schließen",
     "saved": "Gespeichert",
-    "saveError": "Speichern fehlgeschlagen. Ihre Änderungen sind nicht gespeichert."
+    "saveError": "Speichern fehlgeschlagen. Ihre Änderungen sind nicht gespeichert.",
+    "removeChannelsPrompt": "{count, plural, one {# Kanal wird} other {# Kanäle werden}} aus „{name}“ entfernt: Dieses Layout enthält nur Unterlisten. Fortfahren?",
+    "removeChannels": "Kanäle entfernen"
   },
   "configPannel": {
     "listName": "Listenname",
@@ -513,5 +515,12 @@
     "game": "Nach Spiel",
     "language": "Nach Sprache",
     "fresh": "Gerade gestartet"
+  },
+  "layoutRules": {
+    "automaticList": "Automatische Listen können weder Spalten noch Tabs sein",
+    "noSubLists": "Dieses Layout kann keine Unterlisten enthalten",
+    "notInParent": "In einer Liste „{layout}“ nicht erlaubt",
+    "subListLayout": "Mit einer Unterliste „{layout}“ nicht erlaubt",
+    "noAutomaticContent": "Eine Liste „{layout}“ kann sich nicht automatisch füllen"
   }
 }

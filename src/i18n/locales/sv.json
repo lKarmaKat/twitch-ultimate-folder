@@ -256,7 +256,9 @@
     "closePrompt": "Du har osparade ändringar. Stänga utan att spara?",
     "closeWithoutSaving": "Stäng utan att spara",
     "saved": "Sparat",
-    "saveError": "Det gick inte att spara. Dina ändringar är inte sparade."
+    "saveError": "Det gick inte att spara. Dina ändringar är inte sparade.",
+    "removeChannelsPrompt": "{count, plural, one {# kanal tas bort} other {# kanaler tas bort}} från ”{name}”: den här layouten innehåller bara underlistor. Fortsätta?",
+    "removeChannels": "Ta bort kanaler"
   },
   "configPannel": {
     "listName": "Listnamn",
@@ -513,5 +515,12 @@
     "game": "Efter spel",
     "language": "Efter språk",
     "fresh": "Precis startat"
+  },
+  "layoutRules": {
+    "automaticList": "Automatiska listor kan inte vara kolumner eller flikar",
+    "noSubLists": "Den här layouten kan inte innehålla underlistor",
+    "notInParent": "Inte tillåtet i en lista av typen ”{layout}”",
+    "subListLayout": "Inte tillåtet med en underlista av typen ”{layout}”",
+    "noAutomaticContent": "En lista av typen ”{layout}” kan inte fyllas automatiskt"
   }
 }

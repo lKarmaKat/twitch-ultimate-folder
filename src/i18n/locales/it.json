@@ -256,7 +256,9 @@
     "closePrompt": "Ci sono modifiche non salvate. Chiudere senza salvarle?",
     "closeWithoutSaving": "Chiudi senza salvare",
     "saved": "Salvato",
-    "saveError": "Salvataggio non riuscito. Le modifiche non sono salvate."
+    "saveError": "Salvataggio non riuscito. Le modifiche non sono salvate.",
+    "removeChannelsPrompt": "{count, plural, one {# canale verrà rimosso} other {# canali verranno rimossi}} da «{name}»: questa disposizione contiene solo sottoelenchi. Continuare?",
+    "removeChannels": "Rimuovi canali"
   },
   "configPannel": {
     "listName": "Nome della lista",
@@ -513,5 +515,12 @@
     "game": "Per gioco",
     "language": "Per lingua",
     "fresh": "Appena iniziato"
+  },
+  "layoutRules": {
+    "automaticList": "Un elenco automatico non può essere a colonne né a schede",
+    "noSubLists": "Questa disposizione non può contenere sottoelenchi",
+    "notInParent": "Non consentito in un elenco «{layout}»",
+    "subListLayout": "Non consentito con un sottoelenco «{layout}»",
+    "noAutomaticContent": "Un elenco «{layout}» non può riempirsi automaticamente"
   }
 }

@@ -1,13 +1,13 @@
 <script>
   	import DraggableChannel from './DraggableChannel.svelte'
-	import { parentFinalizeEvent, configChangeEvent, allOthersChannelSelectedEvent, confirmRequest } from "../event.svelte.js";
+	import { parentFinalizeEvent, configChangeEvent, allOthersChannelSelectedEvent, confirmRequest, draggedEntry } from "../event.svelte.js";
   	import * as CST from '../../constantes.js'
-	import { dndzone, SHADOW_ITEM_MARKER_PROPERTY_NAME } from 'svelte-dnd-action';
+	import { dndzone, TRIGGERS, SHADOW_ITEM_MARKER_PROPERTY_NAME } from 'svelte-dnd-action';
 	import { _ } from 'svelte-i18n';
 	import { get } from 'svelte/store';
 	import Self from './ConfigList.svelte'
     import CogBtn from './CogBtn.svelte';
-    import { effectiveLayout } from '../layoutRules';
+    import { effectiveLayout, canDropInto, newSubListLayout } from '../layoutRules';
     import LayoutStackIcon from './icons/LayoutStackIcon.svelte';
     import LayoutSplitIcon from './icons/LayoutSplitIcon.svelte';
     import LayoutFlyoutIcon from './icons/LayoutFlyoutIcon.svelte';
@@ -34,6 +34,12 @@
 	// the next kind change, so the zone refuses drops from other lists.
 	let isSmartList = $derived((configManager.selectedConfig[listId]?.source?.kind ?? CST.SOURCE_KIND_MANUAL) !== CST.SOURCE_KIND_MANUAL);
 
+	let refusesDrop = $derived(isSmartList
+		|| (draggedEntry.current !== null && !canDropInto(configManager.selectedConfig, listId, draggedEntry.current)));
+	let subListLayout = $derived(newSubListLayout(configManager.selectedConfig[listId]));
+	let addListLockedReason = $derived(isSmartList ? $_('configList.smartListLocked')
+		: subListLayout === null ? $_('layoutRules.noSubLists') : null);
+
 	let showEmptyHint = $derived(listId === 'rootList' && (configManager.selectedConfig[listId]?.items?.length ?? 0) === 0);
 
 
@@ -46,6 +52,9 @@
 	const flipDurationMs = 80;
 	function handleDndConsider(e) {
 		const newItems = e.detail.items;
+		if (e.detail.info.trigger === TRIGGERS.DRAG_STARTED) {
+			draggedEntry.current = newItems.find(i => i.id === e.detail.info.id) ?? draggedEntry.current;
+		}
 		configManager.selectedConfig[listId].items = newItems;
 		duplicatedElementError = itemAlreadyInList(e);
 	}
@@ -61,6 +70,7 @@
 
 	function handleDndFinalize(e) {
 		duplicatedElementError = false;
+		draggedEntry.current = null;
 		let id = e.detail.info.id;
 		const newItems = itemAlreadyInList(e) ? e.detail.items.filter(i => i.id !== id) : e.detail.items;
 		configManager.selectedConfig[listId].items = newItems;
@@ -93,6 +103,7 @@
 
 	let currentId = 1;
 	function addNode() {
+		if (subListLayout === null) return;
 		let newNode
 		let nodeExist;
 		do {
@@ -101,6 +112,7 @@
 				newNode = CST.createNewList();
 				newNode.id = 'list' + currentId;
 				newNode.name = 'list ' + currentId;
+				newNode.type.layout = subListLayout;
 				configManager.selectedConfig[currentId] = newNode;
 				configManager.selectedConfig[listId]["items"].push({id: currentId, type: CST.TYPE_LIST})
 			} else {
@@ -199,7 +211,7 @@
 	<div class="list-header" onclick={selectConfig}>
 		<p class="list-title"><span class="layout-icon-slot"><LayoutIcon /></span><strong>{configManager.selectedConfig[listId]?.name}</strong></p>
 		<div class="list-side-menu">
-			<button id="add-list-{listId}" class="add-list" disabled={isSmartList} onclick={() => addNode()} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addList', { values: { listId } })}>+</button>
+			<button id="add-list-{listId}" class="add-list" disabled={addListLockedReason !== null} onclick={() => addNode()} title={addListLockedReason ?? $_('configList.addList', { values: { listId } })}>+</button>
 			<button id="add-separator-{listId}" class="add-separator" disabled={isSmartList} onclick={(e)=>{ e.stopPropagation(); addSeparator()}} title={isSmartList ? $_('configList.smartListLocked') : $_('configList.addSeparator')}>—</button>
 			<button class="delete delete-list" onclick={(e)=>{  e.stopPropagation(); requestListDeletion()}}>x</button>
 		</div>
@@ -209,14 +221,14 @@
 	<div class="list-body" class:is-empty={showEmptyHint}>
 		<section class="dnd-zone-r"
 		use:dndzone={{items:configManager.selectedConfig[listId].items, flipDurationMs, centreDraggedOnCursor: false, transformDraggedElement,
-			dropTargetClasses: ['increased-drop-margin'], dropFromOthersDisabled: isSmartList
+			dropTargetClasses: ['increased-drop-margin'], dropFromOthersDisabled: refusesDrop
 		, morphDisabled: true, useCursorForDetection: true,
 		dropTargetStyle: {outline: 'var(--dnd-outline, rgb(191, 148, 255)) solid 2px'}}}
 		onconsider={handleDndConsider} 
 		onfinalize ={handleDndFinalize}>
 			{#each configManager.selectedConfig[listId].items as item(item.id)}
 			{#if item.type === CST.TYPE_LIST}
-			<div class="nested-list" id={listId + "nested"}>
+			<div class="nested-list" id={listId + "nested"} onmousedowncapture={() => draggedEntry.current = item} ontouchstartcapture={() => draggedEntry.current = item}>
 				<!-- svelte-ignore svelte_self_deprecated -->
 				<Self
 					listId={item.id}
@@ -224,7 +236,7 @@
 					configManager={configManager} />
 			</div>
 			{:else if item.type === CST.TYPE_SEPARATOR}
-				<div class="channel separator-item">
+				<div class="channel separator-item" onmousedowncapture={() => draggedEntry.current = item} ontouchstartcapture={() => draggedEntry.current = item}>
 					<div class="channel-side-menu">
 						<button class="delete" id="remove-{item.id}" onclick={()=>{removeChild(item.id)}}>x</button>
 					</div>
@@ -240,7 +252,7 @@
 					</div>
 				</div>
 			{:else if item.channel_id === CST.ALL_OTHER_CHANNELS}
-				<div class="channel">
+				<div class="channel" onmousedowncapture={() => draggedEntry.current = item} ontouchstartcapture={() => draggedEntry.current = item}>
 					<div class="other-channels-side-menu">
 						<CogBtn onclick={selectAllOtherChannels} />
 						<button class="delete" id="remove-{item?.channel_id}" onclick={()=>{removeChannel(item?.channel_id)}}>x</button>
@@ -261,7 +273,7 @@
 				     DOM par item, sinon les index sautent au drop. Une chaine
 				     unfollow s'affiche donc en clair, avec son bouton de
 				     suppression, au lieu de disparaitre sans pouvoir etre retiree. -->
-					<div class="channel">
+					<div class="channel" onmousedowncapture={() => draggedEntry.current = item} ontouchstartcapture={() => draggedEntry.current = item}>
 						<div class="channel-side-menu">
 							<button class="delete" id="remove-{item.channel_id}" onclick={()=>{removeChannel(item.channel_id)}}>x</button>
 						</div>

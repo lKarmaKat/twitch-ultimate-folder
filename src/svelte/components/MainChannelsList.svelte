@@ -1,6 +1,6 @@
 <script>
     import DraggableChannel from './DraggableChannel.svelte';
-    import { parentFinalizeEvent } from "../event.svelte.js";
+    import { parentFinalizeEvent, draggedEntry } from "../event.svelte.js";
     import { _ } from 'svelte-i18n';
     import { derived, writable, get } from 'svelte/store';
     import * as CST from '../../constantes.js'
@@ -45,6 +45,7 @@
         count++;
         const {trigger, id} = e.detail.info;
         if (trigger === TRIGGERS.DRAG_STARTED) {
+            draggedEntry.current = filtered.find(item => item.id === id) ?? draggedEntry.current;
             const idx = filtered.findIndex(item => item.id === id);
             const newId = id + Math.round(Math.random()*100000);
 						// the line below was added in order to be compatible with version svelte-dnd-action 0.7.4 and above 
@@ -60,6 +61,7 @@
     }
     function handleDndFinalize(e) {
       parentFinalizeEvent.current = e.detail;
+      draggedEntry.current = null;
 
         if (!shouldIgnoreDndEvents) {
           filtered = e.detail.items;
@@ -146,7 +148,7 @@ function show() {
   </div>
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <section onclick={show}  id="main-channels-list" class="channels" use:dndzone={{items: filtered, flipDurationMs, dropFromOthersDisabled: true}} onconsider={handleDndConsider} onfinalize={handleDndFinalize}>
+  <section onclick={show} onmousedowncapture={() => draggedEntry.current = {channel_id: true}} ontouchstartcapture={() => draggedEntry.current = {channel_id: true}} id="main-channels-list" class="channels" use:dndzone={{items: filtered, flipDurationMs, dropFromOthersDisabled: true}} onconsider={handleDndConsider} onfinalize={handleDndFinalize}>
               {#each filtered as item(item.id)}
               <DraggableChannel
               channelId={item.channel_id}
