@@ -68,6 +68,11 @@ export function hasAlwaysShownList(configManager: any, listId: string): boolean 
 	});
 }
 
+function hasUnplacedChannel(configManager: any): boolean {
+	const placed = getPlacedChannelIds(configManager.selectedConfig);
+	return configManager.channelsPickRef.some((ch: any) => !placed.has(ch.channel_id));
+}
+
 /** Whether the body of a list puts anything on screen when it is rendered without its header. */
 export function hasShownContent(configManager: any, listId: string): boolean {
 	const config = configManager?.selectedConfig;
@@ -86,7 +91,10 @@ export function hasShownContent(configManager: any, listId: string): boolean {
 				: hasVisibleContent(configManager, item.id);
 		}
 		if (automatic) return false;
-		if (item.channel_id < 0) return layout !== CST.LIST_LAYOUT_TABS;
+		if (item.channel_id < 0) {
+			return layout !== CST.LIST_LAYOUT_TABS
+				&& (item.type === CST.ALL_OTHER_HEADER_SORTABLE || hasUnplacedChannel(configManager));
+		}
 		return showsDirectChannels(config, list) && !!configManager.getLiveChannel(item.channel_id);
 	});
 }

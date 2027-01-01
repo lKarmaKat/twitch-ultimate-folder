@@ -52,6 +52,19 @@ describe('hasAlwaysShownList', () => {
 describe('hasShownContent', () => {
 	const flagged = { [CST.SHOW_EVEN_IF_NO_LIVE]: true };
 
+	it.each([CST.LIST_LAYOUT_STACK, CST.LIST_LAYOUT_FLYOUT])('is empty when "All other channels" has nothing left to show, layout %i', layout => {
+		const others = { ...channel(CST.ALL_OTHER_CHANNELS), type: CST.ALL_OTHER_HEADER_NONE };
+		const config = { rootList: list([sub(1), sub(2)]), 1: list([others], layout), 2: list([channel(1)]) };
+		expect(hasShownContent(manager(config, [], [1]), '1')).toBe(false);
+		expect(hasShownContent(manager(config, [], [1, 2]), '1')).toBe(true);
+	});
+
+	it('keeps the sortable "All other channels" header, even with no channel under it', () => {
+		const others = { ...channel(CST.ALL_OTHER_CHANNELS), type: CST.ALL_OTHER_HEADER_SORTABLE };
+		const config = { rootList: list([sub(1)]), 1: list([others]) };
+		expect(hasShownContent(manager(config, [], []), '1')).toBe(true);
+	});
+
 	it.each([CST.LIST_LAYOUT_STACK, CST.LIST_LAYOUT_SPLIT])('is empty with only offline channels, layout %i', layout => {
 		const config = { 1: list([sub(2)], layout), 2: list([channel(1)]) };
 		expect(hasShownContent(manager(config, []), '1')).toBe(false);
