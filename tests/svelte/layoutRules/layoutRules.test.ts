@@ -2,7 +2,7 @@ import * as CST from '../../../src/constantes';
 import {
 	allowsDirectChannels, canDropInto, countDirectChannels, effectiveLayout, getPlacedChannelIds,
 	isSubLayoutAllowed, layoutRefusal, newSubListLayout, removeDirectChannels, sourceKindRefusal,
-	getShownChannelIds, showsDirectChannels
+	getShownChannelIds, showsDirectChannels, switchToManualContent
 } from '../../../src/svelte/layoutRules';
 
 const {
@@ -176,5 +176,36 @@ describe('switching to columns or tabs', () => {
 		expect(countDirectChannels(target)).toBe(1);
 		removeDirectChannels(target);
 		expect(target.items).toEqual([separator, sub(2), channel(CST.ALL_OTHER_CHANNELS)]);
+	});
+});
+
+describe('switching an automatic list back to manual', () => {
+	const smart = (layout: number) => list(layout, [], CST.SOURCE_KIND_GAME);
+
+	it('writes rows for stored tabs under tabs or columns', () => {
+		for (const parent of [TABS, COLUMNS]) {
+			const config = { rootList: list(ROWS, [sub(1)]), 1: list(parent, [sub(2)]), 2: smart(TABS) };
+			switchToManualContent(config, '2');
+			expect(config[2].source.kind).toBe(CST.SOURCE_KIND_MANUAL);
+			expect(config[2].type.layout).toBe(ROWS);
+		}
+	});
+
+	it('writes rows for stored columns under a dock', () => {
+		const config = { rootList: list(ROWS, [sub(1)]), 1: list(DOCK, [sub(2)]), 2: smart(COLUMNS) };
+		switchToManualContent(config, '2');
+		expect(config[2].type.layout).toBe(ROWS);
+	});
+
+	it.each([COLUMNS, TABS])('keeps the stored layout %i when it is still allowed', layout => {
+		const config = { rootList: list(ROWS, [sub(1)]), 1: smart(layout) };
+		switchToManualContent(config, '1');
+		expect(config[1].type.layout).toBe(layout);
+	});
+
+	it('leaves other layouts alone, even non-conforming ones', () => {
+		const config = { rootList: list(ROWS, [sub(1)]), 1: list(DOCK, [sub(2)]), 2: smart(GRID) };
+		switchToManualContent(config, '2');
+		expect(config[2].type.layout).toBe(GRID);
 	});
 });

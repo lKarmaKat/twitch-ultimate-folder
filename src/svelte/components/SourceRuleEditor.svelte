@@ -7,7 +7,7 @@
     import { getSourceGames, mirrorLegacyGame } from '../smartList.js';
     import { confirmRequest, configChangeEvent } from '../event.svelte.js';
     import { applyListDefaults } from '../configSnapshot.js';
-    import { sourceKindRefusal } from '../layoutRules';
+    import { sourceKindRefusal, switchToManualContent } from '../layoutRules';
     import { refusalText } from '../refusalText.js';
 
     let { listConfig, configManager } = $props();
@@ -31,8 +31,8 @@
     );
 
     function applyKind(list, kind) {
+        if (kind === CST.SOURCE_KIND_MANUAL) return switchToManualContent(configManager.selectedConfig, configChangeEvent.current);
         list.source.kind = kind;
-        if (kind === CST.SOURCE_KIND_MANUAL) return;
         list.items = [];
         if (list.sort === CST.CUSTOM_SORT) list.sort = CST.VIEWER_SORT;
     }

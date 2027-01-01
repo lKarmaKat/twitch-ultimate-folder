@@ -89,6 +89,17 @@ export function layoutRefusal(config: any, listId: string, layout: number): Refu
 	return null;
 }
 
+/** An automatic list renders as rows: keeps it so when the stored layout would now be refused. */
+export function switchToManualContent(config: any, listId: string): void {
+	const list = config[listId];
+	const shown = effectiveLayout(list);
+	list.source.kind = CST.SOURCE_KIND_MANUAL;
+	const stored = list.type?.layout ?? CST.LIST_LAYOUT_STACK;
+	if (stored === shown || !layoutRefusal(config, listId, stored)) return;
+	list.type.layout = shown;
+	if (stored === CST.LIST_LAYOUT_TABS) list.type[CST.TYPE_HEADLESS] = false;
+}
+
 export function sourceKindRefusal(list: any, kind: string): Refusal | null {
 	if (kind === CST.SOURCE_KIND_MANUAL || isAutomaticList(list) || allowsDirectChannels(list)) return null;
 	return { key: 'noAutomaticContent', layout: effectiveLayout(list) };
