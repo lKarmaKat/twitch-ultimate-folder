@@ -139,6 +139,7 @@
 		if (indexToRemove >= 0) {
 			configManager.selectedConfig[listId].items.splice(indexToRemove,1);
 			configChangeEvent.current = null;
+			allOthersChannelSelectedEvent.current = false;
 		}
 	}
 
@@ -160,6 +161,10 @@
 		let indexToRemove = configManager.selectedConfig[listId].items.findIndex(e => e?.channel_id === id)
 		if (indexToRemove >= 0) {
 			configManager.selectedConfig[listId].items.splice(indexToRemove,1);
+		}
+		if (id === CST.ALL_OTHER_CHANNELS && allOthersChannelSelectedEvent.current && configChangeEvent.current === listId) {
+			configChangeEvent.current = null;
+			allOthersChannelSelectedEvent.current = false;
 		}
 	}
 	
