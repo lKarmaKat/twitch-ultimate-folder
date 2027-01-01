@@ -500,7 +500,7 @@ import { api } from '../../browserApi.js';
   }
   .root-list-btn {
     flex: none;
-    padding: 0.7em 1.2em;
+    padding: 1.1em 1.9em;
     border: none;
     border-radius: 0.625em;
   }
