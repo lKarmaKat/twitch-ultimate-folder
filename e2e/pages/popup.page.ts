@@ -145,6 +145,74 @@ export class PopupPage {
         // console.log(await dragEl.innerText())
     }
 
+    async openListSettings(listId: string) {
+        await this.popupFrame.locator(`#config-list #${listId} > .list-header .list-title`).click();
+    }
+
+    async openAllOthersSettings() {
+        await this.popupFrame.locator('#config-list .other-channels-side-menu .svg-container').click();
+    }
+
+    async renameSelectedList(name: string) {
+        await this.popupFrame.locator('#liste-name').fill(name);
+    }
+
+    getSelectedListName() {
+        return this.popupFrame.locator('#liste-name');
+    }
+
+    private getPanelRow(label: string) {
+        return this.popupFrame.locator('.pannel-container .row').filter({ hasText: label });
+    }
+
+    async chooseInPanel(label: string, option: string) {
+        const row = this.getPanelRow(label);
+        await row.locator('.trigger').click();
+        await row.locator('.item', { hasText: option }).click();
+    }
+
+    getPanelValue(label: string) {
+        return this.getPanelRow(label).locator('.trigger .label');
+    }
+
+    getDialog(dialogId: string) {
+        return this.popupFrame.locator(`#${dialogId}`);
+    }
+
+    async acceptDialog(dialogId: string) {
+        await this.popupFrame.locator(`#${dialogId}-yes`).click();
+    }
+
+    async cancelDialog(dialogId: string) {
+        await this.popupFrame.locator(`#${dialogId}-no`).click();
+    }
+
+    async clickClose() {
+        await this.popupFrame.locator('.popup > .header .close-btn.cross').click();
+    }
+
+    async clickSave() {
+        await this.popupFrame.locator('#save-btn').click();
+    }
+
+    getSaveButton() {
+        return this.popupFrame.locator('#save-btn');
+    }
+
+    getSaveError() {
+        return this.popupFrame.locator('#save-error');
+    }
+
+    async setSaveReply(ok: boolean) {
+        const fr = await this.frameWithPort('eventbus');
+        await fr.evaluate(ok => { (window as any).__saveOk = ok; }, ok);
+    }
+
+    async getSentMessages(type: string): Promise<any[]> {
+        const fr = await this.frameWithPort('eventbus');
+        return fr.evaluate(type => ((window as any).__sentMessages ?? []).filter((m: any) => m.type === type), type);
+    }
+
     /**
      * L'iframe existe dès que le content script l'insère, mais son bundle Svelte
      * n'a pas encore ouvert ses ports : attendre le callback du mock plutôt que
