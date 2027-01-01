@@ -1,0 +1,35 @@
+import * as CST from '../../../src/constantes';
+import { countChannels } from '../../../src/svelte/listVisibility';
+
+const channel = (id: number) => ({ id: `item${id}`, channel_id: id });
+const sub = (id: number) => ({ id, type: CST.TYPE_LIST });
+const list = (items: any[] = [], layout: number = CST.LIST_LAYOUT_STACK, behavior: any = {}) =>
+	({ items, behavior, type: { layout } });
+
+function manager(selectedConfig: any, liveIds: number[], ids: number[] = [1, 2, 3, 4, 5]) {
+	const channels = ids.map(id => ({ channel_id: id, isLive: liveIds.includes(id) }));
+	const byId = new Map(channels.map(ch => [ch.channel_id, ch]));
+	return {
+		selectedConfig,
+		channelsPickRef: channels,
+		getChannel: (id: number) => byId.get(id),
+		getLiveChannel: (id: number) => byId.get(id)?.isLive ? byId.get(id) : undefined
+	};
+}
+
+describe('countChannels', () => {
+	it('counts a list holding only sub-lists, at any depth', () => {
+		const config = { rootList: list([sub(1)]), 1: list([sub(2)]), 2: list([channel(1), sub(3)]), 3: list([channel(2), channel(3)]) };
+		expect(countChannels(manager(config, [1, 2]), '1')).toEqual({ live: 2, total: 3 });
+	});
+
+	it('counts the channels kept under saved columns along with the columns', () => {
+		const config = { rootList: list([sub(1)]), 1: list([sub(2), channel(3)], CST.LIST_LAYOUT_SPLIT), 2: list([channel(1), channel(2)]) };
+		expect(countChannels(manager(config, [1, 2, 3]), '1')).toEqual({ live: 3, total: 3 });
+	});
+
+	it('adds "All other channels" to the channels of the list holding it', () => {
+		const config = { rootList: list([sub(1)]), 1: list([channel(1), channel(CST.ALL_OTHER_CHANNELS)]) };
+		expect(countChannels(manager(config, [1, 2]), '1')).toEqual({ live: 2, total: 5 });
+	});
+});

@@ -9,9 +9,9 @@
     import { ICON_NONE } from './icons/index';
     import SortIndicatorIcon from './icons/SortIndicatorIcon.svelte';
     import CounterType from './CounterType.svelte';
-	import { hasVisibleContent } from '../listVisibility.js';
+	import { hasVisibleContent, countChannels } from '../listVisibility.js';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
-	import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from '../layoutRules';
+	import { effectiveLayout, showsDirectChannels, getPlacedChannelIds } from '../layoutRules';
 	import { opensOnClick, hasOwnOpenIndicator, startsExpanded } from '../panelRules';
 	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
@@ -209,52 +209,12 @@
 		scheduleCloseFlyout(listId);
 	}
 
-	function hasAllOtherChannels(set) {
-		for (let current of set) {
-			if (current === CST.ALL_OTHER_CHANNELS) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	// Shared by this list's own header badge and, when this list acts as a
-	// splitList/tabList parent, each child's mini-caption / tab pip.
+	// A child's caption has no cycle state to read, so it counts the whole rule.
 	function countsFor(id) {
-		const rule = configManager.selectedConfig[id]?.source;
-		if (rule && rule.kind !== CST.SOURCE_KIND_MANUAL) {
-			// Own badge counts the displayed category only; a child's caption has
-			// no cycle state to read from here and falls back to the whole rule.
-			const matched = getSmartMatchedChannels(configManager, id, id === listId ? (activeCategory?.id ?? null) : null);
-			return { live: matched.filter(ch => ch.isLive).length, total: matched.length };
-		}
-		let set = getShownChannelIds(configManager.selectedConfig, id);
-		if (hasAllOtherChannels(set)) {
-			let item = CST.ALL_OTHER_CHANNELS_ELEMENT;
-			let s = getAllOtherChannels(configManager.channelsPickRef, item);
-			set = new Set();
-			s.forEach(e => set.add(e.channel_id));
-		}
-		let live = 0;
-		let total = 0;
-		set.forEach(e => {
-			// Une chaine unfollow reste dans la config mais ne s'affiche jamais :
-			// la compter gonflerait le total pour rien.
-			if (e < 0 || configManager.getChannel(e)) total++;
-			if (configManager.getLiveChannel(e)) live++;
-		});
-		return { live, total };
+		return countChannels(configManager, id, id === listId ? (activeCategory?.id ?? null) : null);
 	}
 
-	let channelsCounters = $derived.by(() => {
-		if (layout === CST.LIST_LAYOUT_SPLIT || layout === CST.LIST_LAYOUT_TABS) {
-			return childListIds.reduce((acc, id) => {
-				const c = countsFor(id);
-				return { live: acc.live + c.live, total: acc.total + c.total };
-			}, { live: 0, total: 0 });
-		}
-		return countsFor(listId);
-	});
+	let channelsCounters = $derived(countsFor(listId));
 	let liveChannelsCounter = $derived(channelsCounters.live);
 	let totalChannelsCount = $derived(channelsCounters.total);
 
