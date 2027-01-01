@@ -95,15 +95,14 @@ import { api } from '../../browserApi.js';
     'add-list',
     'remove-item',
     'rename-list',
+    'style-layout',
+    'list-content',
     'list-behaviour',
     'list-style',
-    'style-layout',
-    'style-colors',
-    'style-header-options',
     'style-header-size',
     'style-icon',
     'style-badge',
-    'list-content',
+    'style-colors',
     'add-channel',
     'move-item',
     'all-other',
@@ -119,8 +118,11 @@ import { api } from '../../browserApi.js';
   // An anchor pointing into a collapsed <details> leads nowhere on browsers
   // that do not expand it themselves, so open it by hand.
   function openTargetDetails() {
-    const el = document.getElementById(location.hash.slice(1));
-    if (el?.tagName === 'DETAILS') el.open = true;
+    let details = document.getElementById(location.hash.slice(1))?.closest('details');
+    while (details) {
+      details.open = true;
+      details = details.parentElement.closest('details');
+    }
   }
 
   // The browser handles the URL fragment at parse time, before help_inject.js
@@ -259,19 +261,18 @@ import { api } from '../../browserApi.js';
               <ul>
                 <li><a href="#remove-item">{$_('help.createConfig.removeTitle')}</a></li>
                 <li><a href="#rename-list">{$_('help.createConfig.renameTitle')}</a></li>
-                <li><a href="#list-behaviour">{$_('help.createConfig.behaviourTitle')}</a></li>
+                <li><a href="#style-layout">1. {$_('configPannel.groupLayout')}</a></li>
+                <li><a href="#list-content">2. {$_('configPannel.groupContent')}</a></li>
+                <li><a href="#list-behaviour">3. {$_('configPannel.groupOpening')}</a></li>
                 <li>
-                  <a href="#list-style">{$_('help.createConfig.styleTitle')}</a>
+                  <a href="#list-style">4. {$_('configPannel.groupHeader')}</a>
                   <ul>
-                    <li><a href="#style-layout">{$_('help.createConfig.layoutTitle')}</a></li>
-                    <li><a href="#style-colors">{$_('help.createConfig.colorsTitle')}</a></li>
-                    <li><a href="#style-header-options">{$_('help.createConfig.headerOptionsTitle')}</a></li>
                     <li><a href="#style-header-size">{$_('help.createConfig.headerSizeTitle')}</a></li>
                     <li><a href="#style-icon">{$_('help.createConfig.iconsTitle')}</a></li>
                     <li><a href="#style-badge">{$_('help.createConfig.badgesTitle')}</a></li>
                   </ul>
                 </li>
-                <li><a href="#list-content">{$_('help.createConfig.contentTitle')}</a></li>
+                <li><a href="#style-colors">5. {$_('configPannel.groupColor')}</a></li>
               </ul>
             </li>
             <li><a href="#add-channel">{$_('help.createConfig.addChannelTitle')}</a></li>
@@ -393,45 +394,20 @@ import { api } from '../../browserApi.js';
       </div>
     </details>
 
-    <details id="list-behaviour">
-      <summary>{$_('help.createConfig.behaviourTitle')}</summary>
+    <p>{$_('help.createConfig.panelOrder')}</p>
+
+    <details id="style-layout">
+      <summary>1. {$_('configPannel.groupLayout')}</summary>
       <div class="details-body">
-        <p>{$_('help.createConfig.behaviourIntro')}</p>
-        <ul class="defs">
-          <li><b>{$_('behaviour.extendedOnStartup.label')}</b> — {$_('help.createConfig.behaviourStartup')}</li>
-          <li><b>{$_('behaviour.extendsOnHover.label')}</b> — {$_('help.createConfig.behaviourHover')}</li>
-          <li><b>{$_('behaviour.extendsOnClick.label')}</b> — {$_('help.createConfig.behaviourClick')}</li>
-          <li><b>{$_('behaviour.showEvenIfOffline.label')}</b> — {$_('help.createConfig.behaviourAlways')}</li>
-          <li><b>{$_('typeOptions.exclusive.label')}</b> — {$_('help.createConfig.behaviourExclusive')}</li>
-        </ul>
-
-        <h5>{$_('help.createConfig.sortModeTitle')}</h5>
-        <p>
-          {$_('help.createConfig.sortModeIntro', { values: {
-            custom: $_('sort.custom'), viewer: $_('sort.viewer'), alpha: $_('sort.alpha')
-          } })}
-        </p>
-        <p class="warning">{$_('help.createConfig.sortModeWarning')}</p>
-        <p>{$_('help.createConfig.sortModeRule')}</p>
-        <p>
-          {$_('help.createConfig.sortModeSmart', { values: {
-            content: $_('help.createConfig.contentTitle'), custom: $_('sort.custom'), viewer: $_('sort.viewer')
-          } })}
-        </p>
-
-        {@render screenshot($_('help.createConfig.behaviourShotAlt'), $_('help.createConfig.behaviourShotCaption'), '/assets/screenshots/list-behaviour.png')}
-      </div>
-    </details>
-
-    <details id="list-style">
-      <summary>{$_('help.createConfig.styleTitle')}</summary>
-      <div class="details-body">
-        <p>{$_('help.createConfig.styleIntro', { values: { style: $_('configPannel.style') } })}</p>
-
-        <h4 id="style-layout">{$_('help.createConfig.layoutTitle')}</h4>
         <p>
           {$_('help.createConfig.layoutIntro', { values: {
             layout: $_('configPannel.listLayout'), split: $_('listLayout.split'), tabs: $_('listLayout.tabs')
+          } })}
+        </p>
+        <p>
+          {$_('help.createConfig.layoutNesting', { values: {
+            rows: $_('help.tldr.tabs.stack'), split: $_('help.tldr.tabs.split'), flyout: $_('help.tldr.tabs.flyout'),
+            tabs: $_('help.tldr.tabs.tabs'), grid: $_('help.tldr.tabs.grid'), dock: $_('help.tldr.tabs.dock')
           } })}
         </p>
         <ul class="defs">
@@ -447,17 +423,14 @@ import { api } from '../../browserApi.js';
           </li>
           <li>
             <b>{$_('listLayout.flyout')}</b> — {$_('help.createConfig.layoutFlyout', { values: {
-              startup: $_('behaviour.extendedOnStartup.label'), flyoutSide: $_('actionPopup.flyoutSide')
+              flyoutSide: $_('actionPopup.flyoutSide'), empty: $_('status.noLiveChannels')
             } })}
             {@render layoutShot($_('listLayout.flyout'), $_('help.createConfig.layoutFlyoutCaption'), '/assets/screenshots/layout-flyout.png')}
             {@render watch('flyout')}
           </li>
           <li>
             <b>{$_('listLayout.tabs')}</b> — {$_('help.createConfig.layoutTabs', { values: {
-              split: $_('listLayout.split'),
-              startup: $_('behaviour.extendedOnStartup.label'),
-              click: $_('behaviour.extendsOnClick.label'),
-              hover: $_('behaviour.extendsOnHover.label')
+              split: $_('listLayout.split'), empty: $_('status.noLiveChannels')
             } })}
             {@render layoutShot($_('listLayout.tabs'), $_('help.createConfig.layoutTabsCaption'), '/assets/screenshots/layout-tabs.png')}
             {@render watch('tabs')}
@@ -468,22 +441,80 @@ import { api } from '../../browserApi.js';
             {@render watch('grid')}
           </li>
           <li>
-            <b>{$_('listLayout.dock')}</b> — {$_('help.createConfig.layoutDock')}
+            <b>{$_('listLayout.dock')}</b> — {$_('help.createConfig.layoutDock', { values: {
+              headless: $_('typeOptions.headless.label'), halo: $_('styleOptions.dockLiveHalo.label')
+            } })}
             {@render layoutShot($_('listLayout.dock'), $_('help.createConfig.layoutDockCaption'), '/assets/screenshots/layout-dock.png')}
             {@render watch('dock')}
           </li>
         </ul>
+      </div>
+    </details>
 
-        <h4 id="style-colors">{$_('help.createConfig.colorsTitle')}</h4>
-        <p>{$_('help.createConfig.colorsIntro')}</p>
-        <p>{$_('help.createConfig.colorsDefault', { values: { none: $_('common.none') } })}</p>
-        {@render screenshot($_('help.createConfig.colorsShotAlt'), $_('help.createConfig.colorsShotCaption'), '/assets/screenshots/list-colors.png')}
-
-        <h4 id="style-header-options">{$_('help.createConfig.headerOptionsTitle')}</h4>
+    <details id="list-content">
+      <summary>2. {$_('configPannel.groupContent')}</summary>
+      <div class="details-body">
+        <p>{$_('help.createConfig.contentIntro', { values: { source: $_('configPannel.sourceContent') } })}</p>
+        <p class="warning">{$_('help.createConfig.contentWarning', { values: { manual: $_('sourceKind.manual'), allOther: $_('display.allOtherChannels') } })}</p>
+        <p>{$_('help.createConfig.contentRulesIntro')}</p>
         <ul class="defs">
+          <li><b>{$_('sourceKind.game')}</b> — {$_('help.createConfig.contentGame')}</li>
+          <li><b>{$_('sourceKind.language')}</b> — {$_('help.createConfig.contentLanguage')}</li>
+          <li><b>{$_('sourceKind.fresh')}</b> — {$_('help.createConfig.contentFresh')}</li>
+        </ul>
+        <p>{$_('help.createConfig.contentExclusiveNote')}</p>
+        <p>{$_('help.createConfig.contentCycle', { values: { game: $_('sourceKind.game') } })}</p>
+        <p>{$_('help.createConfig.contentCycleAuto', { values: { autoRotate: $_('configPannel.sourceAutoRotate') } })}</p>
+        <p>{$_('help.createConfig.cycleNoHeader')}</p>
+        {@render screenshot($_('help.createConfig.contentShotAlt'), $_('help.createConfig.contentShotCaption'), '/assets/screenshots/list-content.png')}
+        <h5>{$_('help.createConfig.sortModeTitle')}</h5>
+        <p>
+          {$_('help.createConfig.sortModeIntro', { values: {
+            custom: $_('sort.custom'), viewer: $_('sort.viewer'), alpha: $_('sort.alpha')
+          } })}
+        </p>
+        <p class="warning">{$_('help.createConfig.sortModeWarning')}</p>
+        <p>{$_('help.createConfig.sortModeRule')}</p>
+        <p>
+          {$_('help.createConfig.sortModeSmart', { values: {
+            custom: $_('sort.custom'), viewer: $_('sort.viewer')
+          } })}
+        </p>
+
+        <h5>{$_('configPannel.maxItems')}</h5>
+        <p>{$_('help.createConfig.maxItems')}</p>
+      </div>
+    </details>
+
+    <details id="list-behaviour">
+      <summary>3. {$_('configPannel.groupOpening')}</summary>
+      <div class="details-body">
+        <p>
+          {$_('help.createConfig.behaviourIntro', { values: {
+            startup: $_('behaviour.extendedOnStartup.label'),
+            hover: $_('behaviour.extendsOnHover.label'),
+            click: $_('behaviour.extendsOnClick.label')
+          } })}
+        </p>
+        <ul class="defs">
+          <li><b>{$_('behaviour.extendedOnStartup.label')}</b> — {$_('help.createConfig.behaviourStartup')}</li>
+          <li><b>{$_('behaviour.extendsOnHover.label')}</b> — {$_('help.createConfig.behaviourHover')}</li>
+          <li><b>{$_('behaviour.extendsOnClick.label')}</b> — {$_('help.createConfig.behaviourClick')}</li>
+          <li><b>{$_('typeOptions.exclusive.label')}</b> — {$_('help.createConfig.behaviourExclusive')}</li>
+          <li><b>{$_('behaviour.showEvenIfOffline.label')}</b> — {$_('help.createConfig.behaviourAlways')}</li>
+        </ul>
+
+        {@render screenshot($_('help.createConfig.behaviourShotAlt'), $_('help.createConfig.behaviourShotCaption'), '/assets/screenshots/list-behaviour.png')}
+      </div>
+    </details>
+
+    <details id="list-style">
+      <summary>4. {$_('configPannel.groupHeader')}</summary>
+      <div class="details-body">
+        <ul class="defs">
+          <li><b>{$_('typeOptions.headless.label')}</b> — {$_('help.createConfig.headerNoHeader')}</li>
+          <li><b>{$_('typeOptions.chevron.label')}</b> — {$_('help.createConfig.headerChevron')}</li>
           <li><b>{$_('styleOptions.pillHeader.label')}</b> — {$_('help.createConfig.headerOptionsRounded', { values: { bar: $_('styleOptions.hasBar.label') } })}</li>
-          <li><b>{$_('styleOptions.indentRail.label')}</b> — {$_('help.createConfig.headerOptionsRail')}</li>
-          <li><b>{$_('styleOptions.hasBar.label')}</b> — {$_('help.createConfig.headerOptionsBar')}</li>
         </ul>
 
         <h4 id="style-header-size">{$_('help.createConfig.headerSizeTitle')}</h4>
@@ -512,21 +543,16 @@ import { api } from '../../browserApi.js';
       </div>
     </details>
 
-    <details id="list-content">
-      <summary>{$_('help.createConfig.contentTitle')}</summary>
+    <details id="style-colors">
+      <summary>5. {$_('configPannel.groupColor')}</summary>
       <div class="details-body">
-        <p>{$_('help.createConfig.contentIntro', { values: { source: $_('configPannel.sourceContent') } })}</p>
-        <p class="warning">{$_('help.createConfig.contentWarning', { values: { manual: $_('sourceKind.manual'), allOther: $_('display.allOtherChannels') } })}</p>
-        <p>{$_('help.createConfig.contentRulesIntro')}</p>
+        <p>{$_('help.createConfig.colorsIntro')}</p>
+        <p>{$_('help.createConfig.colorsDefault', { values: { none: $_('common.none') } })}</p>
+        {@render screenshot($_('help.createConfig.colorsShotAlt'), $_('help.createConfig.colorsShotCaption'), '/assets/screenshots/list-colors.png')}
         <ul class="defs">
-          <li><b>{$_('sourceKind.game')}</b> — {$_('help.createConfig.contentGame')}</li>
-          <li><b>{$_('sourceKind.language')}</b> — {$_('help.createConfig.contentLanguage')}</li>
-          <li><b>{$_('sourceKind.fresh')}</b> — {$_('help.createConfig.contentFresh')}</li>
+          <li><b>{$_('styleOptions.hasBar.label')}</b> — {$_('help.createConfig.headerOptionsBar')}</li>
+          <li><b>{$_('styleOptions.indentRail.label')}</b> — {$_('help.createConfig.headerOptionsRail')}</li>
         </ul>
-        <p>{$_('help.createConfig.contentExclusiveNote')}</p>
-        <p>{$_('help.createConfig.contentCycle', { values: { game: $_('sourceKind.game') } })}</p>
-        <p>{$_('help.createConfig.contentCycleAuto', { values: { autoRotate: $_('configPannel.sourceAutoRotate') } })}</p>
-        {@render screenshot($_('help.createConfig.contentShotAlt'), $_('help.createConfig.contentShotCaption'), '/assets/screenshots/list-content.png')}
       </div>
     </details>
 
@@ -537,6 +563,7 @@ import { api } from '../../browserApi.js';
     <h3 id="move-item">{$_('help.createConfig.moveTitle')}</h3>
     <p>{$_('help.createConfig.move')}</p>
     {@render media($_('help.createConfig.moveCaption'), '/assets/webm/move-channel-list.webm')}
+    <p>{$_('help.createConfig.separators')}</p>
 
     <h3 id="all-other">{$_('help.createConfig.allOtherTitle')}</h3>
     <p>{$_('help.createConfig.allOther1')}</p>
@@ -550,7 +577,7 @@ import { api } from '../../browserApi.js';
     <h3 id="saving">{$_('help.createConfig.savingGroupTitle')}</h3>
 
     <h4 id="saving-basic">{$_('help.createConfig.savingTitle')}</h4>
-    <p class="callout">{$_('help.createConfig.saving')}</p>
+    <p class="callout">{$_('help.createConfig.saving', { values: { save: $_('configPopup.save'), saved: $_('configPopup.saved') } })}</p>
 
     <h4 id="transfer">{$_('help.createConfig.transferTitle')}</h4>
     <p>{$_('help.createConfig.transferIntro', { values: { export: $_('configPopup.export'), import: $_('configPopup.import') } })}</p>

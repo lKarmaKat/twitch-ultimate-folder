@@ -20,7 +20,7 @@ Channels you have not placed in any list are not lost: they stay grouped togethe
 
 A channel that is not streaming never appears in the sidebar. This also applies to the lists themselves: a list whose channels are all offline disappears entirely, so the sidebar only ever shows what you can actually watch right now.
 
-If you want a list to stay visible even when nobody in it is live, turn on its **Always show** behaviour. A list also stays visible when one of its sub-lists has something live in it, or when it contains the « All other channels » element.
+If you want a list to stay visible even when nobody in it is live, turn on its **Keep header when nobody is live** option. A list also stays visible when one of its sub-lists has something live in it, or when it contains the « All other channels » element.
 
 ## How to report issues
 
@@ -42,7 +42,7 @@ A short screen recording is often worth more than a long description, especially
 
 ## Support me
 
-This extension is free, has no ads and collects nothing. If it earned a place in your sidebar and you would like to give something back, a coffee is always welcome — and entirely optional. Starring the repository or reporting a bug helps just as much.
+This extension is free and has no ads. On Chrome, it sends anonymous usage statistics, which you can turn off. If it earned a place in your sidebar and you would like to give something back, a coffee is always welcome — and entirely optional. Starring the repository or reporting a bug helps just as much.
 
 <!-- TODO: replace with the real Ko-fi link -->
 [☕ Support me on Ko-fi](https://ko-fi.com/karmakat__)
