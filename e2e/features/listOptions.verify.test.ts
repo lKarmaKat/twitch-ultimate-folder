@@ -205,3 +205,16 @@ test('separator: shown with its label, including a trailing one', async ({ page 
 	await expect(separators.nth(0).locator('.separator-label')).toHaveText('En vrac');
 	await expect(separators.nth(1).locator('.separator-label')).toHaveText('Orphelin');
 });
+
+test('flyout: expanded on startup and on hover leave the chevron closed', async ({ page }) => {
+	const conf = confTwoLists(false, true);
+	const first = conf.configsList[0]['10'];
+	first.type.layout = CST.LIST_LAYOUT_FLYOUT;
+	first.behavior = { 0: true, 1: true, 2: false };
+	await setup(page, conf);
+	const header = list(page, 'list 10').locator('.list-header');
+
+	await header.hover();
+	await expect(header.locator('.header-chevron')).not.toHaveClass(/extended/);
+	await expect(header.locator('.header-chevron')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+});

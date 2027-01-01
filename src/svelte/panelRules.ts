@@ -9,6 +9,14 @@ export function opensOnClick(behavior: any): boolean {
 	return !!behavior?.[CST.EXTENDEDS_ON_CLICK] || !OPENERS.some(id => behavior?.[id]);
 }
 
+/** "Expanded on startup" is ignored by lists that cannot be collapsed under their header. */
+export function startsExpanded(list: any): boolean {
+	const layout = effectiveLayout(list);
+	const headless = CST.LIST_LAYOUTS_WITH_HEADLESS.includes(list?.type?.layout ?? CST.LIST_LAYOUT_STACK) && !!list?.type?.[CST.TYPE_HEADLESS];
+	return !!list?.behavior?.[CST.EXTENDED_ON_STARTUP]
+		&& !headless && layout !== CST.LIST_LAYOUT_FLYOUT && layout !== CST.LIST_LAYOUT_TABS;
+}
+
 export function isLastOpener(behavior: any, id: number): boolean {
 	return OPENERS.includes(id) && !!behavior?.[id] && OPENERS.every(other => other === id || !behavior[other]);
 }

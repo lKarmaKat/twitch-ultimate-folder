@@ -12,7 +12,7 @@
 	import { hasVisibleContent } from '../listVisibility.js';
 	import { getSmartMatchedChannels, getSourceGames } from '../smartList.js';
 	import { effectiveLayout, showsDirectChannels, getShownChannelIds, getPlacedChannelIds } from '../layoutRules';
-	import { opensOnClick, hasOwnOpenIndicator } from '../panelRules';
+	import { opensOnClick, hasOwnOpenIndicator, startsExpanded } from '../panelRules';
 	import { openFlyout, scheduleCloseFlyout, flyoutState } from '../event.svelte.js';
 
     let {
@@ -116,7 +116,7 @@
 	let emptyCategory = $derived(activeCategory !== null && sourceGames.length > 1 && smartMatchedItems.length === 0);
 
 	let behavior = $derived(configManager.selectedConfig[listId]?.behavior ?? {});
-	let startupExtended = $derived(behavior[CST.EXTENDED_ON_STARTUP] ?? false);
+	let startupExtended = $derived(startsExpanded(configManager.selectedConfig[listId]));
 	let hoverEnabled = $derived(behavior[CST.EXTENDEDS_ON_HOVER] ?? false);
 	let clickEnabled = $derived(opensOnClick(behavior));
 
@@ -162,7 +162,7 @@
 		}
 		const first = configManager.selectedConfig[listId]?.items?.find(i =>
 			i.type === CST.TYPE_LIST
-			&& configManager.selectedConfig[i.id]?.behavior?.[CST.EXTENDED_ON_STARTUP]);
+			&& startsExpanded(configManager.selectedConfig[i.id]));
 		openChildId = first ? first.id : null;
 	});
 
@@ -456,7 +456,7 @@
 	<!-- svelte-ignore a11y-no-static-element-interactions -->
 	<!-- svelte-ignore a11y-click-events-have-key-events -->
 	 {#if visible}
-	<div id="display-component" class="list-container" class:hover-enabled={hoverEnabled} class:tinted={themeColor} style={themeColor ? `--theme-color:${themeColor}` : ''}>
+	<div id="display-component" class="list-container" class:hover-enabled={hoverEnabled && layout !== CST.LIST_LAYOUT_FLYOUT} class:tinted={themeColor} style={themeColor ? `--theme-color:${themeColor}` : ''}>
 		{#if listId !== 'rootList' && !effectiveHeadless}
 		<!-- svelte-ignore a11y_click_events_have_key_events -->
 		<!-- svelte-ignore a11y_no_static_element_interactions -->

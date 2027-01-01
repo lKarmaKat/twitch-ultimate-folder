@@ -1,5 +1,5 @@
 import * as CST from '../../../src/constantes';
-import { getPanelVisibility, hasOwnOpenIndicator, isLastOpener, opensOnClick, shownInParent } from '../../../src/svelte/panelRules';
+import { getPanelVisibility, hasOwnOpenIndicator, isLastOpener, opensOnClick, shownInParent, startsExpanded } from '../../../src/svelte/panelRules';
 
 const {
 	LIST_LAYOUT_STACK: ROWS, LIST_LAYOUT_FLYOUT: FLYOUT, LIST_LAYOUT_SPLIT: COLUMNS,
@@ -170,5 +170,22 @@ describe('ways to open a list', () => {
 		expect(isLastOpener(behavior(false, true, true), CST.EXTENDEDS_ON_CLICK)).toBe(false);
 		expect(isLastOpener(behavior(false, false, true), CST.EXTENDEDS_ON_HOVER)).toBe(false);
 		expect(isLastOpener(behavior(false, false, false), CST.SHOW_EVEN_IF_NO_LIVE)).toBe(false);
+	});
+});
+
+describe('expanded on startup', () => {
+	const startup = (layout: number, type: any = {}, kind: string = CST.SOURCE_KIND_MANUAL) =>
+		startsExpanded({ ...list(layout, [], type), source: { kind }, behavior: { [CST.EXTENDED_ON_STARTUP]: true } });
+
+	it('applies to lists that can be collapsed under their header', () => {
+		for (const layout of [ROWS, COLUMNS, GRID, DOCK]) expect(startup(layout)).toBe(true);
+		expect(startup(TABS, {}, CST.SOURCE_KIND_GAME)).toBe(true);
+		expect(startup(TABS, { headless: true })).toBe(false);
+	});
+
+	it('is ignored by flyout, tabs and headerless lists', () => {
+		expect(startup(FLYOUT)).toBe(false);
+		expect(startup(TABS)).toBe(false);
+		for (const layout of [ROWS, COLUMNS, GRID, DOCK]) expect(startup(layout, { headless: true })).toBe(false);
 	});
 });
