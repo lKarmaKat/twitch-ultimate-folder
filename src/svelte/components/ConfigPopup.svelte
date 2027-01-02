@@ -22,6 +22,12 @@ import { api } from '../../browserApi.js';
 
   let configManager = new ConfigManager();
   const roomForOutline = new MediaQuery('min-width: 1834px');
+  let sidebarWidth = $state(Number(new URLSearchParams(location.search).get('width')));
+  let previewWidth = $derived(sidebarWidth > 150 ? sidebarWidth : 217);
+
+  function onSidebarResize({ source, data }) {
+    if (source === window.parent && data?.type === 'sidebarWidth') sidebarWidth = data.width;
+  }
   let loading = $derived.by(() => {
     return !(configManager.channelsPickRef.length > 1 && configManager.channelsConfigList && Object.getOwnPropertyNames(configManager.channelsConfigList).length > 0)
   })
@@ -278,7 +284,7 @@ import { api } from '../../browserApi.js';
             {#if configManager.channelsPickRef.length && Object.getOwnPropertyNames(configManager.channelsConfigList).length > 0}
             <div class="display-column col">
               <h2 class="section-name">{$_('configPopup.display')}</h2>
-              <div id="display-container" class="display-container">
+              <div id="display-container" class="display-container" style:--preview-width="{previewWidth}px">
                 <DisplayWrapper configManager={configManager} />
               </div>
             </div>
@@ -337,6 +343,8 @@ import { api } from '../../browserApi.js';
   </div>
 </div>
 
+
+<svelte:window onmessage={onSidebarResize} />
 
 <style>
   .loading-wrapper {
@@ -428,7 +436,7 @@ import { api } from '../../browserApi.js';
     flex: 1 1 auto;
   }
   div.display-container > :global(#display-container) {
-    width: 24rem;
+    width: var(--preview-width);
   }
   .col {
     display: flex;

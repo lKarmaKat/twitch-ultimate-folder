@@ -44,6 +44,7 @@ let flyoutDiv = null;
 // Replaced by injectScript(). Until something is injected there is nothing to
 // hide nor to hand back.
 let applyVisibility = () => {};
+let sidebarWidthObserver = null;
 
 function createDivWithIframeInShwadowDom(mainDivId, iframeSrcUrl, cssUrl = '', allowTransparency = false) {
   const iframe = document.createElement('iframe');
@@ -74,10 +75,22 @@ function createDivWithIframeInShwadowDom(mainDivId, iframeSrcUrl, cssUrl = '', a
  */
 function openConfigIframe() {
   if (document.querySelector('#iframe-rem')) return;
-  const url = `${api.runtime.getURL('src/iframe/config-popup.html')}?dark=${readTwitchDark() ? 1 : 0}`;
-  document.body.appendChild(
-    createDivWithIframeInShwadowDom('iframe-rem', url, api.runtime.getURL('assets/iframe.css'), true)
-  );
+  const sidebarWidth = Math.round(sidebarDiv?.getBoundingClientRect().width ?? 0);
+  const url = `${api.runtime.getURL('src/iframe/config-popup.html')}?dark=${readTwitchDark() ? 1 : 0}&width=${sidebarWidth}`;
+  const popup = createDivWithIframeInShwadowDom('iframe-rem', url, api.runtime.getURL('assets/iframe.css'), true);
+  const iframe = popup.shadowRoot.querySelector('iframe');
+  iframe.addEventListener('load', () => followSidebarWidth(iframe));
+  document.body.appendChild(popup);
+}
+
+function followSidebarWidth(iframe) {
+  sidebarWidthObserver?.disconnect();
+  if (!sidebarDiv) return;
+  sidebarWidthObserver = new ResizeObserver(() => {
+    const width = Math.round(sidebarDiv.getBoundingClientRect().width);
+    iframe.contentWindow?.postMessage({ type: 'sidebarWidth', width }, '*');
+  });
+  sidebarWidthObserver.observe(sidebarDiv);
 }
 
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -85,6 +98,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     openConfigIframe();
   }
   else if (msg.type === HIDE_POPUP) {
+    sidebarWidthObserver?.disconnect();
     document.querySelector("#iframe-rem")?.remove();
   }
   else if (msg.type === GET_SESSION_USER) {
