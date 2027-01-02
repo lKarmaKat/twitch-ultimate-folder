@@ -278,7 +278,7 @@
 					</div>
 					<DraggableChannel
 						channelId={CST.ALL_OTHER_CHANNELS_ELEMENT.channel_id}
-						channelName={$_('display.allOtherChannels')}
+						channelName={item.name?.trim() || $_('display.allOtherChannels')}
 						channelProfilePic={CST.ALL_OTHER_CHANNELS_ELEMENT.profile_image_url} 
 						viewerCount={CST.ALL_OTHER_CHANNELS_ELEMENT.viewer_count}
 						gameName={CST.ALL_OTHER_CHANNELS_ELEMENT.game_name}

@@ -504,7 +504,7 @@
 				<span class="display-icon-container extended" class:no-icon={otherIconType === ICON_NONE}>
 					<IconPicker iconType={otherIconType} />
 				</span>
-				<p class="list-title">{$_('display.allOtherChannels')}</p>
+				<p class="list-title">{item.name?.trim() || $_('display.allOtherChannels')}</p>
 				<span class="all-other-sort-icon"><SortIndicatorIcon sort={otherLiveSort} /></span>
 			</div>
 		{/if}

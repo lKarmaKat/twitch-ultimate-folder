@@ -97,7 +97,7 @@
         <div class="row" class:selected={configChangeEvent.current === listId && allOthersChannelSelectedEvent.current}>
           <span class="chevron"></span>
           <button type="button" class="target others" onclick={() => goTo(listId, true)}>
-            <span class="name">{$_('display.allOtherChannels')}</span>
+            <span class="name">{item.name?.trim() || $_('display.allOtherChannels')}</span>
           </button>
         </div>
       </li>

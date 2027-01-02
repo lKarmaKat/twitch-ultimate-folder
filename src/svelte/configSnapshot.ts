@@ -44,7 +44,7 @@ function snapshotItem(item: any) {
 	if (item.type === CST.TYPE_LIST) return { id: item.id, type: item.type };
 	if (item.type === CST.TYPE_SEPARATOR) return { id: item.id, type: item.type, name: item.name ?? '' };
 	const { id, channel_id, sort, type, height, iconType } = item;
-	return channel_id < 0 ? { id, channel_id, sort, type, height, iconType } : { id, channel_id };
+	return channel_id < 0 ? { id, channel_id, sort, type, height, iconType, name: item.name ?? '' } : { id, channel_id };
 }
 
 function sortKeys(_key: string, value: any) {

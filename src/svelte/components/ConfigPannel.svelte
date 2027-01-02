@@ -110,7 +110,11 @@
     {#if allOthersChannelSelectedEvent.current}
         {#if allOtherItem}
             <div class="pannel-header">
-                <p>{$_('display.allOtherChannels')}</p>
+                <p>{$_('configPannel.listName')} : </p>
+                <input type="text"
+                name="liste-name"
+                id="liste-name"
+                bind:value={allOtherItem.name} placeholder={$_('display.allOtherChannels')} />
             </div>
             <div class="pannel-body">
                 <div class="bloc">
