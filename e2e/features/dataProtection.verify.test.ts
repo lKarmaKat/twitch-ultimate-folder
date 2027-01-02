@@ -128,7 +128,7 @@ test.describe('closing the config popup', () => {
 			await expect(popupPage.getSelectedListName()).toHaveValue(name);
 		}
 		await popupPage.openAllOthersSettings();
-		await expect(popupPage.getSelectedListName()).toHaveCount(0);
+		await expect(popupPage.getSelectedListName()).toHaveValue('');
 		await expectClosedWithoutWarning();
 	});
 
